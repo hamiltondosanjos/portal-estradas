@@ -1,0 +1,22 @@
+---
+import type { WordPressPost } from '../lib/wordpress';
+import type { HomeCommunity } from '../lib/community';
+import { isDemoMode } from '../lib/wordpress';
+import Poll from './Poll.astro';
+import FeaturedComment from './FeaturedComment.astro';
+import Icon from './Icon.astro';
+interface Props { posts: WordPressPost[]; community: HomeCommunity }
+const { posts, community } = Astro.props;
+const discussionPost = posts.find(post => /pedágio/i.test(post.title.rendered)) ?? posts[0];
+const featuredPost = posts.find(post => post.slug === community.featured?.slug);
+---
+<aside class="sidebar category-sidebar" aria-label="Comunidade e assuntos em pauta">
+  <section class="category-voice" aria-labelledby="category-voice-title">
+    <div class="section-title"><span class="section-icon"><Icon name="message" /></span><div><h2 id="category-voice-title">Voz da Estrada</h2><p>A opinião de quem roda pelo Brasil</p></div></div>
+    {community.poll ? <Poll compact poll={community.poll} /> : isDemoMode() ? <Poll compact /> : <div class="poll"><h3>Enquete do dia</h3><p class="small muted">Aguarde a próxima pergunta da redação.</p></div>}
+  </section>
+  <section aria-labelledby="category-featured-title"><h2 id="category-featured-title" class="sr-only">Escolha da redação</h2><FeaturedComment community={community} discussionPost={discussionPost} featuredPost={featuredPost} /></section>
+  <section class="widget" aria-labelledby="category-debate-title"><h2 id="category-debate-title"><Icon name="message" />Em pauta na estrada</h2>
+    {posts.length ? <ol class="debate-list">{posts.slice(0, 3).map((post, index) => <li><span class="debate-number">{index + 1}</span><a href={`/noticias/${post.slug}/`}>{post.title.rendered}<small>Ler e participar <Icon name="arrow" /></small></a></li>)}</ol> : <p>As próximas notícias aparecerão aqui.</p>}
+  </section>
+</aside>

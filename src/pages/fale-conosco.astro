@@ -1,0 +1,357 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import Icon from '../components/Icon.astro';
+import {
+  contactFaqs,
+  contactSubjects,
+  directChannels,
+  emergencyContacts,
+  MESSAGE_MAX_LENGTH,
+  socialChannels,
+} from '../lib/contact-data';
+import '../styles/contact.css';
+
+const initialSubject = contactSubjects[0];
+---
+
+<PortalLayout
+  title="Fale Conosco — Estradas.com.br"
+  description="Triagem por assunto, telefones de emergência nas rodovias, canais diretos e perguntas frequentes do portal Estradas.com.br."
+  environmentLabel="Protótipo de contato (sem envio externo)"
+>
+  <div class="ctc-page" data-contact-root>
+    <div class="wrap ctc-wrap">
+      <!-- Faixa de alerta de emergência -->
+      <section class="ctc-emergency" aria-label="Aviso de emergência nas rodovias">
+        <div class="ctc-em-text">
+          <strong><Icon name="alert" /> Está em uma emergência na rodovia agora?</strong>
+          <span>
+            O Estradas.com.br é um portal de notícias e não realiza resgates. Acione imediatamente o socorro oficial:
+          </span>
+        </div>
+        <div class="ctc-em-actions">
+          {emergencyContacts.map(item => (
+            <a
+              class="ctc-em-btn"
+              href={`tel:${item.number}`}
+              aria-label={`Ligar para ${item.fullLabel}: ${item.number}`}
+            >
+              <Icon name="phone" />
+              <span>{item.shortLabel}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Cabeçalho institucional limpo -->
+      <section class="ctc-hero" aria-labelledby="ctc-title">
+        <nav class="ctc-breadcrumb" aria-label="Caminho da página">
+          <a href="/">Início</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Fale Conosco</span>
+        </nav>
+
+        <h1 id="ctc-title" class="ctc-h1">Fale Conosco</h1>
+        <p class="ctc-lead">
+          O Estradas.com.br é ligado a entidades de vítimas. A preservação da vida é nossa prioridade.
+          Escolha o assunto abaixo para direcionar seu contato com mais agilidade.
+        </p>
+
+        <p class="ctc-lab-note">
+          Ambiente de laboratório local: a triagem por assunto, a validação corporativa do SIPE e a cópia de endereços funcionam no navegador, mas o envio externo de mensagens e a verificação anti-spam ainda não estão conectados.
+        </p>
+      </section>
+
+      <!-- Layout em 2 colunas -->
+      <div class="ctc-grid">
+        <!-- Coluna esquerda: formulário inteligente com triagem -->
+        <section class="ctc-panel" aria-labelledby="ctc-step-1">
+          <div id="ctc-form-wrapper">
+            <div class="ctc-step-header">
+              <span class="ctc-step-badge" aria-hidden="true">1</span>
+              <h2 id="ctc-step-1" class="ctc-step-title">Sobre o que você quer falar?</h2>
+            </div>
+
+            <div
+              class="ctc-subject-grid"
+              role="radiogroup"
+              aria-labelledby="ctc-step-1"
+              data-subject-group
+            >
+              {contactSubjects.map((subject, index) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={index === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'ctc-subject-card',
+                    { 'is-active': index === 0, 'is-span-full': Boolean(subject.spanFull) },
+                  ]}
+                  data-subject-id={subject.id}
+                  disabled
+                >
+                  <span class="ctc-subj-top">
+                    <span class="ctc-subj-title">{subject.title}</span>
+                    <span class="ctc-subj-check" aria-hidden="true">✓</span>
+                  </span>
+                  <span class="ctc-subj-desc">{subject.desc}</span>
+                </button>
+              ))}
+            </div>
+
+            <!-- Banner contextual dinâmico -->
+            <div
+              class:list={['ctc-context-banner', { 'is-warn': initialSubject.bannerType === 'warn' }]}
+              data-context-banner
+              aria-live="polite"
+            >
+              <p class="ctc-banner-copy">
+                <strong data-banner-lead>{initialSubject.bannerLead}</strong>
+                <span aria-hidden="true"> · </span>
+                <span data-banner-detail>{initialSubject.bannerDetail}</span>
+              </p>
+              <div class="ctc-tip-card" data-banner-tip hidden>
+                <span data-banner-tip-text></span>
+                <a class="ctc-btn ctc-btn-yellow ctc-btn-sm" href="/pergunte-a-quem-entende/transporte-de-veiculos/" data-banner-tip-link>
+                  <span data-banner-tip-cta></span>
+                  <Icon name="arrow" />
+                </a>
+              </div>
+            </div>
+
+            <hr class="ctc-divider" />
+
+            <div class="ctc-step-header">
+              <span class="ctc-step-badge" aria-hidden="true">2</span>
+              <h2 id="ctc-step-2" class="ctc-step-title">Seus dados e mensagem</h2>
+            </div>
+
+            <form class="ctc-form" data-contact-form novalidate>
+              <div class="ctc-form-row">
+                <div class="ctc-field">
+                  <label for="ctc-name" class="ctc-label">Nome completo *</label>
+                  <input
+                    id="ctc-name"
+                    name="name"
+                    type="text"
+                    class="ctc-input"
+                    placeholder="Ex.: Carlos Eduardo"
+                    autocomplete="name"
+                    required
+                    disabled
+                  />
+                </div>
+                <div class="ctc-field">
+                  <label for="ctc-phone" class="ctc-label">
+                    Telefone / WhatsApp <span class="ctc-optional">(opcional)</span>
+                  </label>
+                  <input
+                    id="ctc-phone"
+                    name="phone"
+                    type="tel"
+                    class="ctc-input"
+                    placeholder="(11) 99999-9999"
+                    autocomplete="tel"
+                    disabled
+                  />
+                </div>
+              </div>
+
+              <div class="ctc-field">
+                <label for="ctc-email" class="ctc-label">E-mail *</label>
+                <input
+                  id="ctc-email"
+                  name="email"
+                  type="email"
+                  class="ctc-input"
+                  placeholder="seuemail@exemplo.com.br"
+                  autocomplete="email"
+                  aria-describedby="ctc-email-feedback"
+                  required
+                  disabled
+                />
+                <p id="ctc-email-feedback" class="ctc-feedback" data-email-feedback aria-live="polite" hidden></p>
+              </div>
+
+              <!-- Campos extras exibidos apenas para Redação / Pauta -->
+              <div class="ctc-extra-box" data-redacao-extra>
+                <div class="ctc-form-row">
+                  <div class="ctc-field">
+                    <label for="ctc-road" class="ctc-label">
+                      Rodovia / Trecho <span class="ctc-optional">(opcional)</span>
+                    </label>
+                    <input
+                      id="ctc-road"
+                      name="road"
+                      type="text"
+                      class="ctc-input"
+                      placeholder="Ex.: BR-116, km 320"
+                      disabled
+                    />
+                  </div>
+                  <div class="ctc-field">
+                    <label for="ctc-city" class="ctc-label">
+                      Cidade / UF <span class="ctc-optional">(opcional)</span>
+                    </label>
+                    <input
+                      id="ctc-city"
+                      name="city"
+                      type="text"
+                      class="ctc-input"
+                      placeholder="Ex.: Miracatu / SP"
+                      disabled
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="ctc-field">
+                <div class="ctc-label-row">
+                  <label for="ctc-message" class="ctc-label">Mensagem *</label>
+                  <span class="ctc-char-counter" data-char-counter>0/{MESSAGE_MAX_LENGTH}</span>
+                </div>
+                <textarea
+                  id="ctc-message"
+                  name="message"
+                  rows="4"
+                  maxlength={MESSAGE_MAX_LENGTH}
+                  class="ctc-input ctc-textarea"
+                  placeholder="Escreva sua mensagem, sugestão de pauta, dúvida ou solicitação..."
+                  required
+                  disabled
+                ></textarea>
+              </div>
+
+              <!-- Aviso honesto sobre anti-spam / envio externo -->
+              <div class="ctc-antispam-box" role="note">
+                <div class="ctc-antispam-main">
+                  <Icon name="shield" />
+                  <div>
+                    <strong>Proteção anti-spam e envio externo não conectados</strong>
+                    <p>
+                      Na versão publicada, esta etapa usará verificação anti-spam oficial (como Cloudflare Turnstile) antes do envio ao servidor. No laboratório local, o formulário apenas valida os campos e mostra o encaminhamento previsto.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="ctc-form-error" data-form-error role="alert" hidden></p>
+
+              <button type="submit" class="ctc-btn ctc-btn-primary ctc-submit" disabled>
+                Validar dados e conferir encaminhamento
+              </button>
+            </form>
+          </div>
+
+          <!-- Painel pós-validação (honesto, sem simular envio externo) -->
+          <div class="ctc-result-panel" data-result-panel hidden aria-live="polite">
+            <div class="ctc-result-badge">Validação local concluída</div>
+            <h3 class="ctc-result-title">Mensagem não enviada (ambiente local)</h3>
+            <p class="ctc-result-copy" data-result-summary></p>
+            <div class="ctc-result-meta">
+              <div>
+                <span>Setor de destino</span>
+                <strong data-result-dept></strong>
+              </div>
+              <div>
+                <span>Canal de referência</span>
+                <strong data-result-email></strong>
+              </div>
+            </div>
+            <div class="ctc-result-actions">
+              <button type="button" class="ctc-btn ctc-btn-outline ctc-btn-sm" data-result-copy>
+                <Icon name="copy" />
+                <span>Copiar e-mail do setor</span>
+              </button>
+              <button type="button" class="ctc-btn ctc-btn-primary ctc-btn-sm" data-result-reset>
+                Voltar ao formulário
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Coluna direita: canais diretos, FAQ e redes -->
+        <aside class="ctc-aside" aria-label="Canais diretos e perguntas frequentes">
+          <section class="ctc-panel" aria-labelledby="ctc-channels-title">
+            <h2 id="ctc-channels-title" class="ctc-side-title">Canais diretos por área</h2>
+            <p class="ctc-side-note">Endereços de referência do protótipo, copiáveis com um clique.</p>
+            <div class="ctc-channels-list">
+              {directChannels.map(channel => (
+                <div class="ctc-channel-row">
+                  <div class="ctc-channel-info">
+                    <div class="ctc-ch-area">{channel.area}</div>
+                    <div class="ctc-ch-email">{channel.email}</div>
+                  </div>
+                  <button
+                    type="button"
+                    class="ctc-btn ctc-btn-outline ctc-btn-sm"
+                    data-copy-email={channel.email}
+                    disabled
+                  >
+                    <Icon name="copy" />
+                    <span>Copiar</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="ctc-panel" aria-labelledby="ctc-faq-title">
+            <h2 id="ctc-faq-title" class="ctc-side-title">Antes de enviar, veja se já respondemos</h2>
+            <div class="ctc-faq-list">
+              {contactFaqs.map(faq => (
+                <details class="ctc-faq-item" open={faq.defaultOpen}>
+                  <summary class="ctc-faq-summary">
+                    <span>{faq.question}</span>
+                    <span class="ctc-faq-chevron" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="ctc-faq-body">
+                    <p>{faq.answer}</p>
+                    {faq.link && (
+                      <a class="ctc-faq-link" href={faq.link.href}>
+                        <span>{faq.link.label}</span>
+                        <Icon name="arrow" />
+                      </a>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section class="ctc-panel" aria-labelledby="ctc-social-title">
+            <h2 id="ctc-social-title" class="ctc-side-title">Acompanhe e participe</h2>
+            <p class="ctc-side-note">
+              Os links externos das redes sociais e do canal de alertas no WhatsApp ainda não estão conectados neste laboratório local.
+            </p>
+            <div class="ctc-social-grid">
+              {socialChannels.map(channel => (
+                <button
+                  type="button"
+                  class:list={[
+                    'ctc-social-pill',
+                    {
+                      'is-full': Boolean(channel.fullWidth),
+                      'is-whatsapp': channel.tone === 'whatsapp',
+                    },
+                  ]}
+                  data-social-channel={channel.label}
+                  disabled
+                >
+                  {channel.label}
+                </button>
+              ))}
+            </div>
+            <p class="ctc-social-status" data-social-status aria-live="polite" hidden></p>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <div class="ctc-toast-region" data-toast-region aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script>
+    import '../scripts/contact';
+  </script>
+</PortalLayout>

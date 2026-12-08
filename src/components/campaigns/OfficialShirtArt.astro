@@ -1,0 +1,24 @@
+---
+// Mockup vetorial SVG da camiseta oficial da campanha (Branca ou Preta).
+import type { ShirtColor } from '../../lib/victims-day-data';
+interface Props { color: ShirtColor }
+const { color } = Astro.props;
+const fill = color === 'black' ? '#111827' : '#ffffff';
+const stroke = color === 'black' ? '#334155' : '#cbd5e1';
+const collar = color === 'black' ? '#1f2937' : '#e2e8f0';
+---
+<svg class="mem-shirt-svg" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <path d="M88 26 L112 20 Q140 38 168 20 L192 26 L258 68 L234 114 L204 98 L204 278 L76 278 L76 98 L46 114 L22 68 Z" fill={fill} stroke={stroke} stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M112 20 Q140 44 168 20 Q140 34 112 20 Z" fill={collar} />
+  <circle cx="140" cy="146" r="52" fill="#ffcc00" />
+  <rect x="116" y="114" width="10" height="32" fill="#0f172a" />
+  <circle cx="121" cy="123" r="2.2" fill="#ffcc00" />
+  <rect x="129" y="111" width="10" height="35" fill="#0f172a" />
+  <circle cx="134" cy="122" r="2" fill="#ffcc00" />
+  <rect x="142" y="115" width="9" height="31" fill="#0f172a" />
+  <circle cx="146.5" cy="124" r="1.8" fill="#ffcc00" />
+  <rect x="154" y="118" width="6" height="28" fill="#0f172a" />
+  <text x="140" y="160" text-anchor="middle" fill="#002e8c" font-family="Inter, Arial, sans-serif" font-size="6.4" font-weight="900">DIA MUNDIAL EM MEMÓRIA</text>
+  <text x="140" y="169" text-anchor="middle" fill="#002e8c" font-family="Inter, Arial, sans-serif" font-size="6.2" font-weight="900">DAS VÍTIMAS DE TRÂNSITO</text>
+  <text x="140" y="180" text-anchor="middle" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="5.6" font-weight="800" letter-spacing="0.4">LEMBRE. APOIE. AJA.</text>
+</svg>

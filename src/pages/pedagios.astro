@@ -1,0 +1,47 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import TollSpreadsheet from '../components/tolls/TollSpreadsheet.astro';
+import TollContact from '../components/tolls/TollContact.astro';
+import TollAlertDialog from '../components/tolls/TollAlertDialog.astro';
+import Icon from '../components/Icon.astro';
+import { faqData } from '../lib/tolls-data';
+import '../styles/tolls.css';
+const deliverables = [
+  { title: 'Tarifas em todo o Brasil', text: 'Custos atualizados para qualquer tipo de veículo e por quantidade exata de eixos em veículos de carga.', icon: 'road' },
+  { title: 'Sentido de Cobrança', text: 'Indicação clara se a praça opera em sentido unidirecional ou bidirecional para cálculo exato da rota.', icon: 'arrow' },
+  { title: 'Manual, Automática e Free Flow', text: 'Valores discriminados para pagamento manual e automático/TAG quando o modelo estiver disponível.', icon: 'shield' },
+  { title: 'Planilha em Excel (.xlsx)', text: 'Base estruturada com valores das tarifas e localização exata das praças pronta para importar no seu ERP.', icon: 'copy' },
+  { title: 'Avisos Antecipados', text: 'Alertas prévios de reajustes tarifários, possíveis fechamentos e surgimento de novas praças de pedágio.', icon: 'bell' },
+  { title: 'Páginas do Diário Oficial', text: 'Envio da publicação oficial do órgão responsável pela alteração dos valores sempre que disponível online.', icon: 'copy' },
+  { title: 'Decisões Judiciais', text: 'Monitoramento de liminares sobre fechamento de praças, redução ou aumento de tarifas e fim de concessão.', icon: 'building' },
+  { title: 'Novas Concessões', text: 'Informações sobre operação de novos lotes, localização provável das futuras praças e tarifa prevista.', icon: 'road' },
+] as const;
+const steps = [
+  { title: 'Contato Corporativo', text: 'Sua empresa solicita informações usando um e-mail com domínio corporativo oficial.' },
+  { title: 'Cadastro da Equipe', text: 'Definimos a lista de contatos da sua transportadora ou embarcador: comercial, logística e faturamento.' },
+  { title: 'Envio Contínuo por E-mail', text: 'Planilhas Excel, alertas antecipados, Diário Oficial e decisões judiciais chegam direto na caixa de entrada.' },
+  { title: 'Faturamento Simples', text: 'O modelo prevê assinatura anual, com pagamento em até 15 dias após emissão da Nota Fiscal, via depósito bancário na conta do Estradas.' },
+];
+---
+<PortalLayout title="Pedágios / SIPE — Sistema de Informações sobre Pedágios | Estradas.com.br" description="Conheça a prévia do SIPE: informações de pedágios para transportadoras e embarcadores." tolls>
+  <div class="tolls-page"><div class="toll-container">
+    <nav class="breadcrumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">›</span><span>Pedágios</span><span aria-hidden="true">›</span><span aria-current="page">SIPE</span></nav>
+    <p class="toll-demo-note">Prévia local · Tarifas, indicadores comerciais e formulário reproduzidos do protótipo para avaliação do layout.</p>
+    <section class="toll-hero" aria-labelledby="toll-title"><svg class="toll-hero-bg" viewBox="0 0 1120 420" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 380 Q 320 120 1160 220" stroke="#ffcc00" stroke-width="3" stroke-dasharray="18 14" fill="none" /><path d="M-40 340 Q 320 80 1160 180M-40 420 Q 320 160 1160 260" stroke="#fff" stroke-width="1.5" fill="none" /><circle cx="960" cy="80" r="140" fill="#ffcc00" opacity=".2" /></svg>
+      <div class="toll-hero-grid"><div><div class="toll-sipe-badge"><span><Icon name="road" /></span><div><strong>SIPE · Sistema de Informações sobre Pedágios</strong><small>SERVIÇO EXCLUSIVO ESTRADAS.COM.BR</small></div></div><h1 id="toll-title">Informações de pedágios atualizadas para sua empresa</h1><p class="toll-hero-sub">Receba com antecedência reajustes tarifários, novas praças, decisões judiciais e planilhas completas em Excel de todo o Brasil — e evite surpresas no cálculo de frete.</p><div class="toll-hero-ctas"><a class="toll-btn toll-yellow" href="#formulario-sipe">Solicitar Proposta Corporativa</a><a class="toll-btn toll-ghost" href="#previa-planilha">Ver Prévia da Planilha</a></div></div>
+        <aside class="toll-authority" aria-label="Indicadores apresentados no protótipo"><h2><Icon name="shield" />Indicadores de Confiança B2B</h2><dl><div><dt>Quase 20 anos</dt><dd>Atendendo grandes transportadoras e embarcadores</dd></div><div><dt>0% de cancelamentos</dt><dd>Nenhuma assinatura anual cancelada em quase duas décadas</dd></div><div><dt>100% Brasil</dt><dd>Rodovias federais, estaduais, cobrança manual, automática e Free Flow</dd></div></dl><p class="toll-demo-note">Indicadores do protótipo, sujeitos à confirmação editorial.</p></aside>
+      </div>
+    </section>
+    <section class="toll-section toll-about" aria-labelledby="toll-about-title"><div><span class="toll-kicker">O que é o SIPE?</span><h2 id="toll-about-title">Previsibilidade real no custo de pedágio da sua operação</h2><p>O <strong>SIPE (Sistema de Informações sobre Pedágios)</strong> é um serviço exclusivo do portal Estradas.com.br criado para que transportadoras e embarcadores acompanhem antecipadamente tudo o que impacta os custos de pedágio nas rodovias brasileiras.</p><p>Ao receber aumentos tarifários, novas praças, fechamentos e decisões judiciais antes que entrem em vigor, sua empresa evita prejuízos no fechamento de fretes e eleva o profissionalismo e a confiança na relação comercial com clientes, embarcadores e fornecedores.</p></div><ul class="toll-highlights">{['Elimina planilhas desatualizadas e erros na precificação de frete.', 'Respaldo documental com páginas do Diário Oficial e liminares.', 'Envio direto para toda a equipe: comercial, logística e faturamento.'].map(text => <li><span aria-hidden="true">✓</span>{text}</li>)}</ul></section>
+    <section class="toll-section" aria-labelledby="toll-deliverables-title"><div class="toll-section-head"><span class="toll-kicker">Entregáveis inclusos</span><h2 id="toll-deliverables-title">O que você recebe na assinatura do SIPE</h2><p>Todos os dados estratégicos que antes ficavam dispersos em diários oficiais e concessionárias, organizados para o dia a dia da sua empresa.</p></div><div class="toll-deliverables">{deliverables.map((item, index) => <article><span class:list={['toll-feature-icon', { 'toll-excel-icon': index === 3 }]}><Icon name={item.icon} /></span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
+    <TollSpreadsheet />
+    <section class="toll-section" aria-labelledby="toll-steps-title"><div class="toll-section-head"><span class="toll-kicker">Jornada simples</span><h2 id="toll-steps-title">Como funciona na prática</h2></div><ol class="toll-steps">{steps.map((item, index) => <li><span class="toll-step-number" aria-hidden="true">{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol></section>
+    <section class="toll-trust-banner" aria-labelledby="toll-trust-title"><span class="toll-trust-icon"><Icon name="shield" /></span><div><h2 id="toll-trust-title">Quase 20 anos sem um único cancelamento anual</h2><p>Grandes transportadoras e embarcadores confiam no SIPE há quase duas décadas para calcular fretes com seriedade e profissionalismo.</p><small>Afirmação comercial reproduzida do protótipo, ainda não validada nesta prévia.</small></div></section>
+    <TollContact />
+    <section class="toll-section" aria-labelledby="toll-faq-title"><div class="toll-section-head"><h2 id="toll-faq-title">Perguntas Frequentes sobre o SIPE</h2><p>Condições e respostas do modelo apresentado, sujeitas à confirmação comercial.</p></div><div class="toll-faq">{faqData.map(item => <details><summary><h3>{item.q}</h3><Icon name="arrow" /></summary><p>{item.a}</p></details>)}</div></section>
+    <TollAlertDialog /><p id="toll-feedback" class="toll-feedback" role="status"></p>
+  </div></div>
+</PortalLayout>
+<script>
+  import '../scripts/tolls';
+</script>

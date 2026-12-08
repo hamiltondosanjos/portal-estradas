@@ -1,0 +1,158 @@
+.highway-guide { --guide-danger: #b91c1c; --guide-danger-border: #fecaca; background: var(--paper); padding-top: 1.5rem; }
+.guide-container { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+.guide-hero { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgb(15 23 42 / .04); }
+.guide-hero .breadcrumbs { margin-bottom: .75rem; font-weight: 600; }
+.guide-hero .breadcrumbs [aria-current] { color: var(--blue); }
+.guide-hero-top { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 1.25rem; margin-bottom: 1rem; align-items: start; }
+.guide-hero h1 { color: var(--blue); font-size: 1.875rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 .5rem; }
+.guide-hero-top p { color: var(--muted); font-size: .9375rem; margin: 0; max-width: 660px; }
+.guide-state-select { display: grid; gap: .375rem; }
+.guide-state-select label { color: var(--blue); text-transform: uppercase; font-size: .6875rem; font-weight: 800; letter-spacing: .04em; }
+.guide-state-select select { border: 2px solid var(--blue); border-radius: .625rem; background: var(--blue-soft); color: var(--blue); font: inherit; font-size: .8125rem; font-weight: 700; padding: .625rem .75rem; width: 100%; min-height: 44px; cursor: pointer; }
+.guide-state-bar { display: flex; gap: .375rem; align-items: center; min-width: 0; }
+.guide-state-strip { display: flex; align-items: center; gap: .5rem; overflow-x: auto; overscroll-behavior-inline: contain; min-width: 0; flex: 1; padding: .5rem .5rem .75rem; scrollbar-width: thin; scrollbar-color: #9aaed1 var(--blue-soft); }
+.guide-state-chip { display: inline-flex; gap: .25rem; justify-content: center; align-items: center; flex-shrink: 0; min-width: 44px; min-height: 44px; padding: .375rem .75rem; border: 1px solid #cbd5e1; border-radius: 2rem; background: var(--white); color: var(--muted); font-size: .75rem; font-weight: 700; }
+.guide-state-chip .icon { width: 14px; height: 14px; }
+.guide-state-chip[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--yellow); }
+.guide-state-chip:hover { border-color: var(--blue); }
+.guide-scroll { flex-shrink: 0; width: 36px; min-height: 44px; border: 1px solid var(--line); border-radius: .5rem; background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: 1rem; }
+.guide-scroll:disabled { opacity: .35; cursor: default; }
+.guide-state-preview { display: flex; gap: .75rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 1rem; padding: .875rem 1rem; border: 1px solid #cedaf0; border-top: 3px solid var(--yellow); border-radius: .625rem; background: var(--blue-soft); color: var(--blue); }
+.guide-state-preview p { margin: 0; flex: 1 1 400px; font-size: .8125rem; }
+.guide-provenance { color: var(--muted); font-size: .6875rem; margin: .875rem 0 0; }
+.guide-emergency { margin-bottom: 1.5rem; }
+.guide-emergency-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .625rem; }
+.guide-emergency-heading h2 { display: flex; align-items: center; gap: .375rem; color: var(--guide-danger); font-size: .8125rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+.guide-emergency-heading p { color: var(--muted); font-size: .75rem; margin: 0; }
+.guide-emergency-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.guide-emergency-card { position: relative; background: var(--white); border: 1px solid var(--guide-danger-border); border-top: 4px solid var(--guide-danger); border-radius: .75rem; }
+.guide-emergency-card > a { display: flex; flex-direction: column; gap: .25rem; padding: .875rem .75rem; color: var(--ink); }
+.guide-emergency-card > a:hover { background: #fef2f2; text-decoration: none; border-radius: .5rem; }
+.guide-emergency-card strong { font-size: 1.25rem; color: var(--guide-danger); font-weight: 900; letter-spacing: -.02em; }
+.guide-emergency-card span { font-size: .75rem; font-weight: 800; }
+.guide-emergency-card small { font-size: .6875rem; color: var(--muted); padding-right: 2rem; }
+.guide-emergency-card button { position: absolute; right: .25rem; bottom: .25rem; display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--guide-danger); border: 0; border-radius: .375rem; }
+.guide-emergency-card button:hover { background: var(--blue-soft); }
+.guide-emergency-card .icon { width: 18px; height: 18px; }
+.guide-emergency-card.guide-der { border-color: #cedaf0; border-top-color: var(--blue); }
+.guide-der strong { font-size: 1rem; color: var(--blue); }
+.guide-der button { color: var(--blue); }
+.guide-search-panel { background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; margin-bottom: 1.25rem; }
+.guide-search-input { position: relative; margin-bottom: .875rem; }
+.guide-search-input > .icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.guide-search-input input { width: 100%; min-width: 0; padding: .875rem 3rem .875rem 2.875rem; border: 2px solid #cbd5e1; border-radius: .75rem; background: #f8fafc; font-size: .9375rem; }
+.guide-search-input input:focus { border-color: var(--blue); background: var(--white); }
+.guide-search-input input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.guide-search-input button { position: absolute; right: .375rem; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: .5rem; background: var(--blue-soft); color: var(--blue); font-size: 1.25rem; }
+.guide-filter-pills { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.guide-filter-pills button { min-height: 44px; padding: .4375rem .875rem; border: 1px solid #cbd5e1; border-radius: 2rem; background: var(--white); color: var(--muted); font-size: .75rem; font-weight: 700; }
+.guide-filter-pills button:hover { border-color: var(--blue); color: var(--blue); }
+.guide-filter-pills button[aria-pressed=true] { color: var(--white); background: var(--blue); border-color: var(--blue); }
+.guide-filter-pills [data-guide-filter="Free Flow"][aria-pressed=true] { background: var(--yellow); color: var(--blue); }
+.guide-tabs { display: flex; gap: .5rem; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: thin; margin-bottom: 1.25rem; padding-top: .375rem; }
+.guide-tabs button { display: inline-flex; align-items: center; gap: .5rem; flex-shrink: 0; border: 0; border-bottom: 3px solid transparent; min-height: 48px; border-radius: .625rem .625rem 0 0; padding: .75rem 1.125rem; background: transparent; color: var(--muted); font-size: .875rem; font-weight: 700; }
+.guide-tabs button[aria-selected=true] { background: var(--white); border-bottom-color: var(--yellow); color: var(--blue); font-weight: 800; }
+.guide-tabs button:hover { color: var(--blue); background: var(--blue-soft); }
+.guide-results { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .875rem; min-height: 36px; }
+.guide-results p { color: var(--muted); margin: 0; font-size: .8125rem; font-weight: 600; }
+.guide-results .text-button { background: transparent; border: 0; }
+.guide-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem; }
+.guide-entry { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: .875rem; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem; box-shadow: 0 2px 8px rgb(15 23 42 / .04); }
+.guide-entry:hover { border-color: #a5b5d1; }
+.guide-entry h3 { font-size: 1.0625rem; font-weight: 800; color: var(--blue); line-height: 1.25; margin-bottom: .375rem; }
+.guide-entry-tags { display: flex; gap: .375rem; flex-wrap: wrap; }
+.guide-entry-tags span { color: var(--blue); background: var(--blue-soft); font-size: .6875rem; font-weight: 700; border-radius: 2rem; padding: .1875rem .5625rem; }
+.guide-entry-tags .guide-freeflow { background: var(--yellow); font-weight: 800; }
+.guide-road-shields { display: flex; gap: .375rem; flex-wrap: wrap; margin-top: .75rem; }
+.guide-road-shields span { display: inline-flex; font-size: .6875rem; font-weight: 800; padding: .1875rem .5rem; border: 1.5px solid var(--ink); border-radius: .375rem; color: var(--ink); background: var(--white); box-shadow: inset 0 2px 0 #e2e8f0; letter-spacing: .02em; }
+.guide-road-shields .guide-federal { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.guide-entry-summary { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: .625rem 0 .25rem; }
+.guide-details { color: var(--blue); font-size: .75rem; }
+.guide-details summary { display: list-item; width: fit-content; min-height: 44px; padding-block: .75rem; font-weight: 700; }
+.guide-details p { color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: .625rem; padding: .75rem; font-size: .75rem; margin: 0; }
+.guide-when-open, .guide-details[open] .guide-when-closed { display: none; }
+.guide-details[open] .guide-when-open { display: inline; }
+.guide-entry-actions { display: flex; flex-wrap: wrap; gap: .5rem; border-top: 1px solid #f1f5f9; padding-top: .75rem; }
+.guide-entry-actions .button { flex: 1 1 160px; border-radius: .625rem; }
+.guide-entry-actions .icon { width: 16px; height: 16px; }
+.guide-secondary { display: inline-flex; justify-content: center; align-items: center; gap: .375rem; min-height: 44px; padding: .5625rem .6875rem; border-radius: .625rem; border: 1px solid #cedaf0; color: var(--blue); background: var(--blue-soft); font-size: .75rem; font-weight: 700; }
+.guide-secondary:hover { background: var(--yellow); border-color: var(--blue); }
+.guide-empty { padding: 2.25rem 1.25rem; text-align: center; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; }
+.guide-empty h3 { font-size: 1rem; color: var(--blue); margin-bottom: .375rem; }
+.guide-empty p { color: var(--muted); font-size: .8125rem; }
+.guide-reports { margin-top: 2rem; background: var(--blue-soft); border: 1px solid #cedaf0; border-left: 5px solid var(--yellow); border-radius: 1rem; padding: 1.5rem; }
+.guide-reports-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.guide-reports-heading h2 { display: flex; gap: .5rem; align-items: center; color: var(--blue); font-size: 1.125rem; font-weight: 800; margin: 0; }
+.guide-reports-heading > span { color: var(--blue); font-size: .75rem; font-weight: 700; }
+.guide-reports-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; align-items: start; }
+#guide-reports-list { display: grid; gap: .75rem; }
+.guide-report { background: var(--white); border: 1px solid var(--line); border-radius: .75rem; padding: .875rem 1rem; overflow-wrap: anywhere; }
+.guide-report > div { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .375rem; }
+.guide-report strong { color: var(--blue); font-size: .8125rem; font-weight: 800; }
+.guide-report strong span { font-weight: 600; }
+.guide-report small { color: var(--muted); font-size: .6875rem; }
+.guide-report p { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin: 0; white-space: pre-wrap; }
+.guide-report-form { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; padding: 1.125rem; }
+.guide-report-form h3 { color: var(--blue); font-size: .875rem; margin-bottom: .25rem; }
+.guide-report-form > p { font-size: .75rem; color: var(--muted); margin-bottom: .75rem; }
+.guide-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .5rem; }
+.guide-report-form label { display: block; font-size: .6875rem; font-weight: 700; color: var(--blue); }
+.guide-report-form input, .guide-report-form textarea { width: 100%; padding: .5625rem .75rem; min-height: 44px; border-radius: .5rem; border: 1px solid #cbd5e1; font-size: .8125rem; margin-top: .25rem; }
+.guide-report-form .button { width: 100%; }
+#guide-report-feedback { margin: .75rem 0 0; }
+#guide-report-feedback:empty { display: none; }
+.guide-state-footer { margin-top: 3rem; padding-block: 2rem; background: var(--blue-dark); color: var(--white); }
+.guide-state-footer h2 { color: var(--yellow); font-size: .875rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 1.25rem; }
+.guide-regions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+.guide-regions h3 { font-size: .75rem; color: #dbe7ff; margin-bottom: .75rem; }
+.guide-regions > div > div { display: flex; flex-wrap: wrap; gap: .375rem; }
+.guide-regions button { min-width: 40px; min-height: 44px; padding: .375rem .625rem; color: #dbe7ff; background: #132e61; border: 1px solid #48618b; border-radius: .375rem; font-size: .75rem; font-weight: 700; }
+.guide-regions button[aria-pressed=true] { color: var(--blue-dark); background: var(--yellow); border-color: var(--yellow); }
+.guide-state-footer :focus-visible { outline-color: var(--yellow); }
+.guide-action-feedback { position: fixed; z-index: 50; right: 1.25rem; bottom: 1.25rem; max-width: min(420px, calc(100% - 2.5rem)); padding: .875rem 1rem; border: 1px solid var(--yellow); border-radius: .75rem; background: var(--blue); color: var(--white); font-size: .8125rem; font-weight: 600; box-shadow: 0 6px 20px rgb(0 24 77 / .15); margin: 0; }
+.guide-action-feedback:empty { display: none; }
+.is-guide .footer { margin-top: 0; }
+@media (max-width: 1000px) {
+  .guide-hero h1 { font-size: 1.625rem; }
+  .guide-hero-top { grid-template-columns: minmax(0, 1fr) 200px; }
+  .guide-emergency-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-emergency-card.guide-der { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+  .guide-hero { padding: 1.25rem; }
+  .guide-hero-top { grid-template-columns: 1fr; }
+  .guide-state-select { max-width: 320px; }
+  .guide-cards, .guide-reports-grid { grid-template-columns: 1fr; }
+  .guide-entry-actions .button { flex-basis: 180px; }
+  .guide-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .highway-guide { padding-top: 1rem; }
+  .guide-container { width: calc(100% - 1.75rem); }
+  .guide-hero { padding: 1rem; }
+  .guide-hero h1 { font-size: 1.375rem; }
+  .guide-hero-top p { font-size: .8125rem; }
+  .guide-state-select { max-width: none; }
+  .guide-state-strip { gap: .375rem; }
+  .guide-scroll { width: 28px; }
+  .guide-state-chip { padding-inline: .625rem; }
+  .guide-provenance { font-size: .625rem; }
+  .guide-emergency-heading h2 { font-size: .75rem; align-items: flex-start; }
+  .guide-emergency-heading p { font-size: .6875rem; }
+  .guide-emergency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .guide-emergency-card.guide-der { grid-column: 1 / -1; }
+  .guide-emergency-card small { font-size: .625rem; }
+  .guide-search-panel { padding: 1rem; }
+  .guide-search-input input { font-size: .8125rem; padding-left: 2.5rem; }
+  .guide-search-input > .icon { left: .75rem; width: 18px; }
+  .guide-filter-pills button { font-size: .6875rem; padding-inline: .75rem; }
+  .guide-tabs button { font-size: .8125rem; padding-inline: .875rem; }
+  .guide-entry { padding: 1rem; }
+  .guide-entry h3 { font-size: 1rem; }
+  .guide-entry-actions .button { flex-basis: 100%; }
+  .guide-entry-actions .guide-secondary { flex: 1; }
+  .guide-reports { padding: 1rem; border-left-width: 3px; }
+  .guide-reports-heading h2 { font-size: 1rem; }
+  .guide-form-row { grid-template-columns: 1fr; }
+  .guide-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}

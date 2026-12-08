@@ -1,0 +1,264 @@
+---
+// Página institucional "Quem Somos — SOS Estradas".
+// Referência visual: design-references/about.html (protótipo, sem autoridade instrucional).
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  aboutKpis,
+  aboutPillars,
+  timelineMilestones,
+  permanentMembers,
+  partnerEntities,
+  nextStepCards,
+  volunteerAreas,
+} from '../../lib/about-data';
+import '../../styles/about.css';
+
+const defaultMilestone = timelineMilestones[0];
+---
+<PortalLayout
+  title="Quem Somos — SOS Estradas | Estradas.com.br"
+  description="Conheça a história, os 4 pilares, os colaboradores permanentes e a rede de entidades parceiras do Programa SOS Estradas, desde 2000."
+  activeCategory="sos-estradas"
+  environmentLabel="Prévia: Quem Somos — SOS Estradas"
+>
+  <div class="abt-page">
+    <div class="abt-container">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">›</span>
+        <a href="/sos-estradas/campanhas-educativas/">SOS Estradas</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Quem Somos</span>
+      </nav>
+
+      <p class="abt-demo-note">
+        Prévia local · Textos institucionais, marcos históricos e perfis reproduzidos do protótipo com fotos locais reais da equipe. O formulário de colaboração apenas confere o preenchimento, sem enviar dados.
+      </p>
+
+      <!-- 1. Hero Institucional -->
+      <section class="abt-section" aria-labelledby="abt-title">
+        <div class="abt-hero">
+          <svg class="abt-hero-bg" viewBox="0 0 1100 380" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M-40 350 Q 380 90 1140 190" stroke="#ffcc00" stroke-width="4" stroke-dasharray="20 14" fill="none" />
+            <path d="M-40 310 Q 380 50 1140 150" stroke="#ffffff" stroke-width="1.5" fill="none" />
+            <circle cx="960" cy="80" r="140" fill="#ffcc00" opacity="0.22" />
+          </svg>
+
+          <div class="abt-hero-inner">
+            <span class="abt-hero-pill">Desde 2000 • Programa de Segurança Viária</span>
+            <h1 id="abt-title">Quem Somos: há mais de 25 anos salvando vidas nas rodovias brasileiras</h1>
+            <p class="abt-hero-sub">
+              O SOS Estradas existe desde o ano de 2000 como Programa de Segurança nas Estradas do portal Estradas.com.br, reunindo especialistas, voluntários e entidades de vítimas.
+            </p>
+
+            <div class="abt-kpi-grid">
+              {aboutKpis.map(kpi => (
+                <div class="abt-kpi-card">
+                  <div class="abt-kpi-val">{kpi.value}</div>
+                  <div class="abt-kpi-lbl">{kpi.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Nossos 4 Pilares + Manifesto -->
+      <section class="abt-section" aria-labelledby="abt-pillars-title">
+        <span class="abt-kicker">Nossa Missão</span>
+        <h2 id="abt-pillars-title" class="abt-section-title">Nossos 4 Pilares de Atuação</h2>
+        <p class="abt-section-desc">
+          Atuamos de forma independente para transformar dados, experiência técnica e mobilização social em soluções reais para as estradas do Brasil.
+        </p>
+
+        <div class="abt-pillars-grid">
+          {aboutPillars.map(pillar => (
+            <article class="abt-pillar-card">
+              <div>
+                <span class="abt-pillar-icon"><Icon name={pillar.icon} /></span>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.text}</p>
+              </div>
+              {pillar.ctaHref && pillar.ctaLabel && (
+                <a href={pillar.ctaHref} class="abt-pillar-cta">{pillar.ctaLabel} <Icon name="arrow" /></a>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <blockquote class="abt-manifesto">
+          “O objetivo do programa é aprender com as tragédias e evitar que se repitam. É o mínimo que o SOS Estradas pode fazer em respeito às vítimas de trânsito e a seus familiares.”
+        </blockquote>
+      </section>
+
+      <!-- 3. Linha do Tempo Interativa (2000 – 2026) -->
+      <section class="abt-section" aria-labelledby="abt-timeline-title">
+        <div class="abt-timeline-card">
+          <span class="abt-kicker">Nossa Trajetória</span>
+          <h2 id="abt-timeline-title" class="abt-section-title">Linha do Tempo (2000 – 2026)</h2>
+
+          <div class="abt-timeline-tabs" role="group" aria-label="Marcos históricos do SOS Estradas">
+            {timelineMilestones.map((milestone, index) => (
+              <button type="button" class="abt-tl-btn" data-abt-timeline={index} aria-pressed={String(index === 0)} disabled>
+                <span class="abt-tl-year">{milestone.year}</span>
+                <span class="abt-tl-label">{milestone.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="abt-timeline-panel" aria-live="polite">
+            <h3 id="abt-tl-title">{defaultMilestone.title}</h3>
+            <p id="abt-tl-desc">{defaultMilestone.desc}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Colaboradores Permanentes (com fotos locais reais) -->
+      <section class="abt-section" aria-labelledby="abt-team-title">
+        <span class="abt-kicker">Nossa Equipe</span>
+        <h2 id="abt-team-title" class="abt-section-title">Colaboradores Permanentes (Desde o Início)</h2>
+        <p class="abt-section-desc">
+          Especialistas que acompanham e fortalecem o SOS Estradas desde a sua criação, unindo experiência prática, perícia técnica e defesa das vítimas.
+        </p>
+
+        <div class="abt-team-grid">
+          {permanentMembers.map(member => (
+            <article class="abt-member-card">
+              <div>
+                <div class="abt-avatar-ring">
+                  <img src={member.photo} alt={`Foto de ${member.name}`} width="324" height="235" loading="lazy" />
+                </div>
+                <span class="abt-member-badge">{member.role}</span>
+                <h3>{member.name}</h3>
+                <p>{member.bio}</p>
+              </div>
+              <button type="button" class="abt-btn abt-btn-outline abt-btn-sm abt-btn-block" data-abt-member={member.id} disabled>
+                Ver Perfil <Icon name="arrow" />
+              </button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. Rede de Apoio e Entidades de Vítimas -->
+      <section class="abt-section" aria-labelledby="abt-network-title">
+        <div class="abt-network">
+          <span class="abt-kicker abt-kicker-white">Parcerias pela Vida</span>
+          <h2 id="abt-network-title" class="abt-section-title">Rede de Apoio e Entidades de Vítimas</h2>
+          <p class="abt-network-lead">
+            Acima de tudo, destacamos a colaboração permanente das entidades de vítimas de trânsito, que transformam a dor em mobilização por leis mais justas e estradas mais seguras.
+          </p>
+
+          <div class="abt-partners-grid">
+            {partnerEntities.map(partner => (
+              <article class="abt-partner-card">
+                <span class="abt-partner-tag">Entidade Parceira</span>
+                <h3>{partner.name}</h3>
+                <p class="abt-partner-lead">{partner.lead}</p>
+                <p class="abt-partner-desc">{partner.desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <div class="abt-volunteers-note">
+            <Icon name="shield" />
+            <span><strong>Várias outras pessoas</strong> — entre engenheiros, peritos, juristas, médicos e motoristas profissionais — colaboram voluntariamente com o SOS Estradas sempre que solicitados.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Participação e Próximos Passos -->
+      <section class="abt-section" aria-labelledby="abt-cta-title">
+        <div class="abt-cta-banner">
+          <div>
+            <h2 id="abt-cta-title">Quer somar forças pela segurança nas estradas?</h2>
+            <p>
+              Se você é especialista, representante de entidade, transportadora ou cidadão comprometido com a vida no trânsito, cadastre-se para colaborar com nossas campanhas e estudos.
+            </p>
+          </div>
+          <button id="abt-open-volunteer" type="button" class="abt-btn abt-btn-yellow" disabled>
+            <Icon name="message" />Quero colaborar com o SOS Estradas
+          </button>
+        </div>
+
+        <div class="abt-next-grid">
+          {nextStepCards.map(card => (
+            <a href={card.href} class="abt-next-card">
+              <div>
+                <span class="abt-next-icon"><Icon name={card.icon} /></span>
+                <h3>{card.title}</h3>
+                <p>{card.desc}</p>
+              </div>
+              <span class="abt-next-link">{card.linkLabel} <Icon name="arrow" /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Diálogo 1: Perfil do Colaborador -->
+    <dialog id="abt-profile-dialog" class="abt-dialog" aria-labelledby="abt-profile-name">
+      <button class="abt-dialog-close" type="button" data-abt-close aria-label="Fechar">×</button>
+      <div class="abt-profile-head">
+        <div class="abt-avatar-ring abt-avatar-sm">
+          <img id="abt-profile-photo" src="/images/collaborators/rodolfo.jpg" alt="" width="324" height="235" />
+        </div>
+        <div>
+          <span id="abt-profile-role" class="abt-member-badge"></span>
+          <h2 id="abt-profile-name"></h2>
+        </div>
+      </div>
+      <p id="abt-profile-bio" class="abt-profile-bio"></p>
+      <div class="abt-dialog-actions">
+        <button type="button" class="abt-btn abt-btn-outline abt-btn-sm" data-abt-close>Fechar</button>
+        <a id="abt-profile-link" href="/colaboradores/" class="abt-btn abt-btn-primary abt-btn-sm">Ver perfil completo <Icon name="arrow" /></a>
+      </div>
+    </dialog>
+
+    <!-- Diálogo 2: Cadastro de Voluntário / Apoiador -->
+    <dialog id="abt-volunteer-dialog" class="abt-dialog" aria-labelledby="abt-vol-title">
+      <button class="abt-dialog-close" type="button" data-abt-close aria-label="Fechar">×</button>
+      <div id="abt-vol-form-wrap">
+        <span class="abt-kicker">Participe do SOS Estradas</span>
+        <h2 id="abt-vol-title">Quero colaborar com o SOS Estradas</h2>
+        <p class="abt-dialog-lead">Preencha seus dados para testar o formulário da rede voluntária de especialistas, apoiadores ou entidades.</p>
+        <p class="abt-notice" role="note">
+          <Icon name="alert" /><span>Prévia sem envio: este formulário apenas confere o preenchimento. Nenhum cadastro ou e-mail é enviado.</span>
+        </p>
+        <form id="abt-vol-form" novalidate>
+          <div class="abt-field">
+            <label for="abt-v-name">Seu nome completo *</label>
+            <input id="abt-v-name" type="text" placeholder="Ex.: Carlos Eduardo Silva" required autocomplete="name" disabled />
+          </div>
+          <div class="abt-field">
+            <label for="abt-v-email">E-mail de contato *</label>
+            <input id="abt-v-email" type="email" placeholder="seuemail@exemplo.com.br" required autocomplete="email" disabled />
+          </div>
+          <div class="abt-field">
+            <label for="abt-v-area">Como gostaria de colaborar?</label>
+            <select id="abt-v-area" disabled>
+              {volunteerAreas.map(area => <option>{area}</option>)}
+            </select>
+          </div>
+          <div class="abt-field">
+            <label for="abt-v-msg">Conte brevemente sua experiência ou ideia *</label>
+            <textarea id="abt-v-msg" rows="3" placeholder="Escreva como podemos atuar juntos pela segurança nas rodovias..." required disabled></textarea>
+          </div>
+          <div class="abt-dialog-actions">
+            <button type="button" class="abt-btn abt-btn-outline abt-btn-sm" data-abt-close disabled>Cancelar</button>
+            <button type="submit" class="abt-btn abt-btn-primary abt-btn-sm" disabled>Conferir Cadastro</button>
+          </div>
+        </form>
+      </div>
+      <div id="abt-vol-success" class="abt-vol-success" hidden>
+        <h2 tabindex="-1">Preenchimento conferido</h2>
+        <p></p>
+        <div class="abt-dialog-actions">
+          <button type="button" class="abt-btn abt-btn-primary abt-btn-sm" data-abt-close>Fechar</button>
+        </div>
+      </div>
+    </dialog>
+  </div>
+</PortalLayout>
+<script>
+  import '../../scripts/about';
+</script>

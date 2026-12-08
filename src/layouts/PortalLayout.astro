@@ -1,0 +1,158 @@
+---
+import '../styles/portal.css';
+import { isDemoMode, getCategories } from '../lib/wordpress';
+import type { WordPressCategory } from '../lib/wordpress';
+import { buildNavigation } from '../lib/navigation';
+import Icon from '../components/Icon.astro';
+interface Props { title: string; description?: string; article?: boolean; activeCategory?: string; categories?: WordPressCategory[]; guide?: boolean; tolls?: boolean; environmentLabel?: string }
+const { title, description, article = false, activeCategory = '', categories: suppliedCategories, guide = false, tolls = false, environmentLabel } = Astro.props;
+let categories = suppliedCategories ?? [];
+if (!suppliedCategories) {
+  try { categories = await getCategories(); } catch (error) { console.error('Categorias locais indisponíveis:', error); }
+}
+const navigationLinks = buildNavigation(categories, {
+  pathname: Astro.url.pathname,
+  activeCategory,
+  article,
+  guide,
+  tolls,
+});
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body class:list={{ 'is-article': article, 'is-guide': guide }}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="environment"><div class="wrap">Projeto local <span aria-hidden="true">·</span> {environmentLabel ?? (tolls ? 'Prévia do SIPE' : guide ? 'Prévia do guia de rodovias' : isDemoMode() ? 'Demonstração com textos fictícios' : 'Conteúdo do WordPress local')}</div></div>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="brand" href="/" aria-label="Estradas.com.br — página inicial"><img src="/images/estradas-logo.png" alt="Estradas.com.br — O portal de rodovias do Brasil" width="400" height="100" /></a>
+        <a class="campaign" href="/#seguranca"><span class="campaign-year">2030<small>SOS</small></span><span><strong>No trânsito, cada vida importa.</strong><small>Segurança nas rodovias é compromisso de todos.</small></span><Icon name="shield" /></a>
+        <a class="header-community" href={article ? '#comentarios' : '/#voz-da-estrada'}><Icon name="message" /><span>A voz de quem<br /><strong>vive a estrada</strong></span></a>
+      </div>
+    </header>
+    <div class="nav-shell">
+      <div class="wrap nav-inner">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false"><Icon name="menu" />Menu</button>
+        <nav id="main-nav" class="navigation" aria-label="Navegação principal">
+          {navigationLinks.map(item =>
+            item.children ? (
+              <details class="nav-dropdown">
+                <summary class:list={['nav-dropdown-trigger', { active: item.active }]}>
+                  <span>{item.label}</span>
+                  <Icon name="chevron" />
+                </summary>
+                <ul class="nav-dropdown-menu" aria-label={`Submenu ${item.label}`}>
+                  {item.children.map(child => (
+                    <li>
+                      <a href={child.href} class:list={{ active: child.active }} aria-current={child.active ? 'page' : undefined}>
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a class:list={{ active: item.active }} href={item.href} aria-current={item.active ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ),
+          )}
+        </nav>
+        <form class="search" action="/" role="search">
+          <label class="sr-only" for="site-search">Buscar notícias</label>
+          <input id="site-search" name="q" type="search" placeholder="Buscar rodovia, pedágio, obra…" />
+          <button type="submit" aria-label="Buscar"><Icon name="search" /></button>
+        </form>
+      </div>
+    </div>
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div><a class="brand" href="/"><img src="/images/estradas-logo.png" alt="Estradas.com.br" width="400" height="100" loading="lazy" /></a><p>Informação, segurança e a voz de quem<br />roda pelo Brasil todos os dias.</p></div>
+        <div><h2>Editorias</h2><div class="footer-links">{navigationLinks.map(item => <a href={item.href}>{item.label}</a>)}</div></div>
+        <div><h2>Juntos na estrada</h2><p>Um espaço para motoristas,<br />caminhoneiros e viajantes.</p><a class="footer-cta" href="/#voz-da-estrada">Conheça a Voz da Estrada <Icon name="arrow" /></a></div>
+      </div>
+      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Estradas.com.br</span><span>Ambiente de desenvolvimento local</span></div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#main-nav');
+      const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown'));
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      toggle?.addEventListener('click', () => {
+        const nextOpen = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(nextOpen));
+        if (!nextOpen) dropdowns.forEach(d => { d.open = false; });
+      });
+
+      nav?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          const openDropdown = dropdowns.find(d => d.open);
+          if (openDropdown) {
+            openDropdown.open = false;
+            openDropdown.querySelector<HTMLElement>('summary')?.focus();
+            return;
+          }
+          toggle?.setAttribute('aria-expanded', 'false');
+          toggle?.focus();
+        }
+      });
+
+      dropdowns.forEach(dropdown => {
+        const summary = dropdown.querySelector<HTMLElement>('summary');
+        let openedByHover = false;
+
+        dropdown.addEventListener('mouseenter', () => {
+          if (finePointer.matches && window.innerWidth > 900 && !dropdown.open) {
+            dropdown.open = true;
+            openedByHover = true;
+          }
+        });
+        dropdown.addEventListener('mouseleave', () => {
+          if (finePointer.matches && window.innerWidth > 900 && openedByHover) {
+            dropdown.open = false;
+            openedByHover = false;
+          }
+        });
+        summary?.addEventListener('click', event => {
+          if (openedByHover && dropdown.open) {
+            event.preventDefault();
+            openedByHover = false;
+          }
+        });
+        dropdown.addEventListener('focusout', event => {
+          const next = event.relatedTarget as Node | null;
+          if (window.innerWidth > 900 && (!next || !dropdown.contains(next))) {
+            dropdown.open = false;
+            openedByHover = false;
+          }
+        });
+        dropdown.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            dropdown.open = false;
+            openedByHover = false;
+            toggle?.setAttribute('aria-expanded', 'false');
+          });
+        });
+      });
+
+      document.addEventListener('click', event => {
+        const target = event.target as Node | null;
+        dropdowns.forEach(dropdown => {
+          if (dropdown.open && target && !dropdown.contains(target)) {
+            dropdown.open = false;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

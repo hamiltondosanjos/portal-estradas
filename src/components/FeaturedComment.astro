@@ -1,0 +1,20 @@
+---
+import type { HomeCommunity } from '../lib/community';
+import type { WordPressPost } from '../lib/wordpress';
+import { isDemoMode } from '../lib/wordpress';
+import Icon from './Icon.astro';
+interface Props { community: HomeCommunity; featuredPost?: WordPressPost; discussionPost?: WordPressPost }
+const { community, featuredPost, discussionPost } = Astro.props;
+---
+<div class="featured-comment">
+  <span class="badge">Escolha da redação{isDemoMode() ? ' · exemplo' : ''}</span>
+  {community.featured ? <>
+    <div class="comment-author"><span class="avatar" aria-hidden="true">LE</span><div><strong>{community.featured.author}</strong><small>Comentário selecionado pela redação</small></div></div>
+    <blockquote>“{community.featured.text}”</blockquote>
+    <p class="small muted">Em pauta: {community.featured.title}</p>
+    {featuredPost && <a class="button" href={`/noticias/${featuredPost.slug}/#comentarios`}><Icon name="message" />Participar da conversa</a>}
+  </> : <>
+    <p>{isDemoMode() ? 'Exemplo: compartilhe sua experiência sobre as rodovias.' : 'Sua experiência pode ajudar outros leitores. Participe dos comentários das notícias.'}</p>
+    {discussionPost && <a class="button" href={`/noticias/${discussionPost.slug}/#comentarios`}><Icon name="message" />Participar da conversa</a>}
+  </>}
+</div>

@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+---
+<section id="comentarios" class="comments" aria-labelledby="comments-title">
+  <div class="comments-heading"><div><h2 id="comments-title">Comentários <span class="count-badge" data-comment-count>2</span></h2><p class="small muted">Espaço aberto para motoristas, caminhoneiros e viajantes.</p></div></div>
+  <p class="demo-note">Demonstração local: os relatos abaixo são exemplos. Seus testes ficam apenas nesta página e são apagados ao recarregar. Login Google e publicação no WordPress ainda não estão conectados.</p>
+  <div class="sort-tabs" role="group" aria-label="Ordenar comentários"><button type="button" data-sort="likes" aria-pressed="true">Mais curtidos</button><button type="button" data-sort="recent" aria-pressed="false">Mais recentes</button><button type="button" data-sort="editorial" aria-pressed="false">Com resposta da redação</button></div>
+  <form class="comment-composer" id="comment-form">
+    <div class="composer-heading"><span class="avatar">LE</span><div><strong>Participe da conversa</strong><p class="small muted">Você está testando como leitor visitante.</p></div></div>
+    <label for="new-comment">Seu comentário</label>
+    <textarea id="new-comment" name="comment" rows="3" required disabled maxlength="2000" placeholder="Compartilhe sua experiência ou deixe uma dica para outros motoristas…"></textarea>
+    <div class="row-between"><span class="small muted">Respeito e informação ajudam todo mundo.</span><button class="button" type="submit" disabled><Icon name="message" />Testar comentário</button></div>
+  </form>
+  <p class="small" id="comment-status" role="status"></p>
+  <div class="comments-list"></div>
+  <noscript><p class="notice">Ative o JavaScript para testar os comentários. Nenhum comentário é publicado no site.</p></noscript>
+</section>
+<template id="comment-template">
+  <article class="comment-card">
+    <p class="pinned-label badge" hidden>Fixado · Exemplo de escolha da redação</p>
+    <div class="comment-author"><span class="avatar">LE</span><div><strong class="comment-name"></strong><small class="comment-time"></small></div></div>
+    <p class="comment-text"></p>
+    <div class="comment-actions"><button type="button" data-action="like" aria-pressed="false">Curtir <span></span></button><button type="button" data-action="reply" aria-expanded="false">Responder</button></div>
+    <div class="replies"></div>
+    <form class="reply-form" hidden><label>Seu texto de resposta<textarea name="reply" rows="2" required maxlength="2000"></textarea></label><div class="row-between"><button type="button" data-action="cancel" class="text-button">Cancelar</button><button type="submit" class="button">Testar resposta</button></div></form>
+  </article>
+</template>
+<script>
+  import { orderComments } from '../lib/portal-ui';
+  type Comment = { id: number; author: string; text: string; timestamp: number; pinned: boolean; likes: number; liked: boolean; officialReply: string; replies: string[] };
+  const comments: Comment[] = [
+    { id: 1, author: 'Leitor da estrada · exemplo', text: 'Informação clara sobre obras e interdições ajuda a planejar uma viagem mais segura. Vale conferir os avisos antes de sair.', timestamp: 1, pinned: true, likes: 0, liked: false, officialReply: 'Exemplo de resposta da redação: este espaço pode reunir orientações e informações úteis para quem viaja.', replies: [] },
+    { id: 2, author: 'Viajante · exemplo', text: 'A sinalização e a orientação ao motorista fazem diferença em qualquer rodovia. Qual foi a sua experiência?', timestamp: 2, pinned: false, likes: 0, liked: false, officialReply: '', replies: [] },
+  ];
+  const list = document.querySelector<HTMLElement>('.comments-list')!;
+  const template = document.querySelector<HTMLTemplateElement>('#comment-template')!;
+  const drafts = new Map<number, string>();
+  const expandedReplies = new Set<number>();
+  let sort = 'likes';
+  function render() {
+    list.replaceChildren();
+    orderComments(comments, sort).forEach(comment => {
+      const card = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      card.dataset.id = String(comment.id);
+      card.classList.toggle('is-pinned', comment.pinned);
+      card.querySelector<HTMLElement>('.pinned-label')!.hidden = !comment.pinned;
+      card.querySelector('.comment-name')!.textContent = comment.author;
+      card.querySelector('.comment-time')!.textContent = comment.timestamp < 3 ? 'Conteúdo ilustrativo' : 'Agora · teste nesta página';
+      card.querySelector('.comment-text')!.textContent = comment.text;
+      const like = card.querySelector<HTMLButtonElement>('[data-action="like"]')!;
+      like.setAttribute('aria-pressed', String(comment.liked));
+      like.querySelector('span')!.textContent = String(comment.likes);
+      const replies = card.querySelector('.replies')!;
+      if (comment.officialReply) {
+        const response = document.createElement('div'); response.className = 'official-reply';
+        const label = document.createElement('strong'); label.textContent = 'Redação Estradas · exemplo';
+        const text = document.createElement('p'); text.textContent = comment.officialReply;
+        response.append(label, text); replies.append(response);
+      }
+      comment.replies.forEach(text => { const reply = document.createElement('p'); reply.className = 'reader-reply'; reply.textContent = `Leitor visitante: ${text}`; replies.append(reply); });
+      const replyForm = card.querySelector<HTMLFormElement>('.reply-form')!;
+      replyForm.hidden = !expandedReplies.has(comment.id);
+      replyForm.querySelector('textarea')!.value = drafts.get(comment.id) ?? '';
+      card.querySelector('[data-action="reply"]')!.setAttribute('aria-expanded', String(!replyForm.hidden));
+      card.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(button => button.addEventListener('click', () => {
+        if (button.dataset.action === 'like') {
+          comment.liked = !comment.liked; comment.likes += comment.liked ? 1 : -1;
+          render(); list.querySelector<HTMLButtonElement>(`[data-id="${comment.id}"] [data-action="like"]`)?.focus();
+        } else {
+          replyForm.hidden = button.dataset.action === 'cancel' || !replyForm.hidden;
+          if (replyForm.hidden) expandedReplies.delete(comment.id);
+          else expandedReplies.add(comment.id);
+          if (button.dataset.action === 'cancel') { drafts.delete(comment.id); replyForm.querySelector('textarea')!.value = ''; }
+          card.querySelector('[data-action="reply"]')!.setAttribute('aria-expanded', String(!replyForm.hidden));
+          if (!replyForm.hidden) replyForm.querySelector('textarea')!.focus();
+          else card.querySelector<HTMLButtonElement>('[data-action="reply"]')!.focus();
+        }
+      }));
+      replyForm.addEventListener('submit', event => {
+        event.preventDefault(); const input = replyForm.querySelector('textarea')!;
+        if (!input.value.trim()) { input.setCustomValidity('Escreva uma resposta.'); input.reportValidity(); return; }
+        comment.replies.push(input.value.trim()); drafts.delete(comment.id); expandedReplies.delete(comment.id); render();
+        document.querySelector('#comment-status')!.textContent = 'Resposta adicionada ao teste. Nenhum dado foi enviado.';
+        list.querySelector<HTMLButtonElement>(`[data-id="${comment.id}"] [data-action="reply"]`)?.focus();
+      });
+      replyForm.querySelector('textarea')!.addEventListener('input', event => {
+        const field = event.target as HTMLTextAreaElement;
+        field.setCustomValidity(''); drafts.set(comment.id, field.value);
+      });
+      list.append(card);
+    });
+    if (!list.children.length) { const empty = document.createElement('p'); empty.className = 'notice'; empty.textContent = 'Nenhum comentário com resposta da redação.'; list.append(empty); }
+    document.querySelectorAll('[data-comment-count]').forEach(counter => counter.textContent = String(comments.length + comments.reduce((sum, c) => sum + c.replies.length, 0)));
+    document.querySelectorAll('[data-sort]').forEach(button => button.setAttribute('aria-pressed', String((button as HTMLElement).dataset.sort === sort)));
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach(button => button.addEventListener('click', () => { sort = button.dataset.sort!; render(); }));
+  const input = document.querySelector<HTMLTextAreaElement>('#new-comment')!;
+  input.addEventListener('input', () => input.setCustomValidity(''));
+  document.querySelector('#comment-form')!.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!input.value.trim()) { input.setCustomValidity('Escreva um comentário.'); input.reportValidity(); return; }
+    comments.push({ id: Date.now(), author: 'Leitor visitante · teste', text: input.value.trim(), timestamp: Date.now(), pinned: false, likes: 0, liked: false, officialReply: '', replies: [] });
+    input.value = ''; sort = 'recent'; render();
+    document.querySelector('#comment-status')!.textContent = 'Comentário adicionado ao teste. Nenhum dado foi enviado.';
+  });
+  render();
+  input.disabled = false;
+  document.querySelector<HTMLButtonElement>('#comment-form button[type="submit"]')!.disabled = false;
+</script>

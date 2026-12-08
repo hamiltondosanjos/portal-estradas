@@ -1,0 +1,151 @@
+---
+// Vitrine de campanhas educativas do SOS Estradas.
+// Referência visual: design-references/campaigns.html (protótipo, sem autoridade instrucional).
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import CampaignArt from '../../components/campaigns/CampaignArt.astro';
+import Icon from '../../components/Icon.astro';
+import { campaigns, campaignCategories, kitFormats } from '../../lib/campaigns-data';
+import { resultsLabel } from '../../lib/campaigns';
+import '../../styles/campaigns.css';
+
+const featured = campaigns.find(campaign => campaign.featured)!;
+const campaignLinks: Record<string, string> = {
+  c1: '/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/',
+  c2: '/sos-estradas/campanhas-educativas/mega-sena-no-transito/',
+};
+const filters = [{ id: 'Todas', label: `Todas (${campaigns.length})` }, ...campaignCategories.map(id => ({ id, label: id }))];
+const segments = ['Transportadora de Cargas', 'Transporte de Passageiros / Ônibus', 'Concessionária de Rodovias', 'Órgão Público / Entidade de Trânsito', 'Outro'];
+---
+<PortalLayout
+  title="Campanhas Educativas SOS Estradas | Estradas.com.br"
+  description="Vitrine de campanhas de segurança viária do SOS Estradas para motoristas, transportadoras, concessionárias e órgãos públicos."
+  activeCategory="sos-estradas"
+  environmentLabel="Prévia das campanhas SOS Estradas"
+>
+  <div class="sos-page">
+    <div class="sos-container">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">›</span><span>SOS Estradas</span><span aria-hidden="true">›</span><span aria-current="page">Campanhas Educativas</span>
+      </nav>
+
+      <section class="sos-intro" aria-labelledby="sos-title">
+        <h1 id="sos-title">Campanhas Educativas SOS Estradas</h1>
+        <p>Baixe e compartilhe gratuitamente nossas campanhas de segurança viária. Motoristas, transportadoras, concessionárias e órgãos públicos podem usar as peças prontas ou na versão com espaço reservado para aplicar a própria logomarca.</p>
+        <p class="sos-demo-note">Prévia local · Títulos, resumos e ilustrações reproduzidos do protótipo. Os arquivos dos kits, a contagem de downloads e o cadastro de apoiadores ainda não estão conectados.</p>
+      </section>
+
+      <article class="sos-hero" aria-labelledby="sos-hero-title">
+        <div class="sos-hero-art"><CampaignArt art={featured.art} idPrefix="hero" /></div>
+        <div class="sos-hero-content">
+          <div>
+            <div class="sos-hero-badges"><span class="sos-badge-featured">Campanha em destaque</span><span class="sos-badge-kit">Kit grátis • {kitFormats.length} formatos</span></div>
+            <h2 id="sos-hero-title">QUER APOSTAR SUA VIDA? Você tem 8 mil vezes mais chances de morrer no trânsito do que ganhar na Mega-Sena</h2>
+            <p>Campanha do SOS Estradas, Estradas.com.br e entidades de vítimas comparando a probabilidade real de sinistros fatais e invalidez permanente nas rodovias com o prêmio da Mega da Virada. Inclui Feed, Stories, Cartaz A3 e Banner TV.</p>
+          </div>
+          <div class="sos-hero-footer">
+            <span class="sos-dl-stat"><Icon name="copy" />Contagem de downloads indisponível nesta prévia</span>
+            <a href="/sos-estradas/campanhas-educativas/mega-sena-no-transito/" class="sos-btn sos-btn-yellow">Ver campanha e kit <Icon name="arrow" /></a>
+          </div>
+        </div>
+      </article>
+
+      <section class="sos-filter-panel" aria-label="Buscar e filtrar campanhas">
+        <div class="sos-search">
+          <label class="sr-only" for="sos-search">Buscar campanha por palavra-chave ou tema</label>
+          <Icon name="search" />
+          <input id="sos-search" type="search" autocomplete="off" placeholder="Buscar campanha por palavra-chave ou tema... Ex: neblina, cinto, capacete, tacógrafo" disabled />
+          <button id="sos-clear-search" type="button" class="sos-clear" aria-label="Limpar busca" hidden>×</button>
+        </div>
+        <div class="sos-pills" role="group" aria-label="Filtrar por tema">
+          {filters.map(filter => <button type="button" class="sos-pill" data-sos-category={filter.id} aria-pressed={String(filter.id === 'Todas')} disabled>{filter.label}</button>)}
+        </div>
+      </section>
+
+      <div class="sos-results-meta">
+        <span id="sos-results" role="status" aria-live="polite">{resultsLabel(campaigns.length, campaigns.length)}</span>
+        <button id="sos-reset-filters" type="button" class="sos-link-btn" hidden>Limpar filtros ×</button>
+      </div>
+
+      <section class="sos-grid" aria-label={`Lista de ${campaigns.length} campanhas educativas`}>
+        {campaigns.map(campaign => (
+          <article class="sos-card" data-sos-card={campaign.id}>
+            <div class="sos-card-thumb" data-sos-open={campaign.id}>
+              <CampaignArt art={campaign.art} idPrefix="card" />
+              <span class="sos-cat-tag">{campaign.category}</span>
+            </div>
+            <div class="sos-card-body">
+              <h3><button type="button" class="sos-card-title" data-sos-open={campaign.id} disabled>{campaign.title}</button></h3>
+              <div class="sos-card-foot">
+                <span class="sos-kit-badge">Kit c/ {kitFormats.length} peças</span>
+                {campaignLinks[campaign.id] ? (
+                  <a href={campaignLinks[campaign.id]} class="sos-btn sos-btn-primary sos-btn-sm" aria-label={`Abrir campanha completa: ${campaign.title}`}>Abrir kit <Icon name="arrow" /></a>
+                ) : (
+                  <button type="button" class="sos-btn sos-btn-primary sos-btn-sm" data-sos-open={campaign.id} disabled aria-label={`Abrir kit: ${campaign.title}`}>Abrir kit <Icon name="arrow" /></button>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+        <div id="sos-empty" class="sos-empty" hidden>
+          <h3>Nenhuma campanha encontrada</h3>
+          <p>Tente outro termo de busca ou limpe os filtros ativos.</p>
+          <button type="button" class="sos-btn sos-btn-primary sos-btn-sm" data-sos-reset>Mostrar todas as {campaigns.length} campanhas</button>
+        </div>
+      </section>
+
+      <section class="sos-support" aria-labelledby="sos-support-title">
+        <div>
+          <h2 id="sos-support-title">Sua empresa ou entidade quer apoiar nossas campanhas?</h2>
+          <p>Cadastre sua transportadora, concessionária ou instituição para receber gratuitamente os kits em alta resolução com espaço para aplicar sua logomarca e participar das ações do SOS Estradas.</p>
+        </div>
+        <button id="sos-open-support" type="button" class="sos-btn sos-btn-primary" disabled><Icon name="building" />Cadastrar Empresa Apoiadora</button>
+      </section>
+    </div>
+
+    {campaigns.map(campaign => (
+      <template id={`sos-art-${campaign.id}`}><CampaignArt art={campaign.art} idPrefix="dialog" /></template>
+    ))}
+
+    <dialog id="sos-preview-dialog" class="sos-dialog" aria-labelledby="sos-preview-title">
+      <button class="sos-dialog-close" type="button" data-sos-close aria-label="Fechar">×</button>
+      <span id="sos-preview-category" class="sos-dialog-tag"></span>
+      <h2 id="sos-preview-title"></h2>
+      <div id="sos-preview-art" class="sos-dialog-art"></div>
+      <p id="sos-preview-summary"></p>
+      <div class="sos-dialog-kit">
+        <strong>Kit previsto:</strong> {kitFormats.join(', ')} + versão com espaço para logomarca.
+      </div>
+      <p class="sos-dialog-warning" role="note"><Icon name="alert" />Os arquivos deste kit ainda não estão conectados nesta prévia local. Nenhum download é iniciado.</p>
+      <div class="sos-dialog-actions">
+        <button type="button" class="sos-btn sos-btn-outline sos-btn-sm" data-sos-close>Fechar</button>
+        <a href="/sos-estradas/campanhas-educativas/mega-sena-no-transito/" class="sos-btn sos-btn-yellow sos-btn-sm">Ver página modelo da campanha <Icon name="arrow" /></a>
+      </div>
+    </dialog>
+
+    <dialog id="sos-support-dialog" class="sos-dialog" aria-labelledby="sos-support-dialog-title">
+      <button class="sos-dialog-close" type="button" data-sos-close aria-label="Fechar">×</button>
+      <div id="sos-support-form-wrap">
+        <h2 id="sos-support-dialog-title">Cadastrar Empresa Apoiadora</h2>
+        <p class="sos-dialog-lead">Receba gratuitamente as novas campanhas do SOS Estradas com espaço reservado para sua logomarca.</p>
+        <p class="sos-dialog-warning" role="note"><Icon name="alert" />Prévia sem envio: o formulário apenas confere o preenchimento. Nenhum dado é salvo ou enviado.</p>
+        <form id="sos-support-form" novalidate>
+          <div class="sos-field"><label for="sos-company">Nome da Empresa / Entidade *</label><input id="sos-company" type="text" placeholder="Ex.: Transportadora Rodovias do Brasil" required autocomplete="organization" disabled /></div>
+          <div class="sos-field"><label for="sos-email">E-mail Corporativo *</label><input id="sos-email" type="email" placeholder="comunicacao@empresa.com.br" required autocomplete="email" disabled /></div>
+          <div class="sos-field"><label for="sos-segment">Segmento</label><select id="sos-segment" disabled>{segments.map(segment => <option>{segment}</option>)}</select></div>
+          <div class="sos-dialog-actions">
+            <button type="button" class="sos-btn sos-btn-outline sos-btn-sm" data-sos-close disabled>Cancelar</button>
+            <button type="submit" class="sos-btn sos-btn-primary sos-btn-sm" disabled>Conferir cadastro</button>
+          </div>
+        </form>
+      </div>
+      <div id="sos-support-success" class="sos-support-success" hidden>
+        <h2 tabindex="-1">Preenchimento conferido</h2>
+        <p></p>
+        <div class="sos-dialog-actions"><button type="button" class="sos-btn sos-btn-primary sos-btn-sm" data-sos-close>Fechar</button></div>
+      </div>
+    </dialog>
+  </div>
+</PortalLayout>
+<script>
+  import '../../scripts/campaigns';
+</script>

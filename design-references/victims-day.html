@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dia Mundial em Memória das Vítimas de Trânsito — Estradas.com.br</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (IDENTIDADE OFICIAL ESTRADAS.COM.BR)             */
+    /* ===================================================================== */
+    :root {
+      --blue: #002e8c;
+      --blue-hover: #001f60;
+      --blue-dark: #001a52;
+      --blue-soft: #eef3fc;
+      --blue-border: #d6e2f8;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 46, 140, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.mobile-preview-bg {
+      background-color: #0b1120;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR FIXA DE APRESENTAÇÃO (MODO RODOLFO)                 */
+    /* ===================================================================== */
+    .pres-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .pres-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vp-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .vp-btn:hover { color: #ffffff; }
+
+    .vp-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. VIEWPORT SHELL (DESKTOP vs MOLDURA SMARTPHONE 390PX)               */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 52px);
+      background: var(--bg-page);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar { display: none; }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 790px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #020617;
+      border-radius: 42px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .notch-pill {
+      background: #020617;
+      color: var(--yellow);
+      padding: 2px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (6 BADGES EXPLICATIVOS)                                */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note { display: flex; }
+
+    .ux-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. BOTÕES LIMPOS (AMARELO SEM BORDA AZUL)                             */
+    /* ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* REGRA OBRIGATÓRIA: Botão amarelo limpo, SEM borda azul */
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-white {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 6. CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                               */
+    /* ===================================================================== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header-top {
+      background: var(--blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 13px 0;
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .site-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-sec);
+      padding: 14px 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 7. HERO SOLENE & PLACAR DE IMPACTO + PLAYER DE ÁUDIO                  */
+    /* ===================================================================== */
+    .hero-section {
+      padding: 18px 0 0 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb a:hover { color: var(--blue); text-decoration: underline; }
+    .breadcrumb .current { color: var(--blue); font-weight: 700; }
+
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 40px 38px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 46, 140, 0.22);
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .hero-h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #dbeafe;
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    /* 3 Cards de KPIs em HTML/CSS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .kpi-card.highlight {
+      background: var(--yellow);
+      color: var(--blue);
+      border: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #dbeafe;
+      line-height: 1.35;
+    }
+
+    .kpi-card.highlight .kpi-lbl {
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Barra fina de Player de Áudio Interativo */
+    .audio-bar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .audio-play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .audio-play-btn:hover { background: var(--blue-hover); }
+
+    .audio-meta {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .audio-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .audio-track {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .audio-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.25s linear;
+    }
+
+    .speed-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* 8. BARRA DE NAVEGAÇÃO INTERNA STICKY                                  */
+    /* ===================================================================== */
+    .sticky-subnav {
+      position: sticky;
+      top: 52px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      margin: 22px 0 28px 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .subnav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+    .subnav-links::-webkit-scrollbar { display: none; }
+
+    .subnav-links a {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sec);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .subnav-links a:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 9. SEÇÕES PADRÃO + OS NÚMEROS DE UMA TRAGÉDIA EVITÁVEL                */
+    /* ===================================================================== */
+    .section-block {
+      margin-bottom: 42px;
+      scroll-margin-top: 120px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-sec);
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    /* Gráfico de Barras Horizontais Animadas */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 16px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar-fill.red { background: #dc2626; }
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.yellow { background: var(--yellow); }
+
+    /* Tradutor de Impacto Interativo */
+    .translator-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tr-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      padding: 8px 6px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tr-tab.active {
+      background: #ffffff;
+      color: var(--blue);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 46, 140, 0.12);
+    }
+
+    .translator-display {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      padding: 20px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tr-big-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .tr-text {
+      font-size: 14px;
+      color: var(--text-sec);
+      font-weight: 500;
+    }
+
+    /* 3 Pilares da ONU */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--yellow);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .pillar-desc {
+      font-size: 13.5px;
+      color: var(--text-sec);
+    }
+
+    /* ===================================================================== */
+    /* 10. O MONUMENTO ÀS VÍTIMAS DE TRÂNSITO (2 COLUNAS + ACORDEÃO)         */
+    /* ===================================================================== */
+    .monument-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .monument-art-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e0f2fe;
+    }
+
+    .monument-art-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .monument-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* Acordeão FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .faq-btn:hover { background: var(--blue-soft); }
+
+    .faq-chevron {
+      transition: transform 0.2s;
+      font-weight: 900;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-body {
+      display: none;
+      padding: 0 16px 14px 16px;
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    .faq-item.open .faq-body { display: block; }
+
+    /* ===================================================================== */
+    /* 11. VISTA A CAUSA: CAMISETA OFICIAL & COMO PARTICIPAR                 */
+    /* ===================================================================== */
+    .shirt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .shirt-stage {
+      background: #f1f5f9;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .shirt-stage svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.16));
+    }
+
+    .color-switcher {
+      display: inline-flex;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      gap: 4px;
+    }
+
+    .color-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sec);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .color-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 16px 0 22px 0;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text {
+      font-size: 14px;
+      color: var(--text-sec);
+    }
+
+    .shirt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 12. MURAL DE HOMENAGENS E COMPROMISSO PELA VIDA                       */
+    /* ===================================================================== */
+    .mural-section {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-top: 5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .mural-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .candle-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 46, 140, 0.2);
+    }
+
+    .candle-counter-pill strong {
+      color: var(--yellow);
+      font-size: 15px;
+    }
+
+    .mural-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .mural-form-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-control:focus { border-color: var(--blue); }
+
+    .tributes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tribute-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tribute-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tribute-author {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tribute-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tribute-mem {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .tribute-msg {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .solidarity-btn {
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text-sec);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .solidarity-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .solidarity-btn.active {
+      background: var(--blue);
+      color: var(--yellow);
+      border-color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 13. CENTRAL COMPACTA DE DOWNLOADS & COMPARTILHAMENTO                  */
+    /* ===================================================================== */
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .dl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dl-icon {
+      font-size: 26px;
+    }
+
+    .dl-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .dl-specs {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .share-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .share-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 4px solid var(--yellow);
+      padding: 24px 0;
+      font-size: 12.5px;
+      margin-top: 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 14. MODAL & TOAST                                                     */
+    /* ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-sec);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 350px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--blue);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    /* ===================================================================== */
+    /* 15. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 900px) {
+      .kpi-grid, .numbers-grid, .pillars-grid, .monument-card, .shirt-card, .mural-grid, .downloads-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner { padding: 28px 20px; }
+      .hero-h1 { font-size: 26px; }
+    }
+
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-banner { padding: 24px 18px; border-radius: 14px; }
+    #viewport-shell.mobile-frame .hero-h1 { font-size: 23px; }
+    #viewport-shell.mobile-frame .hero-sub { font-size: 14px; }
+    #viewport-shell.mobile-frame .kpi-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .hero-ctas .btn { width: 100%; }
+    #viewport-shell.mobile-frame .sticky-subnav { top: 34px; }
+    #viewport-shell.mobile-frame .numbers-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .pillars-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .monument-card { grid-template-columns: 1fr; padding: 18px 16px; }
+    #viewport-shell.mobile-frame .shirt-card { grid-template-columns: 1fr; padding: 18px 16px; }
+    #viewport-shell.mobile-frame .shirt-actions .btn { width: 100%; }
+    #viewport-shell.mobile-frame .mural-section { padding: 20px 14px; }
+    #viewport-shell.mobile-frame .mural-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .downloads-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .section-title { font-size: 21px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE APRESENTAÇÃO FIXA NO TOPO (MODO RODOLFO)                     -->
+  <!-- ===================================================================== -->
+  <div class="pres-bar">
+    <div class="pres-inner">
+      <div class="pres-left">
+        <span class="pres-pill">Protótipo UX</span>
+        <span class="pres-title">Protótipo UX • Especial Dia Mundial em Memória das Vítimas</span>
+      </div>
+      <div class="pres-controls">
+        <div class="vp-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA SMARTPHONE 390PX)                 -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <div class="mobile-status-bar">
+      <span>16:30</span>
+      <span class="notch-pill">SOS Estradas</span>
+      <span>🔋 96%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                                -->
+    <!-- =================================================================== -->
+    <header>
+      <div class="site-header-top">
+        <div class="container">
+          <div class="header-top-inner">
+            <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+              <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+                <g transform="skewX(-12) translate(16, 0)">
+                  <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+                </g>
+                <text x="27" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+                <g transform="translate(56, 7)">
+                  <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                  <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+                </g>
+                <text x="98" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+                <text x="256" y="54" fill="#ffcc00" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+              </svg>
+              <span class="logo-slogan">O portal de rodovias do Brasil</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav-bar" aria-label="Menu principal">
+        <div class="container">
+          <div class="nav-links">
+            <a href="#" onclick="event.preventDefault()">HOME</a>
+            <a href="#" onclick="event.preventDefault()">NOTÍCIAS</a>
+            <a href="#" onclick="event.preventDefault()">INFORMAÇÕES DAS ESTRADAS</a>
+            <a href="#" onclick="event.preventDefault()">PEDÁGIOS</a>
+            <a href="#" class="active" onclick="event.preventDefault()">SOS ESTRADAS</a>
+            <a href="#" onclick="event.preventDefault()">FALE CONOSCO</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO SOLENE & PLACAR DE IMPACTO (NOTA UX #1)                     -->
+    <!-- =================================================================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#" onclick="event.preventDefault()">Início</a>
+          <span>›</span>
+          <a href="#" onclick="event.preventDefault()">SOS Estradas</a>
+          <span>›</span>
+          <a href="#" onclick="event.preventDefault()">Campanhas</a>
+          <span>›</span>
+          <span class="current">Dia Mundial em Memória das Vítimas de Trânsito</span>
+        </div>
+
+        <div class="ux-note">
+          <span class="ux-badge">UX 1</span>
+          <div><strong>Hero Solene + KPIs em HTML/CSS:</strong> substitui o antigo infográfico em imagem estática por cards nativos indexáveis pelo Google (SEO), legíveis em qualquer tela de celular e acompanhados de player de áudio para acessibilidade.</div>
+        </div>
+
+        <div class="hero-banner">
+          <!-- Ilustração SVG sutil: Margarida branca sobre faixa de asfalto -->
+          <svg class="hero-bg-svg" viewBox="0 0 1080 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="620,420 820,420 980,0 780,0" fill="#020617" opacity="0.55" />
+            <line x1="720" y1="420" x2="880" y2="0" stroke="#ffcc00" stroke-width="5" stroke-dasharray="22 18" opacity="0.8" />
+            <!-- Margarida branca simbólica -->
+            <g transform="translate(880, 260) scale(1.3)">
+              <ellipse cx="0" cy="-32" rx="10" ry="24" fill="#ffffff" />
+              <ellipse cx="0" cy="32" rx="10" ry="24" fill="#ffffff" />
+              <ellipse cx="-32" cy="0" rx="24" ry="10" fill="#ffffff" />
+              <ellipse cx="32" cy="0" rx="24" ry="10" fill="#ffffff" />
+              <ellipse cx="-23" cy="-23" rx="10" ry="22" transform="rotate(-45 -23 -23)" fill="#ffffff" />
+              <ellipse cx="23" cy="-23" rx="10" ry="22" transform="rotate(45 23 -23)" fill="#ffffff" />
+              <ellipse cx="-23" cy="23" rx="10" ry="22" transform="rotate(45 -23 23)" fill="#ffffff" />
+              <ellipse cx="23" cy="23" rx="10" ry="22" transform="rotate(-45 23 23)" fill="#ffffff" />
+              <circle cx="0" cy="0" r="15" fill="#ffcc00" />
+            </g>
+          </svg>
+
+          <div class="hero-inner">
+            <span class="hero-pill">CAMPANHA ESPECIAL • TERCEIRO DOMINGO DE NOVEMBRO</span>
+            <h1 class="hero-h1">Dia Mundial em Memória das Vítimas de Trânsito: Brasil poderia evitar 20 mil mortes por ano</h1>
+            <p class="hero-sub">
+              Instituída pela ONU para honrar quem partiu, apoiar sobreviventes e cobrar ações efetivas, a data reforça o alerta do SOS Estradas: a maioria das tragédias nas ruas e rodovias pode ser evitada.
+            </p>
+
+            <!-- 3 Cards de KPIs em HTML/CSS -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-val">~37 mil</div>
+                <div class="kpi-lbl">Mortes por ano no trânsito brasileiro (Cenário atual)</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-val">16 mil</div>
+                <div class="kpi-lbl">Meta da ONU até 2030 (Década de Ação pela Segurança Viária)</div>
+              </div>
+              <div class="kpi-card highlight">
+                <div class="kpi-val">20 mil vidas</div>
+                <div class="kpi-lbl">Mortes que poderiam ser evitadas todo ano no Brasil</div>
+              </div>
+            </div>
+
+            <!-- 2 CTAs Limpos (Botão amarelo SEM borda azul) -->
+            <div class="hero-ctas">
+              <a href="#mural" class="btn btn-yellow">🕯️ Acender uma Vela no Mural</a>
+              <a href="#downloads" class="btn btn-outline-white">⬇️ Baixar Kit &amp; Arte da Camiseta</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Player de Áudio Interativo -->
+        <div class="audio-bar-card">
+          <button id="audio-play-btn" type="button" class="audio-play-btn" onclick="toggleAudio()" aria-label="Ouvir reportagem">▶</button>
+          <div class="audio-meta">
+            <div class="audio-title">
+              <span>🎧 Ouvir esta reportagem especial</span>
+              <span id="audio-time">00:00 / 04:15</span>
+            </div>
+            <div class="audio-track" onclick="seekAudio(event)">
+              <div id="audio-fill" class="audio-fill"></div>
+            </div>
+          </div>
+          <button id="audio-speed-btn" type="button" class="speed-btn" onclick="cycleAudioSpeed()">1x</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. BARRA DE NAVEGAÇÃO INTERNA STICKY (NOTA UX #2)                   -->
+    <!-- =================================================================== -->
+    <div class="sticky-subnav">
+      <div class="container">
+        <div class="ux-note" style="margin-top: 8px; margin-bottom: 4px;">
+          <span class="ux-badge">UX 2</span>
+          <div><strong>Navegação Interna Sticky:</strong> divide uma página especial longa em capítulos claros de 1 toque, permitindo que o leitor vá direto aos dados, ao monumento, à camiseta ou ao mural de homenagens.</div>
+        </div>
+        <nav class="subnav-links" aria-label="Navegação da campanha">
+          <a href="#dados">📊 Os Dados</a>
+          <a href="#monumento">🏛️ O Monumento</a>
+          <a href="#camiseta">👕 Camiseta &amp; Ações</a>
+          <a href="#mural">🕯️ Mural de Homenagens</a>
+          <a href="#downloads">⬇️ Downloads</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL                                                  -->
+    <!-- =================================================================== -->
+    <main>
+      <div class="container">
+
+        <!-- ================================================================= -->
+        <!-- 3. SEÇÃO "OS NÚMEROS DE UMA TRAGÉDIA EVITÁVEL" (NOTA UX #3)       -->
+        <!-- ================================================================= -->
+        <section id="dados" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 3</span>
+            <div><strong>Leitura Escaneável + Tradutor de Impacto:</strong> substitui o paredão de texto por barras comparativas animadas e um tradutor interativo que mostra o peso real de 20 mil mortes por dia, por hora e em 10 anos.</div>
+          </div>
+
+          <span class="section-kicker">Panorama Nacional</span>
+          <h2 class="section-title">Os números de uma tragédia evitável</h2>
+          <p class="section-desc">
+            Cumprir a meta assumida pelo Brasil junto à Organização das Nações Unidas significa reduzir pela metade as mortes no trânsito — salvando cerca de 20 mil brasileiros todos os anos.
+          </p>
+
+          <div class="numbers-grid">
+            <!-- Gráfico Comparativo de Barras -->
+            <div class="panel-card">
+              <h3 class="panel-h3">Comparativo Anual de Mortes no Trânsito</h3>
+              <div class="bar-chart">
+                <div>
+                  <div class="bar-row-head">
+                    <span>Realidade Atual no Brasil</span>
+                    <strong style="color:var(--red);">~37.000 mortes/ano</strong>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill red" data-width="100%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-row-head">
+                    <span>Vidas que Poderiam ser Salvas</span>
+                    <strong style="color:#a16207;">~20.000 vidas/ano</strong>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill yellow" data-width="54%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="bar-row-head">
+                    <span>Meta da ONU até 2030</span>
+                    <strong style="color:var(--blue);">~16.000 mortes/ano</strong>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill blue" data-width="43%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tradutor de Impacto Interativo -->
+            <div class="panel-card">
+              <h3 class="panel-h3">Tradutor de Impacto (20 mil mortes evitáveis)</h3>
+              <div class="translator-tabs" role="tablist">
+                <button type="button" class="tr-tab active" onclick="setTranslator('dia', this)">Por Dia</button>
+                <button type="button" class="tr-tab" onclick="setTranslator('hora', this)">Por Hora</button>
+                <button type="button" class="tr-tab" onclick="setTranslator('decada', this)">Em 10 Anos</button>
+              </div>
+              <div id="translator-display" class="translator-display">
+                <div class="tr-big-num">55 famílias / dia</div>
+                <p class="tr-text">55 famílias destruídas todos os dias por mortes evitáveis nas ruas e rodovias do Brasil.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Pilares da ONU -->
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <span class="pillar-icon">🕯️</span>
+              <h3 class="pillar-title">Lembrar</h3>
+              <p class="pillar-desc">Honrar a memória de quem perdeu a vida no trânsito e garantir que cada vítima seja lembrada como uma história, nunca como estatística.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🤝</span>
+              <h3 class="pillar-title">Apoiar</h3>
+              <p class="pillar-desc">Acolher famílias enlutadas, sobreviventes com sequelas permanentes e equipes de resgate que atuam diariamente nas rodovias.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">⚖️</span>
+              <h3 class="pillar-title">Agir</h3>
+              <p class="pillar-desc">Cobrar fiscalização rigorosa, infraestrutura segura, combate à impunidade e respeito absoluto às leis de trânsito.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. SEÇÃO "O MONUMENTO ÀS VÍTIMAS DE TRÂNSITO" (NOTA UX #4)        -->
+        <!-- ================================================================= -->
+        <section id="monumento" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 4</span>
+            <div><strong>Monumento + FAQ em Acordeão:</strong> combina uma ilustração vetorial leve do monumento na Lagoa Rodrigo de Freitas com perguntas expansíveis, mantendo a leitura limpa sem esconder a profundidade histórica.</div>
+          </div>
+
+          <div class="monument-card">
+            <div>
+              <div class="monument-art-wrap">
+                <!-- Ilustração SVG detalhada do Monumento às Vítimas de Trânsito (Lagoa Rodrigo de Freitas, RJ) -->
+                <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Monumento às Vítimas de Trânsito na Lagoa Rodrigo de Freitas">
+                  <defs>
+                    <linearGradient id="skyMon" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0284c7" />
+                      <stop offset="100%" stop-color="#bae6fd" />
+                    </linearGradient>
+                    <linearGradient id="waterMon" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0369a1" />
+                      <stop offset="100%" stop-color="#0ea5e9" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Céu -->
+                  <rect width="460" height="205" fill="url(#skyMon)" />
+                  <!-- Morros do Rio ao fundo -->
+                  <path d="M0 205 L75 110 L155 170 L250 135 L355 155 L460 95 L460 205 Z" fill="#1e3a5f" opacity="0.55" />
+                  <path d="M0 205 L110 148 L210 185 L340 145 L460 175 L460 205 Z" fill="#065f46" opacity="0.45" />
+                  <!-- Lagoa Rodrigo de Freitas -->
+                  <rect y="205" width="460" height="45" fill="url(#waterMon)" />
+                  <!-- Gramado / Calçadão -->
+                  <rect y="250" width="460" height="70" fill="#15803d" opacity="0.85" />
+                  <polygon points="85,250 375,250 420,320 40,320" fill="#cbd5e1" />
+                  <!-- Base do Monumento -->
+                  <rect x="115" y="254" width="230" height="16" rx="2" fill="#94a3b8" />
+                  <!-- 4 Pilares de Concreto Branco com Silhuetas Humanas Vazadas -->
+                  <!-- Pilar 1 -->
+                  <rect x="130" y="96" width="46" height="158" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                  <circle cx="153" cy="144" r="7" fill="#15803d" />
+                  <path d="M142 156 L164 156 L160 182 L162 212 L155 212 L153 188 L151 212 L144 212 L146 182 Z" fill="#15803d" />
+                  <!-- Pilar 2 -->
+                  <rect x="188" y="88" width="44" height="166" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+                  <circle cx="210" cy="146" r="6.5" fill="#1e3a5f" />
+                  <path d="M201 157 L219 157 L216 186 L218 214 L212 214 L210 190 L208 214 L202 214 L204 186 Z" fill="#1e3a5f" />
+                  <!-- Pilar 3 -->
+                  <rect x="244" y="102" width="38" height="152" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                  <circle cx="263" cy="154" r="6" fill="#15803d" />
+                  <path d="M256 164 L270 164 L268 188 L269 212 L264 212 L263 192 L262 212 L257 212 L258 188 Z" fill="#15803d" />
+                  <!-- Pilar 4 (mais estreito) -->
+                  <rect x="294" y="114" width="24" height="140" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+                  <rect x="303" y="160" width="6" height="52" rx="3" fill="#0f172a" opacity="0.7" />
+                </svg>
+              </div>
+              <p class="monument-caption">Monumento às Vítimas de Trânsito — Lagoa Rodrigo de Freitas, Rio de Janeiro (RJ).</p>
+            </div>
+
+            <div>
+              <span class="section-kicker">Símbolo Nacional</span>
+              <h2 class="section-title" style="font-size: 22px;">O Monumento às Vítimas de Trânsito</h2>
+              <p style="font-size: 14.5px; color: var(--text-sec); margin-bottom: 12px;">
+                Inaugurado às margens da Lagoa Rodrigo de Freitas, no Rio de Janeiro, o monumento se tornou o principal símbolo brasileiro da luta pela preservação da vida no trânsito e da mobilização de familiares e entidades como a Trânsito Amigo e o SOS Estradas.
+              </p>
+
+              <!-- 3 Itens em Acordeão -->
+              <div class="faq-list">
+                <div class="faq-item open">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Qual o significado dos 4 pilares do monumento?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    Os quatro pilares de concreto com silhuetas humanas vazadas representam a ausência deixada pelas vítimas nas famílias brasileiras — simbolizando que a luz e a paisagem atravessam o vazio de quem partiu precocemente.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Como surgiu o Dia Mundial em Memória das Vítimas (ONU)?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    A data foi criada em 1993 pela organização britânica RoadPeace e adotada oficialmente pela Assembleia Geral da ONU em 2005, sendo celebrada todo terceiro domingo de novembro em dezenas de países.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Como levar essa homenagem para a sua cidade ou empresa?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    Empresas, transportadoras, escolas e prefeituras podem baixar gratuitamente a arte da camiseta, cartazes e posts digitais abaixo, realizar um minuto de silêncio e compartilhar a campanha nas redes sociais.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. SEÇÃO "VISTA A CAUSA: CAMISETA OFICIAL" (NOTA UX #5)           -->
+        <!-- ================================================================= -->
+        <section id="camiseta" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 5</span>
+            <div><strong>Mockup Interativo da Camiseta Oficial:</strong> transforma a foto estática antiga em uma experiência tátil onde o usuário testa as versões Branca e Preta ao vivo e baixa o arquivo pronto para estamparia em 1 clique.</div>
+          </div>
+
+          <div class="shirt-card">
+            <!-- Esquerda: Mockup SVG + Seletor de Cor -->
+            <div class="shirt-stage">
+              <div id="shirt-svg-container"></div>
+              <div class="color-switcher" role="group" aria-label="Cor da camiseta">
+                <button id="btn-shirt-white" type="button" class="color-btn active" onclick="setShirtColor('white')">Branca (Oficial)</button>
+                <button id="btn-shirt-black" type="button" class="color-btn" onclick="setShirtColor('black')">Preta (Edição Especial)</button>
+              </div>
+            </div>
+
+            <!-- Direita: Passo a Passo + Ações -->
+            <div>
+              <span class="section-kicker">Participe Gratuitamente</span>
+              <h2 class="section-title" style="font-size: 23px;">Vista a Causa: Camiseta Oficial da Campanha</h2>
+              <p style="font-size: 14.5px; color: var(--text-sec);">
+                Qualquer cidadão, empresa, transportadora ou escola pode produzir a camiseta oficial sem custo de licenciamento para ações de conscientização.
+              </p>
+
+              <div class="steps-list">
+                <div class="step-row">
+                  <span class="step-num">1</span>
+                  <div class="step-text"><strong>Baixe a arte oficial</strong> em alta resolução (vetor/PNG) clicando no botão abaixo.</div>
+                </div>
+                <div class="step-row">
+                  <span class="step-num">2</span>
+                  <div class="step-text"><strong>Estampe em sua gráfica local</strong> na versão branca oficial ou preta especial para sua equipe.</div>
+                </div>
+                <div class="step-row">
+                  <span class="step-num">3</span>
+                  <div class="step-text"><strong>Publique uma foto nas redes</strong> usando a hashtag oficial e marque o @Estradas.</div>
+                </div>
+              </div>
+
+              <div class="shirt-actions">
+                <button type="button" class="btn btn-primary" onclick="openShirtModal()">
+                  ⬇️ Baixar Arte da Camiseta (Vetor/PNG)
+                </button>
+                <button type="button" class="btn btn-outline" onclick="copyHashtag()">
+                  📋 Copiar #DiaMundialVitimasDeTransito
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. SEÇÃO "MURAL DE HOMENAGENS E COMPROMISSO PELA VIDA" (UX #6)    -->
+        <!-- ================================================================= -->
+        <section id="mural" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 6</span>
+            <div><strong>Mural de Velas e Solidariedade:</strong> substitui comentários frios por uma homenagem participativa com contador vivo de velas acesas, aumentando o engajamento emocional e o tempo de permanência na página.</div>
+          </div>
+
+          <div class="mural-section">
+            <div class="mural-header">
+              <div>
+                <h2 class="section-title" style="margin-bottom: 4px;">Mural de Homenagens e Compromisso pela Vida</h2>
+                <p style="font-size: 14px; color: var(--text-sec);">Acenda uma vela virtual em memória de quem partiu ou registre seu compromisso por um trânsito mais seguro.</p>
+              </div>
+              <div class="candle-counter-pill">
+                <span>🕯️</span>
+                <span><strong id="candle-count">148</strong> velas acesas em memória das vítimas</span>
+              </div>
+            </div>
+
+            <div class="mural-grid">
+              <!-- Formulário -->
+              <div class="mural-form-card">
+                <h3 style="font-size: 16px; font-weight: 800; color: var(--blue); margin-bottom: 12px;">Deixe sua homenagem</h3>
+                <form id="mural-form" onsubmit="addTribute(event)">
+                  <div class="form-group">
+                    <label for="m-name" class="form-label">Seu nome *</label>
+                    <input id="m-name" type="text" class="form-control" placeholder="Ex.: Ana Paula S." required />
+                  </div>
+                  <div class="form-group">
+                    <label for="m-memory" class="form-label">Em memória de (opcional)</label>
+                    <input id="m-memory" type="text" class="form-control" placeholder="Ex.: Meu irmão Lucas" />
+                  </div>
+                  <div class="form-group">
+                    <label for="m-msg" class="form-label">Mensagem de homenagem ou compromisso *</label>
+                    <textarea id="m-msg" rows="3" class="form-control" placeholder="Escreva sua mensagem de apoio às famílias ou seu compromisso pela vida no trânsito..." required style="resize:none;"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-yellow" style="width: 100%;">
+                    🕯️ Acender Vela e Publicar Homenagem
+                  </button>
+                </form>
+              </div>
+
+              <!-- Lista de Homenagens -->
+              <div id="tributes-list" class="tributes-list">
+                <!-- Renderizado via JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. CENTRAL COMPACTA DE DOWNLOADS & COMPARTILHAMENTO               -->
+        <!-- ================================================================= -->
+        <section id="downloads" class="section-block" style="margin-bottom: 16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+            <div>
+              <span class="section-kicker">Material Gratuito</span>
+              <h2 class="section-title" style="margin-bottom: 0;">Central de Downloads da Campanha</h2>
+            </div>
+            <span style="font-size:13px; font-weight:700; color:var(--blue); background:var(--blue-soft); padding:5px 12px; border-radius:999px;">
+              ⬇️ <strong id="dl-total-count">2.184</strong> downloads realizados
+            </span>
+          </div>
+
+          <div class="downloads-grid">
+            <div class="dl-card">
+              <div>
+                <div class="dl-icon">📱</div>
+                <h3 class="dl-title">Post Instagram &amp; WhatsApp</h3>
+                <p class="dl-specs">1080 × 1080 px • PNG Alta Resolução</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="triggerDownload('dia_mundial_vitimas_post_1080x1080.png')">
+                ⬇️ Baixar Post
+              </button>
+            </div>
+
+            <div class="dl-card">
+              <div>
+                <div class="dl-icon">👕</div>
+                <h3 class="dl-title">Arte da Camiseta Oficial</h3>
+                <p class="dl-specs">SVG Vetorial + PNG 300 DPI</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openShirtModal()">
+                ⬇️ Baixar Arte
+              </button>
+            </div>
+
+            <div class="dl-card">
+              <div>
+                <div class="dl-icon">📄</div>
+                <h3 class="dl-title">Cartaz A3 para Murais</h3>
+                <p class="dl-specs">PDF CMYK • Transportadoras e Escolas</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="triggerDownload('dia_mundial_vitimas_cartaz_A3.pdf')">
+                ⬇️ Baixar Cartaz A3
+              </button>
+            </div>
+          </div>
+
+          <!-- Barra de Compartilhamento -->
+          <div class="share-strip">
+            <span style="font-size: 14px; font-weight: 800; color: var(--blue);">Ajude a espalhar esta mensagem pela vida:</span>
+            <div class="share-btns">
+              <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Compartilhando no WhatsApp...')">WhatsApp</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Compartilhando no X...')">X</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Compartilhando no Facebook...')">Facebook</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="copyPageLink()">🔗 Copiar Link</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Rodapé Oficial -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>© Todos os direitos reservados | <strong>Estradas.com.br</strong> 2026</span>
+          <span>O portal de rodovias do Brasil • SOS Estradas</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: DOWNLOAD DA ARTE DA CAMISETA                                   -->
+  <!-- ===================================================================== -->
+  <div id="shirt-modal" class="modal-overlay" onclick="if(event.target.id==='shirt-modal') closeShirtModal()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeShirtModal()" aria-label="Fechar">✕</button>
+      <span class="section-kicker">Uso Livre e Gratuito</span>
+      <h3 style="font-size:19px; font-weight:800; color:var(--blue); margin-bottom:6px;">👕 Baixar Arte da Camiseta Oficial</h3>
+      <p style="font-size:13px; color:var(--text-sec); margin-bottom:14px;">
+        Arquivo pronto para serigrafia ou DTF em camisetas brancas ou pretas.
+      </p>
+      <div style="background:#f1f5f9; border-radius:12px; padding:18px; display:flex; justify-content:center; margin-bottom:16px;" id="modal-shirt-preview"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeShirtModal()">Fechar</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="triggerDownload('arte_camiseta_dia_mundial_vitimas_300dpi.zip'); closeShirtModal();">
+          ⬇️ Baixar Pacote (Vetor + PNG)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. ESTADO GLOBAL
+    // -----------------------------------------------------------------------
+    let candleCount = 148;
+    let totalDownloads = 2184;
+    let shirtColor = 'white';
+
+    // Áudio simulado (04:15 = 255 segundos)
+    const audioTotalSec = 255;
+    let audioCurrentSec = 0;
+    let audioPlaying = false;
+    let audioTimer = null;
+    const speeds = [1, 1.25, 1.5];
+    let speedIdx = 0;
+
+    const translatorData = {
+      dia: {
+        num: '55 famílias / dia',
+        text: '55 famílias destruídas todos os dias por mortes evitáveis nas ruas e rodovias do Brasil.'
+      },
+      hora: {
+        num: '+2 vidas / hora',
+        text: 'Mais de 2 vidas perdidas a cada hora nas ruas e rodovias — uma tragédia silenciosa e constante.'
+      },
+      decada: {
+        num: '200 mil brasileiros',
+        text: 'Em 10 anos, 200 mil vidas perdidas — o equivalente a uma cidade inteira de médio porte desaparecendo do mapa.'
+      }
+    };
+
+    const tributes = [
+      {
+        id: 't1',
+        author: 'Mariana Oliveira',
+        memory: 'Em memória de meu pai, Sérgio',
+        date: 'Hoje, 11h20',
+        msg: 'Há 4 anos perdemos meu pai por causa de uma ultrapassagem proibida na rodovia. Que esta campanha toque o coração de cada motorista antes de assumir qualquer risco.',
+        solidarity: 24,
+        voted: false
+      },
+      {
+        id: 't2',
+        author: 'Cláudio Ferreira • Caminhoneiro',
+        memory: 'Compromisso pela vida',
+        date: 'Ontem, 19h45',
+        msg: 'Rodo há 18 anos nas BRs e sei que a pressa nunca compensa. Meu compromisso diário é respeitar o limite de velocidade, descansar no tempo certo e voltar seguro para casa.',
+        solidarity: 31,
+        voted: false
+      },
+      {
+        id: 't3',
+        author: 'Prof. Ricardo Almeida',
+        memory: 'Em memória de todas as vítimas',
+        date: 'Há 2 dias',
+        msg: 'Vamos usar a arte da camiseta e o cartaz do SOS Estradas na semana de educação para o trânsito da nossa escola. Conscientizar os jovens é o caminho para mudar esses números.',
+        solidarity: 18,
+        voted: false
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. BARRA SUPERIOR (DESKTOP / CELULAR 390PX E NOTAS DE UX)
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        document.body.classList.add('mobile-preview-bg');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        document.body.classList.remove('mobile-preview-bg');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX ativadas na página' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PLAYER DE ÁUDIO INTERATIVO
+    // -----------------------------------------------------------------------
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateAudioUI() {
+      const pct = (audioCurrentSec / audioTotalSec) * 100;
+      document.getElementById('audio-fill').style.width = pct + '%';
+      document.getElementById('audio-time').textContent = `${formatTime(audioCurrentSec)} / 04:15`;
+      document.getElementById('audio-play-btn').textContent = audioPlaying ? '⏸' : '▶';
+    }
+
+    function toggleAudio() {
+      if (audioPlaying) {
+        audioPlaying = false;
+        clearInterval(audioTimer);
+        audioTimer = null;
+      } else {
+        audioPlaying = true;
+        audioTimer = setInterval(() => {
+          audioCurrentSec += speeds[speedIdx];
+          if (audioCurrentSec >= audioTotalSec) {
+            audioCurrentSec = 0;
+            audioPlaying = false;
+            clearInterval(audioTimer);
+            audioTimer = null;
+          }
+          updateAudioUI();
+        }, 1000);
+      }
+      updateAudioUI();
+    }
+
+    function cycleAudioSpeed() {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      document.getElementById('audio-speed-btn').textContent = speeds[speedIdx] + 'x';
+      showToast(`Velocidade do áudio: ${speeds[speedIdx]}x`);
+    }
+
+    function seekAudio(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioCurrentSec = ratio * audioTotalSec;
+      updateAudioUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. TRADUTOR DE IMPACTO & ACORDEÃO
+    // -----------------------------------------------------------------------
+    function setTranslator(key, btnEl) {
+      document.querySelectorAll('.tr-tab').forEach((b) => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      const data = translatorData[key];
+      document.getElementById('translator-display').innerHTML = `
+        <div class="tr-big-num">${data.num}</div>
+        <p class="tr-text">${data.text}</p>
+      `;
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MOCKUP SVG DA CAMISETA OFICIAL (BRANCA / PRETA)
+    // -----------------------------------------------------------------------
+    function buildShirtSVG(colorMode) {
+      const fill = colorMode === 'black' ? '#111827' : '#ffffff';
+      const stroke = colorMode === 'black' ? '#334155' : '#cbd5e1';
+      const collar = colorMode === 'black' ? '#1f2937' : '#e2e8f0';
+
+      return `
+        <svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mockup Camiseta Oficial da Campanha">
+          <!-- Silhueta da camiseta -->
+          <path d="M88 26 L112 20 Q140 38 168 20 L192 26 L258 68 L234 114 L204 98 L204 278 L76 278 L76 98 L46 114 L22 68 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Gola -->
+          <path d="M112 20 Q140 44 168 20 Q140 34 112 20 Z" fill="${collar}" />
+          <!-- Estampa Circular Amarela Oficial -->
+          <circle cx="140" cy="146" r="52" fill="#ffcc00" />
+          <!-- Silhueta dos 4 Pilares dentro da estampa -->
+          <rect x="116" y="114" width="10" height="32" fill="#0f172a" />
+          <circle cx="121" cy="123" r="2.2" fill="#ffcc00" />
+          <rect x="129" y="111" width="10" height="35" fill="#0f172a" />
+          <circle cx="134" cy="122" r="2" fill="#ffcc00" />
+          <rect x="142" y="115" width="9" height="31" fill="#0f172a" />
+          <circle cx="146.5" cy="124" r="1.8" fill="#ffcc00" />
+          <rect x="154" y="118" width="6" height="28" fill="#0f172a" />
+          <!-- Texto da Estampa -->
+          <text x="140" y="160" text-anchor="middle" fill="#002e8c" font-family="system-ui, sans-serif" font-size="6.4" font-weight="900">DIA MUNDIAL EM MEMÓRIA</text>
+          <text x="140" y="169" text-anchor="middle" fill="#002e8c" font-family="system-ui, sans-serif" font-size="6.2" font-weight="900">DAS VÍTIMAS DE TRÂNSITO</text>
+          <text x="140" y="180" text-anchor="middle" fill="#0f172a" font-family="system-ui, sans-serif" font-size="5.6" font-weight="800" letter-spacing="0.4">LEMBRE. APOIE. AJA.</text>
+        </svg>
+      `;
+    }
+
+    function setShirtColor(mode) {
+      shirtColor = mode;
+      document.getElementById('btn-shirt-white').classList.toggle('active', mode === 'white');
+      document.getElementById('btn-shirt-black').classList.toggle('active', mode === 'black');
+      document.getElementById('shirt-svg-container').innerHTML = buildShirtSVG(mode);
+    }
+
+    function openShirtModal() {
+      document.getElementById('modal-shirt-preview').innerHTML = buildShirtSVG(shirtColor);
+      document.getElementById('shirt-modal').classList.add('open');
+    }
+
+    function closeShirtModal() {
+      document.getElementById('shirt-modal').classList.remove('open');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. MURAL DE HOMENAGENS
+    // -----------------------------------------------------------------------
+    function renderTributes() {
+      document.getElementById('candle-count').textContent = candleCount.toLocaleString('pt-BR');
+      const list = document.getElementById('tributes-list');
+      list.innerHTML = tributes.map((t) => `
+        <article class="tribute-card">
+          <div class="tribute-top">
+            <span class="tribute-author">🕯️ ${escapeHtml(t.author)}</span>
+            <span class="tribute-date">${t.date}</span>
+          </div>
+          ${t.memory ? `<span class="tribute-mem">${escapeHtml(t.memory)}</span>` : ''}
+          <p class="tribute-msg">${escapeHtml(t.msg)}</p>
+          <button type="button" class="solidarity-btn ${t.voted ? 'active' : ''}" onclick="toggleSolidarity('${t.id}')">
+            🤝 Prestar solidariedade (${t.solidarity})
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function addTribute(e) {
+      e.preventDefault();
+      const author = document.getElementById('m-name').value.trim();
+      const memory = document.getElementById('m-memory').value.trim();
+      const msg = document.getElementById('m-msg').value.trim();
+      if (!author || !msg) return;
+
+      candleCount += 1;
+      tributes.unshift({
+        id: 't_' + Date.now(),
+        author,
+        memory: memory ? `Em memória de ${memory}` : 'Compromisso pela vida',
+        date: 'Agora mesmo',
+        msg,
+        solidarity: 1,
+        voted: true
+      });
+
+      document.getElementById('mural-form').reset();
+      renderTributes();
+      showToast('🕯️ Vela acesa! Obrigado por publicar sua homenagem pela vida.');
+    }
+
+    function toggleSolidarity(id) {
+      const item = tributes.find((t) => t.id === id);
+      if (!item) return;
+      item.voted = !item.voted;
+      item.solidarity += item.voted ? 1 : -1;
+      renderTributes();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. DOWNLOADS, CLIPBOARD (EXEC COMMAND) E TOAST
+    // -----------------------------------------------------------------------
+    function triggerDownload(filename) {
+      totalDownloads += 1;
+      document.getElementById('dl-total-count').textContent = totalDownloads.toLocaleString('pt-BR');
+      showToast(`Download iniciado: ${filename}`);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {}
+      showToast(successMsg);
+    }
+
+    function copyHashtag() {
+      copyTextFallback('#DiaMundialVitimasDeTransito', 'Hashtag #DiaMundialVitimasDeTransito copiada!');
+    }
+
+    function copyPageLink() {
+      copyTextFallback('https://estradas.com.br/campanhas/dia-mundial-em-memoria-das-vitimas-de-transito/', 'Link da campanha copiado!');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeShirtModal();
+    });
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      setShirtColor('white');
+      renderTributes();
+      // Animação suave das barras comparativas
+      setTimeout(() => {
+        document.querySelectorAll('.bar-fill').forEach((bar) => {
+          bar.style.width = bar.getAttribute('data-width');
+        });
+      }, 200);
+    });
+  </script>
+</body>
+</html>

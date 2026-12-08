@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rodovias e Estradas de São Paulo (SP) — Estradas.com.br</title>
+  <!-- Google Fonts: Inter (única dependência externa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET MODERNO (IDENTIDADE OFICIAL ESTRADAS.COM.BR)     */
+    /* ===================================================================== */
+    :root {
+      --brand-blue: #002e8c;
+      --brand-blue-hover: #001f60;
+      --brand-blue-dark: #00184d;
+      --brand-blue-soft: #eef3fc;
+      --brand-yellow: #ffcc00;
+      --brand-yellow-hover: #e6b800;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 46, 140, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR DE APRESENTAÇÃO (PARA O RODOLFO)                    */
+    /* ===================================================================== */
+    .presentation-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .presentation-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-badge {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewport-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vp-btn:hover {
+      color: #ffffff;
+    }
+
+    .vp-btn.active {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--brand-yellow);
+      color: var(--brand-yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border-color: var(--brand-yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. SHELL DE VIEWPORT (DESKTOP vs MOLDURA SMARTPHONE 390PX)            */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 54px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar {
+      display: none;
+    }
+
+    /* Moldura realista de Smartphone (390px) */
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #0f172a;
+      border-radius: 40px;
+      box-shadow: 0 28px 65px -12px rgba(0, 46, 140, 0.35), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--brand-blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .status-pill {
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--brand-yellow);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (MODO APRESENTAÇÃO)                                    */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--brand-yellow);
+      border: 2px solid var(--brand-blue);
+      color: var(--brand-blue);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 46, 140, 0.12);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note {
+      display: flex;
+    }
+
+    .ux-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. CABEÇALHO DO PORTAL ESTRADAS.COM.BR                                */
+    /* ===================================================================== */
+    .site-header {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--brand-yellow);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .main-nav a:hover {
+      color: var(--brand-yellow);
+    }
+
+    .main-nav a.active {
+      color: var(--brand-yellow);
+      border-bottom-color: var(--brand-yellow);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* 6. HERO DE SERVIÇO + SELETOR DE ESTADO                                */
+    /* ===================================================================== */
+    .main-body {
+      padding: 24px 0 48px 0;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--brand-blue);
+      text-decoration: underline;
+    }
+
+    .breadcrumb .current {
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 660px;
+    }
+
+    .state-selector-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 220px;
+    }
+
+    .state-selector-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-blue);
+    }
+
+    .state-select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--brand-blue);
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .state-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .state-chips::-webkit-scrollbar { display: none; }
+
+    .state-chip {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .state-chip:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .state-chip.active {
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      border-color: var(--brand-blue);
+    }
+
+    /* Banner de simulação de outro estado */
+    .state-sim-banner {
+      display: none;
+      margin-top: 16px;
+      background: var(--brand-blue-soft);
+      border: 1px solid rgba(0, 46, 140, 0.25);
+      border-left: 4px solid var(--brand-yellow);
+      border-radius: 10px;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--brand-blue);
+    }
+
+    .state-sim-banner.visible {
+      display: flex;
+    }
+
+    .btn-back-sp {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-back-sp:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    /* ===================================================================== */
+    /* 7. FAIXA DE EMERGÊNCIA 1-CLIQUE                                       */
+    /* ===================================================================== */
+    .emergency-section {
+      margin-bottom: 24px;
+    }
+
+    .emergency-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .emergency-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .emergency-hint {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .emergency-card {
+      background: var(--bg-card);
+      border: 1px solid #fecaca;
+      border-top: 4px solid var(--danger);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .emergency-card:hover {
+      transform: translateY(-2px);
+      background: var(--danger-soft);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.12);
+    }
+
+    .emergency-card.der-card {
+      border-color: rgba(0, 46, 140, 0.2);
+      border-top-color: var(--brand-blue);
+    }
+
+    .emergency-card.der-card:hover {
+      background: var(--brand-blue-soft);
+      box-shadow: 0 6px 16px rgba(0, 46, 140, 0.12);
+    }
+
+    .em-number {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--danger);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .der-card .em-number {
+      font-size: 16px;
+      color: var(--brand-blue);
+    }
+
+    .em-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .em-desc {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* ===================================================================== */
+    /* 8. BUSCADOR INTELIGENTE & FILTROS RÁPIDOS                             */
+    /* ===================================================================== */
+    .search-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 44px 14px 46px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 46, 140, 0.1);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .filter-pill.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .filter-pill.freeflow-pill.active {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border-color: var(--brand-blue);
+    }
+
+    /* ===================================================================== */
+    /* 9. NAVEGAÇÃO POR ABAS DE CATEGORIA                                    */
+    /* ===================================================================== */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--brand-blue);
+      background: rgba(0, 46, 140, 0.04);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .tab-btn.active {
+      color: var(--brand-blue);
+      border-bottom-color: var(--brand-yellow);
+      background: #ffffff;
+      border-radius: 10px 10px 0 0;
+      font-weight: 800;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ===================================================================== */
+    /* 10. GRID DE CARDS DE CONCESSIONÁRIAS & ÓRGÃOS                         */
+    /* ===================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .conc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .conc-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      box-shadow: var(--shadow-md);
+    }
+
+    .conc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .conc-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      line-height: 1.25;
+    }
+
+    .conc-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .region-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+    }
+
+    .freeflow-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border: 1px solid rgba(0, 46, 140, 0.2);
+    }
+
+    /* Plaquinhas visuais de rodovia (SP-348, BR-116) */
+    .highway-shields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shield {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      border: 1.5px solid #0f172a;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: inset 0 2px 0 #e2e8f0;
+    }
+
+    .shield.federal {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      box-shadow: inset 0 2px 0 rgba(0, 46, 140, 0.15);
+    }
+
+    .conc-summary {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .expand-btn {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--brand-blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .expand-btn:hover {
+      text-decoration: underline;
+    }
+
+    .conc-details {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .conc-details.open {
+      display: block;
+    }
+
+    .conc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-call {
+      flex: 1 1 160px;
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-call:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    .btn-sec {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border: 1px solid rgba(0, 46, 140, 0.18);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .btn-sec:hover {
+      background: var(--brand-yellow);
+      border-color: var(--brand-blue);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      color: var(--brand-blue);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-light);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .btn-reset-empty {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border: 1.5px solid var(--brand-blue);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* 11. BLOCO DE PARTICIPAÇÃO / RELATOS DOS MOTORISTAS EM SP              */
+    /* ===================================================================== */
+    .reports-section {
+      margin-top: 32px;
+      background: var(--brand-blue-soft);
+      border: 1px solid rgba(0, 46, 140, 0.15);
+      border-left: 5px solid var(--brand-yellow);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .reports-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .reports-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .reports-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .reports-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .report-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .report-author {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .report-time {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .report-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .report-form-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .report-form-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+    }
+
+    .report-form-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      resize: none;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .btn-submit-report {
+      width: 100%;
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit-report:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    /* ===================================================================== */
+    /* 12. RODAPÉ COMPACTO COM GRADE DE ESTADOS (SEO INTERNO)                */
+    /* ===================================================================== */
+    .site-footer {
+      background: var(--brand-blue-dark);
+      color: #ffffff;
+      border-top: 4px solid var(--brand-yellow);
+      padding: 32px 0 24px 0;
+    }
+
+    .footer-seo-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-yellow);
+      margin-bottom: 16px;
+    }
+
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .region-col h4 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .region-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .region-links button {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #dbeafe;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .region-links button:hover,
+    .region-links button.active-uf {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border-color: var(--brand-yellow);
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #93c5fd;
+    }
+
+    /* ===================================================================== */
+    /* 13. TOAST DE FEEDBACK                                                 */
+    /* ===================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: 1.5px solid var(--brand-yellow);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-yellow);
+      flex-shrink: 0;
+    }
+
+    /* ===================================================================== */
+    /* 14. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .main-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .emergency-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards-grid { grid-template-columns: 1fr; }
+      .reports-grid { grid-template-columns: 1fr; }
+      .regions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Regras forçadas quando o usuário clica em "Celular (Na Estrada)" */
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .main-nav { display: none; }
+    #viewport-shell.mobile-frame .mobile-menu-btn { display: inline-flex; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-card { padding: 18px 16px; }
+    #viewport-shell.mobile-frame .hero-title { font-size: 22px; }
+    #viewport-shell.mobile-frame .hero-subtitle { font-size: 13px; }
+    #viewport-shell.mobile-frame .state-selector-box { width: 100%; }
+    #viewport-shell.mobile-frame .emergency-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    #viewport-shell.mobile-frame .emergency-card.der-card { grid-column: 1 / -1; }
+    #viewport-shell.mobile-frame .cards-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .reports-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .form-row { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .regions-grid { grid-template-columns: repeat(2, 1fr); }
+    #viewport-shell.mobile-frame .emergency-hint { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR DE APRESENTAÇÃO (MODO APRESENTAÇÃO PARA O RODOLFO)     -->
+  <!-- ===================================================================== -->
+  <div class="presentation-bar">
+    <div class="presentation-inner">
+      <div class="pres-title-group">
+        <span class="pres-badge">Protótipo UX</span>
+        <span class="pres-title">Protótipo UX — Guia de Rodovias por Estado (Estradas.com.br)</span>
+      </div>
+      <div class="pres-controls">
+        <div class="viewport-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (Na Estrada)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA DE SMARTPHONE 390PX)              -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <!-- Barra de Status Simulada do Smartphone -->
+    <div class="mobile-status-bar">
+      <span>14:32</span>
+      <span class="status-pill">Na Estrada • 5G</span>
+      <span>🔋 88%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 1. CABEÇALHO DO PORTAL                                              -->
+    <!-- =================================================================== -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+            <!-- Logotipo fiel em SVG -->
+            <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+              <g transform="skewX(-12) translate(16, 0)">
+                <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+              </g>
+              <text x="27" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+              <g transform="translate(56, 7)">
+                <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+              </g>
+              <text x="98" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+              <text x="256" y="54" fill="#ffcc00" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+            </svg>
+            <span class="logo-slogan">O portal de rodovias do Brasil</span>
+          </a>
+
+          <nav class="main-nav" aria-label="Menu principal">
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Home')">Home</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Notícias')">Notícias</a>
+            <a href="#" class="active" onclick="event.preventDefault()">Informações das Estradas</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Pedágios')">Pedágios</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para SOS Estradas')">SOS Estradas</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Fale Conosco')">Fale Conosco</a>
+          </nav>
+
+          <button type="button" class="mobile-menu-btn" onclick="showToast('Menu: Home • Notícias • Informações das Estradas • Pedágios • SOS Estradas')" aria-label="Menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CORPO PRINCIPAL                                                     -->
+    <!-- =================================================================== -->
+    <main class="main-body">
+      <div class="container">
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO DE SERVIÇO + SELETOR DE ESTADO (NOTA UX #1)               -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">1</span>
+          <div><strong>Template Escalável por Estado:</strong> Substitui a página linear antiga por um cabeçalho de serviço claro com seletor rápido de estados (dropdown + chips), permitindo replicar o mesmo modelo nos 27 estados do Brasil.</div>
+        </div>
+
+        <section class="hero-card">
+          <div class="breadcrumb">
+            <a href="#" onclick="event.preventDefault()">Home</a>
+            <span>›</span>
+            <a href="#" onclick="event.preventDefault()">Informações das Estradas</a>
+            <span>›</span>
+            <span class="current" id="breadcrumb-state">São Paulo (SP)</span>
+          </div>
+
+          <div class="hero-top">
+            <div>
+              <h1 class="hero-title" id="hero-state-title">Rodovias e Estradas de São Paulo (SP)</h1>
+              <p class="hero-subtitle">
+                Telefones de emergência, concessionárias, 0800 de socorro e órgãos oficiais em um só lugar.
+              </p>
+            </div>
+
+            <div class="state-selector-box">
+              <label for="state-select" class="state-selector-label">Trocar de Estado</label>
+              <select id="state-select" class="state-select" onchange="selectState(this.value)">
+                <option value="SP" selected>São Paulo (SP)</option>
+                <option value="RJ">Rio de Janeiro (RJ)</option>
+                <option value="MG">Minas Gerais (MG)</option>
+                <option value="PR">Paraná (PR)</option>
+                <option value="SC">Santa Catarina (SC)</option>
+                <option value="RS">Rio Grande do Sul (RS)</option>
+                <option value="BA">Bahia (BA)</option>
+                <option value="GO">Goiás (GO)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Chips rápidos de estados vizinhos -->
+          <div class="state-chips" id="state-chips">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Aviso de simulação ao trocar de estado -->
+          <div id="state-sim-banner" class="state-sim-banner">
+            <span id="state-sim-text"></span>
+            <button type="button" class="btn-back-sp" onclick="selectState('SP')">← Voltar para São Paulo (SP)</button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. FAIXA DE EMERGÊNCIA 1-CLIQUE (NOTA UX #2)                      -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">2</span>
+          <div><strong>Faixa de Emergência 1-Clique:</strong> Pensada para o motorista em apuros no acostamento. Antes de qualquer texto longo, os telefones vitais (PRF, PMRv, Bombeiros, SAMU e DER) ficam acessíveis com 1 toque.</div>
+        </div>
+
+        <section class="emergency-section" aria-label="Telefones de Emergência">
+          <div class="emergency-header">
+            <h2 class="emergency-title">🚨 Emergência 24h — Toque para ligar ou copiar</h2>
+            <span class="emergency-hint">Atendimento imediato nas rodovias</span>
+          </div>
+          <div class="emergency-grid">
+            <button type="button" class="emergency-card" onclick="callNumber('191', 'PRF — Rodovias Federais')">
+              <span class="em-number">191 <span>📞</span></span>
+              <span class="em-name">PRF</span>
+              <span class="em-desc">Rodovias Federais</span>
+            </button>
+            <button type="button" class="emergency-card" onclick="callNumber('190', 'Polícia Militar Rodoviária')">
+              <span class="em-number">190 <span>📞</span></span>
+              <span class="em-name">PM Rodoviária</span>
+              <span class="em-desc">Rodovias Estaduais</span>
+            </button>
+            <button type="button" class="emergency-card" onclick="callNumber('193', 'Corpo de Bombeiros')">
+              <span class="em-number">193 <span>🚒</span></span>
+              <span class="em-name">Bombeiros</span>
+              <span class="em-desc">Resgate e Incêndio</span>
+            </button>
+            <button type="button" class="emergency-card" onclick="callNumber('192', 'SAMU')">
+              <span class="em-number">192 <span>🚑</span></span>
+              <span class="em-name">SAMU</span>
+              <span class="em-desc">Urgência Médica</span>
+            </button>
+            <button type="button" class="emergency-card der-card" onclick="callNumber('0800 055 5510', 'DER-SP')">
+              <span class="em-number">0800 055 5510 <span>🛣️</span></span>
+              <span class="em-name">DER-SP</span>
+              <span class="em-desc">Rodovias Estaduais</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. BUSCADOR INTELIGENTE & FILTROS RÁPIDOS (NOTA UX #3)            -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">3</span>
+          <div><strong>Busca Instantânea + Filtros por Região:</strong> Elimina o "Ctrl+F" na parede de texto. O motorista digita "SP-348", "Dutra" ou "Anchieta" e encontra o 0800 da concessionária em menos de 3 segundos.</div>
+        </div>
+
+        <section class="search-panel" aria-label="Buscar rodovia ou concessionária">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              id="highway-search"
+              type="text"
+              class="search-input"
+              placeholder="Qual rodovia você procura? Ex: SP-348, Dutra, BR-116, Anchieta, Bandeirantes..."
+              oninput="handleSearch(this.value)"
+            />
+            <button id="clear-search-btn" type="button" class="clear-search-btn" onclick="clearSearch()" aria-label="Limpar busca">✕</button>
+          </div>
+          <div id="filter-pills" class="filter-pills">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. NAVEGAÇÃO POR ABAS DE CATEGORIA (NOTA UX #4)                   -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">4</span>
+          <div><strong>Organização em Abas Limpas:</strong> Separa Concessionárias, Órgãos Oficiais e Polícia/Câmeras, eliminando a rolagem infinita vertical da página atual.</div>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="concessionarias" onclick="setTab('concessionarias')">
+            🛣️ Concessionárias &amp; 0800 (10)
+          </button>
+          <button type="button" class="tab-btn" data-tab="orgaos" onclick="setTab('orgaos')">
+            🏛️ Órgãos Oficiais (4)
+          </button>
+          <button type="button" class="tab-btn" data-tab="policia" onclick="setTab('policia')">
+            🚔 Polícia &amp; Câmeras (4)
+          </button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 6. GRID DE CARDS DE CONCESSIONÁRIAS / ÓRGÃOS / POLÍCIA (UX #5)    -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">5</span>
+          <div><strong>Cards Escaneáveis com Placas e Ações Diretas:</strong> Cada concessionária exibe plaquinhas visuais de rodovia (SP-330, BR-116), selo ⚡ Free Flow, detalhes expansíveis (sem poluir a tela) e botão 1-clique para ligar no 0800.</div>
+        </div>
+
+        <div id="results-meta" class="results-meta"></div>
+
+        <div id="cards-grid" class="cards-grid">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 7. BLOCO DE PARTICIPAÇÃO / RELATOS DA ESTRADA EM SP (NOTA UX #6)  -->
+        <!-- ================================================================= -->
+        <div class="ux-note" style="margin-top: 28px;">
+          <span class="ux-num">6</span>
+          <div><strong>Comunidade &amp; Relatos em Tempo Real:</strong> Conecta a página de serviço à estratégia de engajamento do portal. Motoristas avisam sobre obras e bloqueios em SP, mantendo a página viva e relevante para o Google.</div>
+        </div>
+
+        <section class="reports-section" aria-label="Relatos dos motoristas em São Paulo">
+          <div class="reports-header">
+            <h2 class="reports-title">🗣️ Situação nas rodovias de SP — Relatos dos motoristas</h2>
+            <span style="font-size: 12px; font-weight: 700; color: var(--brand-blue);">Atualizado pela comunidade</span>
+          </div>
+
+          <div class="reports-grid">
+            <!-- Lista de Relatos -->
+            <div id="reports-list" class="reports-list">
+              <!-- Renderizado via JS -->
+            </div>
+
+            <!-- Formulário Rápido 1-Clique -->
+            <div class="report-form-card">
+              <h3 class="report-form-title">Passou por algum bloqueio ou buraco em SP?</h3>
+              <p class="report-form-sub">Avise outros motoristas em segundos. Publicação imediata.</p>
+              <form id="report-form" onsubmit="submitReport(event)">
+                <div class="form-row">
+                  <input id="rep-name" type="text" class="form-input" placeholder="Seu nome (ex: Marcos)" required />
+                  <input id="rep-road" type="text" class="form-input" placeholder="Rodovia (ex: SP-055)" required />
+                </div>
+                <textarea id="rep-text" rows="3" class="form-textarea" placeholder="Conte como está o trânsito, obra ou condição da pista..." required></textarea>
+                <button type="submit" class="btn-submit-report">📣 Publicar relato agora</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 8. RODAPÉ COMPACTO COM GRADE DE ESTADOS (SEO INTERNO)               -->
+    <!-- =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <h3 class="footer-seo-title">Guia de Rodovias por Estado — Escolha outra UF</h3>
+        <div class="regions-grid">
+          <div class="region-col">
+            <h4>Sudeste</h4>
+            <div class="region-links">
+              <button type="button" class="active-uf" onclick="selectState('SP')">SP</button>
+              <button type="button" onclick="selectState('RJ')">RJ</button>
+              <button type="button" onclick="selectState('MG')">MG</button>
+              <button type="button" onclick="selectState('ES')">ES</button>
+            </div>
+          </div>
+          <div class="region-col">
+            <h4>Sul</h4>
+            <div class="region-links">
+              <button type="button" onclick="selectState('PR')">PR</button>
+              <button type="button" onclick="selectState('SC')">SC</button>
+              <button type="button" onclick="selectState('RS')">RS</button>
+            </div>
+          </div>
+          <div class="region-col">
+            <h4>Centro-Oeste</h4>
+            <div class="region-links">
+              <button type="button" onclick="selectState('GO')">GO</button>
+              <button type="button" onclick="selectState('MT')">MT</button>
+              <button type="button" onclick="selectState('MS')">MS</button>
+              <button type="button" onclick="selectState('DF')">DF</button>
+            </div>
+          </div>
+          <div class="region-col">
+            <h4>Nordeste</h4>
+            <div class="region-links">
+              <button type="button" onclick="selectState('BA')">BA</button>
+              <button type="button" onclick="selectState('PE')">PE</button>
+              <button type="button" onclick="selectState('CE')">CE</button>
+              <button type="button" onclick="selectState('MA')">MA</button>
+              <button type="button" onclick="selectState('RN')">RN</button>
+            </div>
+          </div>
+          <div class="region-col">
+            <h4>Norte</h4>
+            <div class="region-links">
+              <button type="button" onclick="selectState('PA')">PA</button>
+              <button type="button" onclick="selectState('AM')">AM</button>
+              <button type="button" onclick="selectState('TO')">TO</button>
+              <button type="button" onclick="selectState('RO')">RO</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Estradas.com.br — O portal de rodovias do Brasil.</span>
+          <span>Template escalável de UI/UX para os 27 estados.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO (FILTROS, BUSCA, ABAS, EXPANSÃO, RELATOS E TOASTS)    -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS ESTRUTURADOS (SÃO PAULO COMO MODELO COMPLETO)
+    // -----------------------------------------------------------------------
+    const stateNames = {
+      SP: 'São Paulo (SP)', RJ: 'Rio de Janeiro (RJ)', MG: 'Minas Gerais (MG)',
+      PR: 'Paraná (PR)', SC: 'Santa Catarina (SC)', RS: 'Rio Grande do Sul (RS)',
+      BA: 'Bahia (BA)', GO: 'Goiás (GO)', ES: 'Espírito Santo (ES)',
+      MT: 'Mato Grosso (MT)', MS: 'Mato Grosso do Sul (MS)', DF: 'Distrito Federal (DF)',
+      PE: 'Pernambuco (PE)', CE: 'Ceará (CE)', MA: 'Maranhão (MA)',
+      RN: 'Rio Grande do Norte (RN)', PA: 'Pará (PA)', AM: 'Amazonas (AM)',
+      TO: 'Tocantins (TO)', RO: 'Rondônia (RO)'
+    };
+
+    const quickStates = ['SP', 'RJ', 'MG', 'PR', 'SC', 'RS', 'BA', 'GO'];
+
+    const filterOptions = [
+      { id: 'Todas', label: 'Todas (10)' },
+      { id: 'Litoral', label: 'Litoral' },
+      { id: 'Interior', label: 'Interior' },
+      { id: 'Região Metropolitana / Rodoanel', label: 'Região Metropolitana / Rodoanel' },
+      { id: 'Federais (BR)', label: 'Federais (BR)' },
+      { id: 'Free Flow', label: '⚡ Com Pedágio Free Flow', isFreeFlow: true }
+    ];
+
+    const concessionariasSP = [
+      {
+        id: 'autoban',
+        name: 'CCR AutoBAn',
+        regionLabel: 'Interior / RMSP',
+        regions: ['Interior', 'Região Metropolitana / Rodoanel'],
+        freeFlow: false,
+        highways: ['SP-330', 'SP-348', 'SP-300', 'SP-102'],
+        phone: '0800 055 5550',
+        summary: 'Administra o Sistema Anhanguera-Bandeirantes, ligando a capital ao interior paulista.',
+        details: 'Cidades atendidas: São Paulo, Jundiaí, Campinas, Limeira, Americana, Sumaré e Cordeirópolis. Inclui socorro mecânico e médico 24h.'
+      },
+      {
+        id: 'ecovias',
+        name: 'Ecovias Imigrantes',
+        regionLabel: 'Litoral',
+        regions: ['Litoral'],
+        freeFlow: true,
+        highways: ['SP-150', 'SP-160', 'SP-055', 'SP-041'],
+        phone: '0800 019 7878',
+        summary: 'Sistema Anchieta-Imigrantes (SAI), principal ligação entre São Paulo e a Baixada Santista.',
+        details: 'Cidades atendidas: São Bernardo do Campo, Cubatão, Santos, São Vicente, Guarujá e Praia Grande. Operação Descida/Subida monitorada 24h.'
+      },
+      {
+        id: 'riosp',
+        name: 'CCR RioSP',
+        regionLabel: 'Federais (BR) / Litoral',
+        regions: ['Federais (BR)', 'Litoral'],
+        freeFlow: true,
+        highways: ['BR-116', 'BR-101'],
+        phone: '0800 017 3536',
+        summary: 'Via Dutra (SP–RJ) e Rio-Santos, com pórticos eletrônicos Free Flow em operação.',
+        details: 'Trecho paulista: Guarulhos, São José dos Campos, Taubaté, Aparecida, Guaratinguetá, Ubatuba e Caraguatatuba.'
+      },
+      {
+        id: 'regis',
+        name: 'Arteris Régis Bittencourt',
+        regionLabel: 'Federais (BR)',
+        regions: ['Federais (BR)'],
+        freeFlow: false,
+        highways: ['BR-116'],
+        phone: '0800 709 0116',
+        summary: 'Liga São Paulo ao Sul do país (Curitiba/PR), passando pela Serra do Cafezal.',
+        details: 'Trecho paulista: Taboão da Serra, Embu das Artes, Itapecerica da Serra, Juquitiba, Miracatu, Registro e Cajati.'
+      },
+      {
+        id: 'viaoeste',
+        name: 'CCR ViaOeste',
+        regionLabel: 'Interior / RMSP',
+        regions: ['Interior', 'Região Metropolitana / Rodoanel'],
+        freeFlow: false,
+        highways: ['SP-280', 'SP-270', 'SP-075', 'SP-029'],
+        phone: '0800 701 5555',
+        summary: 'Sistema Castello Branco-Raposo Tavares, ligando a capital à região de Sorocaba e Itu.',
+        details: 'Cidades atendidas: Osasco, Barueri, Santana de Parnaíba, Cotia, São Roque, Itu, Sorocaba e Araçoiaba da Serra.'
+      },
+      {
+        id: 'ecopistas',
+        name: 'Ecopistas',
+        regionLabel: 'Interior / RMSP',
+        regions: ['Interior', 'Região Metropolitana / Rodoanel'],
+        freeFlow: false,
+        highways: ['SP-070'],
+        phone: '0800 777 0070',
+        summary: 'Corredor Ayrton Senna / Carvalho Pinto, ligando São Paulo ao Vale do Paraíba e Litoral Norte.',
+        details: 'Cidades atendidas: Guarulhos, Itaquaquecetuba, Mogi das Cruzes, Jacareí, São José dos Campos, Caçapava e Taubaté.'
+      },
+      {
+        id: 'tamoios',
+        name: 'Concessionária Tamoios',
+        regionLabel: 'Litoral',
+        regions: ['Litoral'],
+        freeFlow: true,
+        highways: ['SP-099'],
+        phone: '0800 545 0000',
+        summary: 'Rodovia dos Tamoios e Contorno Sul, ligando São José dos Campos ao Litoral Norte com Free Flow.',
+        details: 'Cidades atendidas: São José dos Campos, Jambeiro, Paraibuna, Caraguatatuba e São Sebastião. Túneis da Nova Serra com monitoramento.'
+      },
+      {
+        id: 'fernao',
+        name: 'Arteris Fernão Dias',
+        regionLabel: 'Federais (BR)',
+        regions: ['Federais (BR)'],
+        freeFlow: false,
+        highways: ['BR-381'],
+        phone: '0800 283 0381',
+        summary: 'Principal corredor rodoviário entre São Paulo e Belo Horizonte (MG).',
+        details: 'Trecho paulista: Guarulhos, Mairiporã, Atibaia, Bragança Paulista e Vargem até a divisa com Minas Gerais.'
+      },
+      {
+        id: 'rodoanel',
+        name: 'CCR RodoAnel',
+        regionLabel: 'Região Metropolitana / Rodoanel',
+        regions: ['Região Metropolitana / Rodoanel'],
+        freeFlow: false,
+        highways: ['SP-021'],
+        phone: '0800 773 6699',
+        summary: 'Rodoanel Mário Covas (Trecho Oeste), interligando as principais rodovias da Grande SP.',
+        details: 'Interliga Bandeirantes, Anhanguera, Castello Branco, Raposo Tavares e Régis Bittencourt sem passar pela Marginal.'
+      },
+      {
+        id: 'rotadasbandeiras',
+        name: 'Rota das Bandeiras',
+        regionLabel: 'Interior',
+        regions: ['Interior'],
+        freeFlow: false,
+        highways: ['SP-065', 'SP-332', 'SP-360'],
+        phone: '0800 770 8070',
+        summary: 'Corredor Dom Pedro, conectando o Vale do Paraíba à Região Metropolitana de Campinas.',
+        details: 'Cidades atendidas: Jacareí, Igaratá, Atibaia, Campinas, Paulínia, Cosmópolis e Jundiaí.'
+      }
+    ];
+
+    const orgaosOficiais = [
+      {
+        id: 'artesp',
+        name: 'ARTESP',
+        regionLabel: 'Agência Reguladora Estadual',
+        phone: '0800 727 8377',
+        summary: 'Agência de Transporte do Estado de São Paulo. Fiscaliza as rodovias concedidas e tarifas de pedágio.',
+        details: 'Ouvidoria para reclamações sobre concessionárias estaduais, qualidade do pavimento e cobranças.'
+      },
+      {
+        id: 'dersp',
+        name: 'DER-SP',
+        regionLabel: 'Rodovias Estaduais não concedidas',
+        phone: '0800 055 5510',
+        summary: 'Departamento de Estradas de Rodagem de SP. Informações de tráfego, obras e socorro em rodovias sob gestão estadual.',
+        details: 'Disponibiliza câmeras ao vivo e boletins de condições de pista em todo o estado.'
+      },
+      {
+        id: 'dnit',
+        name: 'DNIT',
+        regionLabel: 'Rodovias Federais não concedidas',
+        phone: '0800 61 1535',
+        summary: 'Departamento Nacional de Infraestrutura de Transportes. Obras, manutenção e autorizações especiais (AET).',
+        details: 'Atendimento para consultas de multas federais, pesagem e obras em rodovias BR.'
+      },
+      {
+        id: 'antt',
+        name: 'ANTT',
+        regionLabel: 'Agência Nacional (BRs concedidas)',
+        phone: '166',
+        summary: 'Agência Nacional de Transportes Terrestres. Regula concessionárias federais (Dutra, Régis, Fernão Dias) e RNTRC.',
+        details: 'Canal 166 gratuito 24h para denúncias, transporte de cargas e dúvidas sobre pedágio federal.'
+      }
+    ];
+
+    const policiaCameras = [
+      {
+        id: 'pmrv',
+        name: 'Polícia Militar Rodoviária (PMRv-SP)',
+        regionLabel: 'Rodovias Estaduais',
+        phone: '190',
+        summary: 'Policiamento ostensivo, registro de sinistros e fiscalização nas rodovias estaduais paulistas.',
+        details: 'Emergência 24h pelo 190. Base operacional presente nos principais entroncamentos de SP.'
+      },
+      {
+        id: 'prfsp',
+        name: 'Polícia Rodoviária Federal (PRF-SP)',
+        regionLabel: 'Rodovias Federais (BR)',
+        phone: '191',
+        summary: 'Atendimento de acidentes, segurança viária e fiscalização na Dutra, Régis Bittencourt, Fernão Dias e BR-153.',
+        details: 'Acionamento de emergência 24h pelo telefone 191 em todo o território nacional.'
+      },
+      {
+        id: 'cameras',
+        name: 'Câmeras ao Vivo — DER / Ecovias',
+        regionLabel: 'Monitoramento em Tempo Real',
+        phone: '0800 055 5510',
+        summary: 'Acompanhe o fluxo de veículos antes de pegar a estrada para o litoral ou interior.',
+        details: 'Imagens atualizadas do Sistema Anchieta-Imigrantes, Tamoios, Mogi-Bertioga e Rio-Santos.'
+      },
+      {
+        id: 'defesacivil',
+        name: 'Defesa Civil de São Paulo',
+        regionLabel: 'Alertas Meteorológicos',
+        phone: '199',
+        summary: 'Alertas de chuvas fortes, deslizamentos em trechos de serra e bloqueios climáticos.',
+        details: 'Envie SMS com o CEP para 40199 para receber alertas gratuitos no celular.'
+      }
+    ];
+
+    // Relatos iniciais dos motoristas
+    let driverReports = [
+      {
+        id: 'r1',
+        author: 'Ricardo Almeida',
+        road: 'SP-055',
+        time: 'Há 25 min',
+        text: 'Obra com estreitamento de faixa na altura de Itanhaém, sentido Peruíbe. Trânsito lento por cerca de 2 km, redobrem a atenção.'
+      },
+      {
+        id: 'r2',
+        author: 'Cláudio Caminhoneiro',
+        road: 'BR-116 (Régis)',
+        time: 'Há 1 hora',
+        text: 'Serra do Cafezal com neblina moderada no sentido Curitiba, mas pista fluindo bem sem pontos de parada.'
+      }
+    ];
+
+    // Estado da interface
+    let activeState = 'SP';
+    let activeTab = 'concessionarias';
+    let activeFilter = 'Todas';
+    let searchTerm = '';
+    const expandedCards = new Set();
+
+    // -----------------------------------------------------------------------
+    // 2. CONTROLES DA BARRA DE APRESENTAÇÃO
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado — simulando motorista na estrada');
+      } else {
+        shell.classList.remove('mobile-frame');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX ativadas na página' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. SELETOR DE ESTADO (DEMONSTRAÇÃO DE ESCALABILIDADE)
+    // -----------------------------------------------------------------------
+    function renderStateChips() {
+      const container = document.getElementById('state-chips');
+      container.innerHTML = quickStates.map((uf) => `
+        <button type="button" class="state-chip ${activeState === uf ? 'active' : ''}" onclick="selectState('${uf}')">
+          ${uf === 'SP' ? '📍 SP (Atual)' : uf}
+        </button>
+      `).join('');
+    }
+
+    function selectState(uf) {
+      activeState = uf;
+      const selectEl = document.getElementById('state-select');
+      if ([...selectEl.options].some((o) => o.value === uf)) {
+        selectEl.value = uf;
+      }
+
+      const fullName = stateNames[uf] || uf;
+      document.getElementById('breadcrumb-state').textContent = fullName;
+      document.getElementById('hero-state-title').textContent = `Rodovias e Estradas de ${fullName}`;
+
+      const banner = document.getElementById('state-sim-banner');
+      const bannerText = document.getElementById('state-sim-text');
+
+      if (uf !== 'SP') {
+        bannerText.innerHTML = `<strong>Template escalável:</strong> Neste protótipo, o mesmo layout carregaria automaticamente as concessionárias, 0800 e órgãos de <strong>${fullName}</strong>. Os dados abaixo permanecem preenchidos com SP para demonstração.`;
+        banner.classList.add('visible');
+        showToast(`Simulando template para ${fullName}`);
+      } else {
+        banner.classList.remove('visible');
+        showToast('Exibindo dados completos de São Paulo (SP)');
+      }
+
+      renderStateChips();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. BUSCA, FILTROS E ABAS
+    // -----------------------------------------------------------------------
+    function renderFilterPills() {
+      const container = document.getElementById('filter-pills');
+      container.innerHTML = filterOptions.map((f) => `
+        <button
+          type="button"
+          class="filter-pill ${f.isFreeFlow ? 'freeflow-pill' : ''} ${activeFilter === f.id ? 'active' : ''}"
+          onclick="setFilter('${f.id}')"
+        >
+          ${f.label}
+        </button>
+      `).join('');
+    }
+
+    function setFilter(filterId) {
+      activeFilter = filterId;
+      if (activeTab !== 'concessionarias') {
+        setTab('concessionarias');
+      }
+      renderFilterPills();
+      renderCards();
+    }
+
+    function handleSearch(val) {
+      searchTerm = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      clearBtn.classList.toggle('visible', searchTerm.length > 0);
+      renderCards();
+    }
+
+    function clearSearch() {
+      searchTerm = '';
+      activeFilter = 'Todas';
+      document.getElementById('highway-search').value = '';
+      document.getElementById('clear-search-btn').classList.remove('visible');
+      renderFilterPills();
+      renderCards();
+    }
+
+    function setTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+      renderCards();
+    }
+
+    function toggleDetails(cardId) {
+      if (expandedCards.has(cardId)) {
+        expandedCards.delete(cardId);
+      } else {
+        expandedCards.add(cardId);
+      }
+      renderCards();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. RENDERIZAÇÃO DOS CARDS
+    // -----------------------------------------------------------------------
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      const meta = document.getElementById('results-meta');
+
+      let list = [];
+      if (activeTab === 'concessionarias') {
+        list = concessionariasSP.filter((c) => {
+          const matchFilter =
+            activeFilter === 'Todas' ||
+            (activeFilter === 'Free Flow' ? c.freeFlow : c.regions.includes(activeFilter));
+          const haystack = `${c.name} ${c.regionLabel} ${c.highways.join(' ')} ${c.summary} ${c.details}`.toLowerCase();
+          const matchSearch = !searchTerm || haystack.includes(searchTerm);
+          return matchFilter && matchSearch;
+        });
+      } else if (activeTab === 'orgaos') {
+        list = orgaosOficiais.filter((o) => {
+          const haystack = `${o.name} ${o.regionLabel} ${o.summary} ${o.details}`.toLowerCase();
+          return !searchTerm || haystack.includes(searchTerm);
+        });
+      } else {
+        list = policiaCameras.filter((p) => {
+          const haystack = `${p.name} ${p.regionLabel} ${p.summary} ${p.details}`.toLowerCase();
+          return !searchTerm || haystack.includes(searchTerm);
+        });
+      }
+
+      meta.innerHTML = `
+        <span>Exibindo <strong>${list.length}</strong> ${list.length === 1 ? 'resultado' : 'resultados'}</span>
+        ${(searchTerm || activeFilter !== 'Todas') ? '<button type="button" onclick="clearSearch()" style="border:none;background:none;color:var(--brand-blue);font-weight:800;cursor:pointer;font-size:12px;">Limpar filtros ✕</button>' : ''}
+      `;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhuma rodovia ou concessionária encontrada</h3>
+            <p>Não encontramos resultados para "${escapeHtml(searchTerm)}" com o filtro selecionado.</p>
+            <button type="button" class="btn-reset-empty" onclick="clearSearch()">Limpar filtro e mostrar todas</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map((item) => {
+        const isOpen = expandedCards.has(item.id);
+        const shieldsHtml = item.highways
+          ? `<div class="highway-shields">
+              ${item.highways.map((h) => `<span class="shield ${h.startsWith('BR') ? 'federal' : ''}">${h}</span>`).join('')}
+            </div>`
+          : '';
+
+        return `
+          <article class="conc-card">
+            <div>
+              <div class="conc-top">
+                <div>
+                  <h3 class="conc-name">${item.name}</h3>
+                  <div class="conc-badges">
+                    <span class="region-tag">${item.regionLabel}</span>
+                    ${item.freeFlow ? '<span class="freeflow-tag">⚡ Free Flow</span>' : ''}
+                  </div>
+                </div>
+              </div>
+
+              ${shieldsHtml ? `<div style="margin-top:12px;">${shieldsHtml}</div>` : ''}
+
+              <p class="conc-summary" style="margin-top:10px;">${item.summary}</p>
+
+              <button type="button" class="expand-btn" onclick="toggleDetails('${item.id}')">
+                ${isOpen ? '▲ Ocultar detalhes e cidades' : '▼ Ver detalhes e cidades'}
+              </button>
+
+              <div class="conc-details ${isOpen ? 'open' : ''}">
+                ${item.details}
+              </div>
+            </div>
+
+            <div class="conc-actions">
+              <button type="button" class="btn-call" onclick="callNumber('${item.phone}', '${item.name}')">
+                📞 Ligar ${item.phone}
+              </button>
+              <button type="button" class="btn-sec" onclick="showToast('Abrindo atendimento WhatsApp / Site oficial: ${item.name}')">
+                💬 WhatsApp / Site
+              </button>
+              ${activeTab === 'concessionarias' ? `
+                <button type="button" class="btn-sec" onclick="showToast('Consultando tabela de pedágios: ${item.name}')">
+                  💰 Pedágios
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. RELATOS DOS MOTORISTAS
+    // -----------------------------------------------------------------------
+    function renderReports() {
+      const container = document.getElementById('reports-list');
+      container.innerHTML = driverReports.map((r) => `
+        <div class="report-item">
+          <div class="report-meta">
+            <span class="report-author">${escapeHtml(r.author)} • <span style="background:var(--brand-yellow);padding:2px 7px;border-radius:5px;font-size:11px;">${escapeHtml(r.road)}</span></span>
+            <span class="report-time">${r.time}</span>
+          </div>
+          <p class="report-text">${escapeHtml(r.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function submitReport(e) {
+      e.preventDefault();
+      const name = document.getElementById('rep-name').value.trim();
+      const road = document.getElementById('rep-road').value.trim();
+      const text = document.getElementById('rep-text').value.trim();
+      if (!name || !road || !text) return;
+
+      driverReports.unshift({
+        id: 'rep_' + Date.now(),
+        author: name,
+        road: road.toUpperCase(),
+        time: 'Agora mesmo',
+        text: text
+      });
+
+      document.getElementById('report-form').reset();
+      renderReports();
+      showToast('Relato publicado! Obrigado por avisar outros motoristas.');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. UTILITÁRIOS (LIGAR/COPIAR E TOAST)
+    // -----------------------------------------------------------------------
+    function callNumber(number, label) {
+      // Cópia compatível com iframes usando execCommand
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = number;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {
+        // Silencioso caso bloqueado
+      }
+      showToast(`Número ${number} (${label}) copiado! Iniciando chamada...`);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span class="toast-dot"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStateChips();
+      renderFilterPills();
+      renderCards();
+      renderReports();
+    });
+  </script>
+</body>
+</html>

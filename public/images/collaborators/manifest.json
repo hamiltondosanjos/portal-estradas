@@ -1,0 +1,49 @@
+{
+  "sourcePage": "https://estradas.com.br/colaboradores-sos-estradas/",
+  "collectedAt": "2026-12-03",
+  "note": "Fotos originais, sem edição; associação por título/nome no HTML do site, conforme referência enviada pelo usuário.",
+  "images": [
+    {
+      "id": "diniz",
+      "name": "Fernando Diniz",
+      "file": "diniz.jpg",
+      "source": "https://estradas.com.br/wp-content/uploads/2018/11/WhatsApp-Image-2018-11-28-at-19.45.32-324x235.jpeg",
+      "bytes": 12938
+    },
+    {
+      "id": "pedrosa",
+      "name": "Fernando Pedrosa",
+      "file": "pedrosa.jpg",
+      "source": "https://estradas.com.br/wp-content/uploads/2015/06/Pedrosa_Livro-e1549459916783-324x235.jpg",
+      "bytes": 22612
+    },
+    {
+      "id": "garonce",
+      "name": "Francisco Garonce",
+      "file": "garonce.jpg",
+      "source": "https://estradas.com.br/wp-content/uploads/2018/11/garonce-324x235.jpg",
+      "bytes": 14017
+    },
+    {
+      "id": "szymanski",
+      "name": "Jack Szymanski",
+      "file": "szymanski.jpg",
+      "source": "https://estradas.com.br/wp-content/uploads/2018/11/Jaxck-Itma-e1549457241678-324x235.jpg",
+      "bytes": 10169
+    },
+    {
+      "id": "rodolfo",
+      "name": "Rodolfo Alberto Rizzotto",
+      "file": "rodolfo.jpg",
+      "source": "https://estradas.com.br/wp-content/uploads/2018/12/Rodolfo-Alberto-Rizzotto-324x235.jpg",
+      "bytes": 13782
+    },
+    {
+      "id": "kleinubing",
+      "name": "Rodrigo Kleinübing",
+      "file": "kleinubing.jpg",
+      "source": "https://estradas.com.br/wp-content/uploads/2018/11/WhatsApp-Image-2018-11-28-at-19.14.12-e1543442609305-324x235.jpeg",
+      "bytes": 8089
+    }
+  ]
+}

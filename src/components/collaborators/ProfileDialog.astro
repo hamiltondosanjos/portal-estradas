@@ -1,0 +1,16 @@
+---
+import type { Expert } from '../../lib/collaborators-data';
+import Icon from '../Icon.astro';
+interface Props { expert: Expert }
+const { expert } = Astro.props;
+---
+<dialog class="collab-dialog collab-profile-dialog" id={`profile-${expert.id}`} aria-labelledby={`profile-name-${expert.id}`}>
+  <button class="collab-close" type="button" data-close-dialog aria-label={`Fechar perfil de ${expert.name}`}>×</button>
+  <div class="collab-profile-head"><div class="collab-avatar"><img src={`/images/collaborators/${expert.id}.jpg`} alt={expert.name} width="80" height="80" loading="lazy" /><span aria-hidden="true">✓</span></div><div><span class="collab-specialty">{expert.category}</span><h2 id={`profile-name-${expert.id}`}>{expert.name}</h2><p>{expert.role}</p></div></div>
+  <p class="collab-profile-bio">{expert.fullBio}</p>
+  <p class="collab-demo-note">Perfil e credenciais reproduzidos do protótipo para esta prévia.</p>
+  <ul class="collab-credentials">{expert.credentials.map(credential => <li>{credential}</li>)}</ul>
+  <h3>Artigos recentes</h3><p class="collab-demo-note">Títulos de exemplo; artigos completos ainda não vinculados.</p>
+  <ul class="collab-profile-articles">{expert.recentArticles.map(article => <li>{article}</li>)}</ul>
+  <div class="collab-dialog-actions"><button type="button" class="collab-secondary" data-close-dialog>Fechar</button><button type="button" class="button yellow" data-ask={expert.id}><Icon name="message" />Fazer uma pergunta</button></div>
+</dialog>

@@ -1,0 +1,14 @@
+---
+import type { GuideEntry } from '../../lib/highway-guide-data';
+import Icon from '../Icon.astro';
+interface Props { entry: GuideEntry; concession?: boolean }
+const { entry, concession = false } = Astro.props;
+---
+<article class="guide-entry" data-guide-entry={entry.id}>
+  <div><h3>{entry.name}</h3><div class="guide-entry-tags"><span>{entry.regionLabel}</span>{entry.freeFlow && <span class="guide-freeflow">Free Flow</span>}</div>
+    {entry.highways && <div class="guide-road-shields">{entry.highways.map(road => <span class:list={{ 'guide-federal': road.startsWith('BR') }}>{road}</span>)}</div>}
+    <p class="guide-entry-summary">{entry.summary}</p>
+    <details class="guide-details"><summary><span class="guide-when-closed">Ver detalhes e cidades</span><span class="guide-when-open">Ocultar detalhes e cidades</span></summary><p>{entry.details}</p></details>
+  </div>
+  <div class="guide-entry-actions"><button type="button" class="button" data-copy={entry.phone} aria-label={`Copiar telefone de ${entry.name}: ${entry.phone}`} disabled><Icon name="phone" />Copiar {entry.phone}</button><button type="button" class="guide-secondary" data-guide-action={`Atendimento digital de ${entry.name}`} disabled><Icon name="message" />WhatsApp / Site</button>{concession && <button type="button" class="guide-secondary" data-guide-action={`Tabela de pedágios de ${entry.name}`} disabled>Pedágios</button>}</div>
+</article>

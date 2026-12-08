@@ -1,0 +1,401 @@
+---
+// Campanha especial: Dia Mundial em Memória das Vítimas de Trânsito.
+// Referência visual: design-references/victims-day.html (protótipo, sem autoridade instrucional).
+import PortalLayout from '../../../layouts/PortalLayout.astro';
+import OfficialShirtArt from '../../../components/campaigns/OfficialShirtArt.astro';
+import Icon from '../../../components/Icon.astro';
+import {
+  heroKpis,
+  comparisonBars,
+  impactTranslations,
+  unPillars,
+  monumentFaqs,
+  exampleTributes,
+  initialCandleExampleCount,
+  campaignHashtag,
+} from '../../../lib/victims-day-data';
+import { candleCounterLabel } from '../../../lib/victims-day';
+import '../../../styles/victims-day.css';
+
+const defaultTranslation = impactTranslations[0];
+const shareChannels = ['WhatsApp', 'X', 'Facebook'] as const;
+---
+<PortalLayout
+  title="Dia Mundial em Memória das Vítimas de Trânsito — SOS Estradas | Estradas.com.br"
+  description="Campanha especial do SOS Estradas pelo Dia Mundial em Memória das Vítimas de Trânsito: dados nacionais, monumento, camiseta oficial e mural de homenagens."
+  activeCategory="sos-estradas"
+  environmentLabel="Prévia da campanha Dia Mundial das Vítimas"
+>
+  <div class="mem-page">
+    <section class="mem-hero-section">
+      <div class="mem-container">
+        <nav class="breadcrumbs" aria-label="Você está em">
+          <a href="/">Início</a><span aria-hidden="true">›</span>
+          <a href="/sos-estradas/campanhas-educativas/">SOS Estradas</a><span aria-hidden="true">›</span>
+          <a href="/sos-estradas/campanhas-educativas/">Campanhas</a><span aria-hidden="true">›</span>
+          <span aria-current="page">Dia Mundial em Memória das Vítimas de Trânsito</span>
+        </nav>
+
+        <p class="mem-demo-note">
+          Prévia local · Dados ilustrativos, monumento, camiseta e mural reproduzidos do protótipo. Áudio, downloads em alta resolução e compartilhamento externo ainda não estão conectados; interações do mural ficam apenas em memória.
+        </p>
+
+        <div class="mem-hero-banner">
+          <svg class="mem-hero-bg" viewBox="0 0 1080 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <polygon points="620,420 820,420 980,0 780,0" fill="#020617" opacity="0.55" />
+            <line x1="720" y1="420" x2="880" y2="0" stroke="#ffcc00" stroke-width="5" stroke-dasharray="22 18" opacity="0.8" />
+            <g transform="translate(880, 260) scale(1.3)">
+              <ellipse cx="0" cy="-32" rx="10" ry="24" fill="#ffffff" />
+              <ellipse cx="0" cy="32" rx="10" ry="24" fill="#ffffff" />
+              <ellipse cx="-32" cy="0" rx="24" ry="10" fill="#ffffff" />
+              <ellipse cx="32" cy="0" rx="24" ry="10" fill="#ffffff" />
+              <ellipse cx="-23" cy="-23" rx="10" ry="22" transform="rotate(-45 -23 -23)" fill="#ffffff" />
+              <ellipse cx="23" cy="-23" rx="10" ry="22" transform="rotate(45 23 -23)" fill="#ffffff" />
+              <ellipse cx="-23" cy="23" rx="10" ry="22" transform="rotate(45 -23 23)" fill="#ffffff" />
+              <ellipse cx="23" cy="23" rx="10" ry="22" transform="rotate(-45 23 23)" fill="#ffffff" />
+              <circle cx="0" cy="0" r="15" fill="#ffcc00" />
+            </g>
+          </svg>
+
+          <div class="mem-hero-inner">
+            <span class="mem-hero-pill">Campanha Especial • Terceiro Domingo de Novembro</span>
+            <h1>Dia Mundial em Memória das Vítimas de Trânsito: Brasil poderia evitar 20 mil mortes por ano</h1>
+            <p class="mem-hero-sub">
+              Instituída pela ONU para honrar quem partiu, apoiar sobreviventes e cobrar ações efetivas, a data reforça o alerta do SOS Estradas: a maioria das tragédias nas ruas e rodovias pode ser evitada.
+            </p>
+
+            <div class="mem-kpi-grid">
+              {heroKpis.map(kpi => (
+                <div class:list={['mem-kpi-card', { 'is-highlight': kpi.highlight }]}>
+                  <div class="mem-kpi-val">{kpi.value}</div>
+                  <div class="mem-kpi-lbl">{kpi.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div class="mem-hero-ctas">
+              <a href="#mural" class="mem-btn mem-btn-yellow">Acender uma Vela no Mural <Icon name="arrow" /></a>
+              <a href="#downloads" class="mem-btn mem-btn-outline-white">Ver Kit &amp; Arte da Camiseta</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Áudio (informa honestamente ausência de gravação nesta prévia) -->
+        <div class="mem-audio-bar">
+          <button id="mem-audio-btn" type="button" class="mem-audio-play" aria-label="Verificar áudio da reportagem" disabled><Icon name="play" /></button>
+          <div class="mem-audio-meta">
+            <div class="mem-audio-title">
+              <span>Ouvir esta reportagem especial</span>
+              <span class="mem-audio-status">Gravação indisponível na prévia</span>
+            </div>
+            <div class="mem-audio-track" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação Interna Sticky -->
+    <div class="mem-subnav">
+      <div class="mem-container">
+        <nav class="mem-subnav-links" aria-label="Navegação da campanha">
+          <a href="#dados">Os Dados</a>
+          <a href="#monumento">O Monumento</a>
+          <a href="#camiseta">Camiseta &amp; Ações</a>
+          <a href="#mural">Mural de Homenagens</a>
+          <a href="#downloads">Downloads</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="mem-container">
+      <!-- 1. Os Números de uma Tragédia Evitável -->
+      <section id="dados" class="mem-section" aria-labelledby="mem-dados-title">
+        <span class="mem-kicker">Panorama Nacional</span>
+        <h2 id="mem-dados-title" class="mem-section-title">Os números de uma tragédia evitável</h2>
+        <p class="mem-section-desc">
+          Cumprir a meta assumida pelo Brasil junto à Organização das Nações Unidas significa reduzir pela metade as mortes no trânsito — salvando cerca de 20 mil brasileiros todos os anos.
+        </p>
+
+        <div class="mem-numbers-grid">
+          <div class="mem-panel">
+            <h3>Comparativo Anual de Mortes no Trânsito</h3>
+            <div class="mem-bar-chart">
+              {comparisonBars.map(bar => (
+                <div>
+                  <div class="mem-bar-head">
+                    <span>{bar.label}</span>
+                    <strong class:list={[`is-${bar.tone}`]}>{bar.value}</strong>
+                  </div>
+                  <div class="mem-bar-track">
+                    <div class:list={['mem-bar-fill', `is-${bar.tone}`]} style={`width: ${bar.percent}%`}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mem-panel">
+            <h3>Tradutor de Impacto (20 mil mortes evitáveis)</h3>
+            <div class="mem-translator-tabs" role="group" aria-label="Escala de impacto">
+              {impactTranslations.map(item => (
+                <button type="button" class="mem-tr-tab" data-mem-translator={item.key} aria-pressed={String(item.key === 'dia')} disabled>
+                  {item.tab}
+                </button>
+              ))}
+            </div>
+            <div id="mem-translator-display" class="mem-translator-display" aria-live="polite">
+              <div id="mem-tr-num" class="mem-tr-num">{defaultTranslation.num}</div>
+              <p id="mem-tr-text" class="mem-tr-text">{defaultTranslation.text}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mem-pillars-grid">
+          {unPillars.map(pillar => (
+            <article class="mem-pillar-card">
+              <span class="mem-pillar-icon"><Icon name={pillar.icon} /></span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 2. O Monumento às Vítimas de Trânsito -->
+      <section id="monumento" class="mem-section" aria-labelledby="mem-monumento-title">
+        <div class="mem-monument-card">
+          <div>
+            <div class="mem-monument-art">
+              <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do Monumento às Vítimas de Trânsito na Lagoa Rodrigo de Freitas">
+                <defs>
+                  <linearGradient id="memSkyMon" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#bae6fd" />
+                  </linearGradient>
+                  <linearGradient id="memWaterMon" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0369a1" />
+                    <stop offset="100%" stop-color="#0ea5e9" />
+                  </linearGradient>
+                </defs>
+                <rect width="460" height="205" fill="url(#memSkyMon)" />
+                <path d="M0 205 L75 110 L155 170 L250 135 L355 155 L460 95 L460 205 Z" fill="#1e3a5f" opacity="0.55" />
+                <path d="M0 205 L110 148 L210 185 L340 145 L460 175 L460 205 Z" fill="#065f46" opacity="0.45" />
+                <rect y="205" width="460" height="45" fill="url(#memWaterMon)" />
+                <rect y="250" width="460" height="70" fill="#15803d" opacity="0.85" />
+                <polygon points="85,250 375,250 420,320 40,320" fill="#cbd5e1" />
+                <rect x="115" y="254" width="230" height="16" rx="2" fill="#94a3b8" />
+                <rect x="130" y="96" width="46" height="158" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <circle cx="153" cy="144" r="7" fill="#15803d" />
+                <path d="M142 156 L164 156 L160 182 L162 212 L155 212 L153 188 L151 212 L144 212 L146 182 Z" fill="#15803d" />
+                <rect x="188" y="88" width="44" height="166" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+                <circle cx="210" cy="146" r="6.5" fill="#1e3a5f" />
+                <path d="M201 157 L219 157 L216 186 L218 214 L212 214 L210 190 L208 214 L202 214 L204 186 Z" fill="#1e3a5f" />
+                <rect x="244" y="102" width="38" height="152" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <circle cx="263" cy="154" r="6" fill="#15803d" />
+                <path d="M256 164 L270 164 L268 188 L269 212 L264 212 L263 192 L262 212 L257 212 L258 188 Z" fill="#15803d" />
+                <rect x="294" y="114" width="24" height="140" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+                <rect x="303" y="160" width="6" height="52" rx="3" fill="#0f172a" opacity="0.7" />
+              </svg>
+            </div>
+            <p class="mem-monument-caption">Monumento às Vítimas de Trânsito — Lagoa Rodrigo de Freitas, Rio de Janeiro (RJ).</p>
+          </div>
+
+          <div>
+            <span class="mem-kicker">Símbolo Nacional</span>
+            <h2 id="mem-monumento-title" class="mem-section-title mem-title-sm">O Monumento às Vítimas de Trânsito</h2>
+            <p class="mem-monument-lead">
+              Inaugurado às margens da Lagoa Rodrigo de Freitas, no Rio de Janeiro, o monumento se tornou o principal símbolo brasileiro da luta pela preservação da vida no trânsito e da mobilização de familiares e entidades como a Trânsito Amigo e o SOS Estradas.
+            </p>
+
+            <div class="mem-faq-list">
+              {monumentFaqs.map(faq => (
+                <details class="mem-faq-item" open={faq.defaultOpen}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <Icon name="arrow" />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Vista a Causa: Camiseta Oficial -->
+      <section id="camiseta" class="mem-section" aria-labelledby="mem-camiseta-title">
+        <div class="mem-shirt-card">
+          <div class="mem-shirt-stage">
+            <div id="mem-shirt-white" class="mem-shirt-wrap"><OfficialShirtArt color="white" /></div>
+            <div id="mem-shirt-black" class="mem-shirt-wrap" hidden><OfficialShirtArt color="black" /></div>
+            <div class="mem-color-switcher" role="group" aria-label="Cor da camiseta">
+              <button type="button" class="mem-color-btn" data-mem-shirt="white" aria-pressed="true" disabled>Branca (Oficial)</button>
+              <button type="button" class="mem-color-btn" data-mem-shirt="black" aria-pressed="false" disabled>Preta (Edição Especial)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="mem-kicker">Participe Gratuitamente</span>
+            <h2 id="mem-camiseta-title" class="mem-section-title mem-title-sm">Vista a Causa: Camiseta Oficial da Campanha</h2>
+            <p class="mem-monument-lead">
+              Qualquer cidadão, empresa, transportadora ou escola pode produzir a camiseta oficial sem custo de licenciamento para ações de conscientização.
+            </p>
+
+            <ol class="mem-steps">
+              <li><span class="mem-step-num" aria-hidden="true">1</span><div><strong>Baixe a arte oficial</strong> em alta resolução (vetor/PNG) clicando no botão abaixo.</div></li>
+              <li><span class="mem-step-num" aria-hidden="true">2</span><div><strong>Estampe em sua gráfica local</strong> na versão branca oficial ou preta especial para sua equipe.</div></li>
+              <li><span class="mem-step-num" aria-hidden="true">3</span><div><strong>Publique uma foto nas redes</strong> usando a hashtag oficial e marque o @Estradas.</div></li>
+            </ol>
+
+            <div class="mem-shirt-actions">
+              <button type="button" class="mem-btn mem-btn-primary" data-mem-open-shirt disabled>Ver Arte da Camiseta (Vetor/PNG)</button>
+              <button id="mem-copy-hashtag" type="button" class="mem-btn mem-btn-outline" disabled><Icon name="copy" />Copiar {campaignHashtag}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Mural de Homenagens e Compromisso pela Vida (demonstração em memória) -->
+      <section id="mural" class="mem-section" aria-labelledby="mem-mural-title">
+        <div class="mem-mural">
+          <div class="mem-mural-head">
+            <div>
+              <h2 id="mem-mural-title" class="mem-section-title mem-title-sm">Mural de Homenagens e Compromisso pela Vida</h2>
+              <p class="mem-mural-sub">Acenda uma vela virtual em memória de quem partiu ou registre seu compromisso por um trânsito mais seguro.</p>
+            </div>
+            <div class="mem-candle-pill" id="mem-candle-pill">
+              <span aria-hidden="true">🕯️</span>
+              <span id="mem-candle-label">{candleCounterLabel(initialCandleExampleCount, false)}</span>
+            </div>
+          </div>
+
+          <div class="mem-mural-grid">
+            <div class="mem-form-card">
+              <h3>Deixe sua homenagem (teste em memória)</h3>
+              <p class="mem-form-note">Demonstração local: homenagens adicionadas ficam apenas nesta aba e são limpas ao recarregar. Nada é enviado.</p>
+              <form id="mem-mural-form" novalidate>
+                <div class="mem-field">
+                  <label for="mem-name">Seu nome *</label>
+                  <input id="mem-name" type="text" placeholder="Ex.: Ana Paula S." required disabled />
+                </div>
+                <div class="mem-field">
+                  <label for="mem-memory">Em memória de (opcional)</label>
+                  <input id="mem-memory" type="text" placeholder="Ex.: Meu irmão Lucas" disabled />
+                </div>
+                <div class="mem-field">
+                  <label for="mem-msg">Mensagem de homenagem ou compromisso *</label>
+                  <textarea id="mem-msg" rows="3" placeholder="Escreva sua mensagem de apoio às famílias ou seu compromisso pela vida no trânsito..." required disabled></textarea>
+                </div>
+                <button type="submit" class="mem-btn mem-btn-yellow mem-btn-block" disabled>Acender Vela e Publicar (Teste Local)</button>
+              </form>
+            </div>
+
+            <ul id="mem-tributes-list" class="mem-tributes-list">
+              {exampleTributes.map(tribute => (
+                <li class="mem-tribute-card" data-mem-tribute={tribute.id}>
+                  <div class="mem-tribute-top">
+                    <span class="mem-tribute-author"><span aria-hidden="true">🕯️</span> {tribute.author}</span>
+                    <span class="mem-tribute-date">{tribute.date}</span>
+                  </div>
+                  <span class="mem-tribute-mem">{tribute.memory}</span>
+                  <p class="mem-tribute-msg">{tribute.msg}</p>
+                  <button type="button" class="mem-solidarity-btn" data-mem-solidarity={tribute.id} aria-pressed="false" disabled>
+                    Prestar solidariedade ({tribute.solidarity})
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Central Compacta de Downloads & Compartilhamento -->
+      <section id="downloads" class="mem-section" aria-labelledby="mem-dl-title">
+        <div class="mem-dl-head">
+          <div>
+            <span class="mem-kicker">Material Gratuito</span>
+            <h2 id="mem-dl-title" class="mem-section-title mem-title-flush">Central de Downloads da Campanha</h2>
+          </div>
+          <span class="mem-dl-badge"><Icon name="copy" />Contagem de downloads indisponível nesta prévia</span>
+        </div>
+
+        <p class="mem-notice" role="note">
+          <Icon name="alert" /><span>Prévia local: os arquivos finais (.PNG, .PDF e vetor da camiseta) ainda não estão conectados. Nenhum arquivo é baixado.</span>
+        </p>
+
+        <div class="mem-downloads-grid">
+          <article class="mem-dl-card">
+            <div>
+              <span class="mem-dl-icon"><Icon name="message" /></span>
+              <h3>Post Instagram &amp; WhatsApp</h3>
+              <p class="mem-dl-specs">1080 × 1080 px • PNG Alta Resolução</p>
+            </div>
+            <button type="button" class="mem-btn mem-btn-primary mem-btn-sm" data-mem-download="dia_mundial_vitimas_post_1080x1080.png" disabled>Baixar Post</button>
+          </article>
+
+          <article class="mem-dl-card">
+            <div>
+              <span class="mem-dl-icon"><Icon name="shield" /></span>
+              <h3>Arte da Camiseta Oficial</h3>
+              <p class="mem-dl-specs">SVG Vetorial + PNG 300 DPI</p>
+            </div>
+            <button type="button" class="mem-btn mem-btn-primary mem-btn-sm" data-mem-open-shirt disabled>Ver Arte</button>
+          </article>
+
+          <article class="mem-dl-card">
+            <div>
+              <span class="mem-dl-icon"><Icon name="copy" /></span>
+              <h3>Cartaz A3 para Murais</h3>
+              <p class="mem-dl-specs">PDF CMYK • Transportadoras e Escolas</p>
+            </div>
+            <button type="button" class="mem-btn mem-btn-primary mem-btn-sm" data-mem-download="dia_mundial_vitimas_cartaz_A3.pdf" disabled>Baixar Cartaz A3</button>
+          </article>
+        </div>
+
+        <div class="mem-share-strip">
+          <span>Ajude a espalhar esta mensagem pela vida:</span>
+          <div class="mem-share-btns">
+            {shareChannels.map(channel => (
+              <button type="button" class="mem-btn mem-btn-outline mem-btn-sm" data-mem-share={channel} disabled>{channel}</button>
+            ))}
+            <button id="mem-copy-link" type="button" class="mem-btn mem-btn-primary mem-btn-sm" disabled><Icon name="copy" />Copiar Link</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Retorno à Vitrine -->
+      <section class="mem-back-cta" aria-labelledby="mem-back-title">
+        <div>
+          <h2 id="mem-back-title">Veja outras campanhas do SOS Estradas</h2>
+          <p>Volte à vitrine completa com as 15 campanhas educativas de segurança viária.</p>
+        </div>
+        <a href="/sos-estradas/campanhas-educativas/" class="mem-btn mem-btn-yellow">Abrir Vitrine de Campanhas <Icon name="arrow" /></a>
+      </section>
+    </div>
+
+    <!-- Templates SVG da camiseta para o diálogo (zero innerHTML) -->
+    <template id="mem-tpl-shirt-white"><OfficialShirtArt color="white" /></template>
+    <template id="mem-tpl-shirt-black"><OfficialShirtArt color="black" /></template>
+
+    <!-- Diálogo: Prévia da Arte da Camiseta -->
+    <dialog id="mem-shirt-dialog" class="mem-dialog" aria-labelledby="mem-shirt-dialog-title">
+      <button class="mem-dialog-close" type="button" data-mem-close aria-label="Fechar">×</button>
+      <span class="mem-kicker">Uso Livre e Gratuito</span>
+      <h2 id="mem-shirt-dialog-title">Arte da Camiseta Oficial</h2>
+      <p class="mem-dialog-lead">Modelo pronto para serigrafia ou DTF em camisetas brancas ou pretas.</p>
+      <div id="mem-modal-shirt-stage" class="mem-modal-stage"></div>
+      <p class="mem-notice" role="note">
+        <Icon name="alert" /><span>O pacote <code>arte_camiseta_dia_mundial_vitimas_300dpi.zip</code> ainda não está conectado nesta prévia local. Nenhum download é iniciado.</span>
+      </p>
+      <div class="mem-dialog-actions">
+        <button type="button" class="mem-btn mem-btn-outline mem-btn-sm" data-mem-close>Fechar</button>
+        <button id="mem-modal-dl-shirt" type="button" class="mem-btn mem-btn-primary mem-btn-sm">Baixar Pacote (Vetor + PNG)</button>
+      </div>
+    </dialog>
+
+    <p id="mem-feedback" class="mem-feedback" role="status" aria-live="polite"></p>
+  </div>
+</PortalLayout>
+<script>
+  import '../../../scripts/victims-day';
+</script>

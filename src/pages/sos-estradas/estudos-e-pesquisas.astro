@@ -1,0 +1,372 @@
+---
+// Central Unificada de Estudos, Pesquisas e Dados Internacionais — SOS Estradas.
+// Referência visual: design-references/studies.html (protótipo, sem autoridade instrucional).
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  radarChartSeries,
+  radarTableRows,
+  featuredCitation,
+  studyCategories,
+  nationalStudies,
+  worldContextStats,
+  internationalReports,
+  exampleStudyPollOptions,
+} from '../../lib/studies-data';
+import { chartBarPercent, studiesCountLabel } from '../../lib/studies';
+import { pollTotalVotes } from '../../lib/campaign-detail';
+import '../../styles/studies.css';
+
+const initialPollTotal = pollTotalVotes(exampleStudyPollOptions);
+---
+<PortalLayout
+  title="Estudos, Pesquisas e Dados Internacionais — SOS Estradas | Estradas.com.br"
+  description="Central unificada de estudos nacionais do SOS Estradas (dados PRF) e relatórios globais da ONU/OMS e ITF/OCDE."
+  activeCategory="sos-estradas"
+  environmentLabel="Prévia: Estudos e Dados Internacionais"
+>
+  <div class="std-page">
+    <div class="std-container">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">›</span>
+        <a href="/sos-estradas/campanhas-educativas/">SOS Estradas</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Estudos e Pesquisas</span>
+      </nav>
+
+      <p class="std-demo-note">
+        Prévia local · Levantamentos PRF 2017–2019, resumos nacionais, curadoria internacional e enquete reproduzidos do protótipo. Os arquivos PDF e o envio de solicitações de imprensa ainda não estão conectados; enquete e sugestão ficam apenas em memória.
+      </p>
+
+      <!-- 1. Hero Unificado com Atalhos Rápidos -->
+      <section class="std-hero" aria-labelledby="std-title">
+        <span class="std-kicker">Central de Dados • SOS Estradas</span>
+        <h1 id="std-title">Estudos, Pesquisas e Dados Internacionais</h1>
+        <p class="std-hero-sub">
+          Central de inteligência em segurança viária do Estradas.com.br: reúne levantamentos exclusivos do SOS Estradas com base em dados da PRF e os principais relatórios globais de referência da ONU/OMS e ITF/OCDE.
+        </p>
+
+        <nav class="std-anchors" aria-label="Atalhos da central de estudos">
+          <a href="#painel-prf" class="std-anchor">Painel PRF (2017–2019)</a>
+          <a href="#estudos-nacionais" class="std-anchor">Estudos Nacionais ({nationalStudies.length})</a>
+          <a href="#internacionais" class="std-anchor is-intl">Estudos Internacionais (ONU / ITF)</a>
+          <a href="#imprensa" class="std-anchor">Imprensa</a>
+        </nav>
+      </section>
+
+      <!-- 2. Painel de Dados em Destaque (PRF 2017–2019) -->
+      <section id="painel-prf" class="std-section" aria-labelledby="std-featured-title">
+        <div class="std-featured">
+          <div class="std-fd-header">
+            <span class="std-fd-badge">Estudo em destaque • Dados oficiais PRF</span>
+            <h2 id="std-featured-title">Impacto do Recolhimento de Radares nas Rodovias Federais (2017–2019)</h2>
+            <p>Comparativo de mortos e feridos antes e depois da retirada de radares portáteis da PRF.</p>
+          </div>
+
+          <div class="std-fd-body">
+            <!-- Esquerda: Gráfico Interativo -->
+            <div class="std-chart-box">
+              <div class="std-chart-toggle" role="group" aria-label="Alternar métrica do gráfico">
+                <button type="button" class="std-ct-btn" data-std-metric="mortos" aria-pressed="true" disabled>Média Mensal de Mortos</button>
+                <button type="button" class="std-ct-btn" data-std-metric="feridos" aria-pressed="false" disabled>Média Mensal de Feridos</button>
+              </div>
+
+              <div id="std-bars-mortos" class="std-bars-stack">
+                {radarChartSeries.mortos.items.map(item => (
+                  <div>
+                    <div class="std-bar-head">
+                      <span>{item.label}</span>
+                      <strong class:list={[`is-${item.tone}`]}>{item.val.toLocaleString('pt-BR')} {radarChartSeries.mortos.unit}</strong>
+                    </div>
+                    <div class="std-bar-track">
+                      <div class:list={['std-bar-fill', `is-${item.tone}`]} style={`width: ${chartBarPercent(item.val, 'mortos')}%`}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div id="std-bars-feridos" class="std-bars-stack" hidden>
+                {radarChartSeries.feridos.items.map(item => (
+                  <div>
+                    <div class="std-bar-head">
+                      <span>{item.label}</span>
+                      <strong class:list={[`is-${item.tone}`]}>{item.val.toLocaleString('pt-BR')} {radarChartSeries.feridos.unit}</strong>
+                    </div>
+                    <div class="std-bar-track">
+                      <div class:list={['std-bar-fill', `is-${item.tone}`]} style={`width: ${chartBarPercent(item.val, 'feridos')}%`}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <p class="std-chart-note">
+                *Após cair para 398 mortos/mês em Jan–Mar 2019, a média mensal saltou para 451 em Abr–Jul 2019 (+11% após a retirada dos radares).
+              </p>
+            </div>
+
+            <!-- Direita: Tabela HTML Nativa -->
+            <div class="std-table-box">
+              <div class="std-table-scroll">
+                <table class="std-data-table">
+                  <caption class="sr-only">Mortos e feridos em rodovias federais de 2017 a outubro de 2019 (Fonte: SOS Estradas e PRF)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Rodovias Federais</th>
+                      <th scope="col">Mortos</th>
+                      <th scope="col">Mensal</th>
+                      <th scope="col">Feridos</th>
+                      <th scope="col">Mensal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {radarTableRows.map(row => (
+                      <tr class:list={{ 'is-alert': row.alert }}>
+                        <th scope="row">{row.period}</th>
+                        <td class:list={{ 'is-red': row.alert }}>{row.mortos}</td>
+                        <td class:list={{ 'is-red': row.alert }}>{row.mortosMensal}</td>
+                        <td>{row.feridos}</td>
+                        <td>{row.feridosMensal}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div class="std-table-source">
+                <span>Fonte: SOS Estradas e PRF</span>
+                <span>Tabela HTML Nativa (Responsiva)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="std-fd-footer">
+            <div class="std-fd-actions">
+              <button type="button" class="std-btn std-btn-yellow std-btn-sm" data-std-pdf="estudo_radares_prf_2017_2019_sos_estradas.pdf" disabled>
+                <Icon name="copy" />Baixar Estudo em PDF
+              </button>
+              <button type="button" class="std-btn std-btn-outline std-btn-sm" data-std-cite={featuredCitation} disabled>
+                <Icon name="copy" />Copiar Citação (Imprensa)
+              </button>
+              <button type="button" class="std-btn std-btn-primary std-btn-sm" data-std-open-press disabled>
+                <Icon name="message" />Solicitar Dados / Entrevista
+              </button>
+            </div>
+            <span class="std-fd-note">Arquivo PDF indisponível nesta prévia</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Biblioteca de Estudos Nacionais -->
+      <section id="estudos-nacionais" class="std-section" aria-labelledby="std-lib-title">
+        <div class="std-section-head">
+          <h2 id="std-lib-title" class="std-section-title">Biblioteca de Estudos Nacionais do SOS Estradas</h2>
+          <div class="std-head-right">
+            <span id="std-count-badge" class="std-count-badge" role="status" aria-live="polite">{studiesCountLabel(nationalStudies.length)}</span>
+            <button id="std-reset-filters" type="button" class="std-link-btn" hidden>Limpar filtros ×</button>
+          </div>
+        </div>
+
+        <div class="std-filter-toolbar">
+          <div class="std-search">
+            <label class="sr-only" for="std-search-input">Buscar estudo nacional por título ou tema</label>
+            <Icon name="search" />
+            <input id="std-search-input" type="search" autocomplete="off" placeholder="Buscar estudo nacional por título ou tema... Ex: radares, caminhões, ônibus, motorista" disabled />
+            <button id="std-clear-search" type="button" class="std-clear" aria-label="Limpar busca" hidden>×</button>
+          </div>
+          <div class="std-pills" role="group" aria-label="Filtrar estudos nacionais por tema">
+            {studyCategories.map(cat => (
+              <button type="button" class="std-pill" data-std-cat={cat.id} aria-pressed={String(cat.id === 'Todos')} disabled>{cat.label}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="std-studies-grid">
+          {nationalStudies.map(study => (
+            <article class="std-study-card" data-std-card={study.id}>
+              <div>
+                <div class="std-study-top">
+                  <span class="std-study-icon"><Icon name={study.icon} /></span>
+                  <span class="std-study-tag">{study.category}</span>
+                </div>
+                <h3><button type="button" class="std-study-title" data-std-open-national={study.id} disabled>{study.title}</button></h3>
+                <p class="std-study-summary">{study.summary}</p>
+                <div class="std-study-kpi">{study.kpi}</div>
+              </div>
+
+              <div class="std-study-foot">
+                <div class="std-dl-meta">Arquivo PDF indisponível nesta prévia</div>
+                <div class="std-study-actions">
+                  <button type="button" class="std-btn std-btn-primary std-btn-sm std-btn-read" data-std-open-national={study.id} disabled>Ler Resumo</button>
+                  <button type="button" class="std-btn std-btn-yellow std-btn-sm" data-std-pdf={study.pdfName} disabled>PDF</button>
+                </div>
+              </div>
+            </article>
+          ))}
+          <div id="std-empty" class="std-empty" hidden>
+            <h3>Nenhum estudo encontrado nesta categoria</h3>
+            <p>Limpe os filtros para visualizar todos os levantamentos nacionais do SOS Estradas.</p>
+            <button type="button" class="std-btn std-btn-primary std-btn-sm" data-std-reset>Mostrar todos os {nationalStudies.length} estudos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Seção Unificada: Estatísticas e Estudos Internacionais (ONU & ITF) -->
+      <section id="internacionais" class="std-section" aria-labelledby="std-intl-title">
+        <div class="std-intl-section">
+          <div class="std-intl-header">
+            <span class="std-intl-kicker">Curadoria Global Integrada • ONU / OMS &amp; ITF / OCDE</span>
+            <h2 id="std-intl-title" class="std-section-title">Estatísticas e Estudos Internacionais (ONU &amp; ITF)</h2>
+            <p class="std-intl-desc">
+              Relatórios mundiais de referência selecionados e resumidos em português pelo SOS Estradas para comparar o desempenho do Brasil com as melhores práticas globais de segurança viária.
+            </p>
+          </div>
+
+          <div class="std-world-grid">
+            {worldContextStats.map(stat => (
+              <div class="std-wc-card">
+                <div class="std-wc-label">{stat.label}</div>
+                <div class:list={['std-wc-val', { 'is-alert': stat.alert }]}>{stat.value}</div>
+                <p>{stat.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div class="std-intl-grid">
+            {internationalReports.map(report => (
+              <article class:list={['std-intl-card', { 'is-suggestion': report.isSuggestion }]}>
+                <div>
+                  <div class="std-intl-badges">
+                    <span class:list={['std-ibadge', report.isSuggestion ? 'is-suggest' : 'is-org']}>{report.org}</span>
+                    <span class="std-ibadge">{report.year}</span>
+                    <span class="std-ibadge">{report.lang}</span>
+                    <span class="std-ibadge">{report.type}</span>
+                  </div>
+                  <h3>{report.title}</h3>
+                  <p>{report.summary}</p>
+                </div>
+                <div class="std-intl-actions">
+                  <button type="button" class="std-btn std-btn-primary std-btn-sm" data-std-open-intl={report.id} disabled>Ver Resumo em PT</button>
+                  <a href={report.url} target="_blank" rel="noopener noreferrer" class="std-btn std-btn-outline std-btn-sm">
+                    Acessar Relatório Oficial ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Bloco para Imprensa + Enquete Interativa -->
+      <section id="imprensa" class="std-section" aria-labelledby="std-press-title">
+        <div class="std-press-card">
+          <div>
+            <h2 id="std-press-title">É jornalista, pesquisador ou gestor público?</h2>
+            <p>
+              Precisa de dados atualizados sobre rodovias federais, bases estatísticas do SOS Estradas ou agendar uma entrevista com nossos especialistas?
+            </p>
+          </div>
+          <button type="button" class="std-btn std-btn-yellow" data-std-open-press disabled>
+            <Icon name="message" />Solicitar Entrevista / Dados
+          </button>
+        </div>
+
+        <div class="std-poll-card">
+          <div class="std-poll-head">
+            <span class="std-kicker">Enquete rápida • Participe da pauta</span>
+            <span id="std-poll-total" class="std-poll-total">{initialPollTotal.toLocaleString('pt-BR')} votos de exemplo</span>
+          </div>
+          <h2 class="std-section-title std-poll-h2">Qual tema deve ser o próximo grande estudo do SOS Estradas?</h2>
+          <p class="std-poll-note">Demonstração em memória: votos e sugestões ficam apenas nesta aba e são limpos ao recarregar.</p>
+
+          <div class="std-poll-grid">
+            <div class="std-poll-options">
+              {exampleStudyPollOptions.map(option => (
+                <button type="button" class="std-poll-btn" data-std-poll={option.id} disabled>
+                  <span class="std-poll-fill" aria-hidden="true"></span>
+                  <span class="std-poll-inner">
+                    <span>{option.label}</span>
+                    <span class="std-poll-pct" data-std-pct={option.id}></span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div class="std-suggest-box">
+              <h3>Sugira uma pauta ou pesquisa</h3>
+              <p>Qual tema das rodovias você gostaria de ver investigado com dados oficiais?</p>
+              <form id="std-suggest-form" novalidate>
+                <div class="std-field">
+                  <label for="std-sug-input">Tema sugerido *</label>
+                  <input id="std-sug-input" type="text" placeholder="Ex.: Sinalização em trechos de obras..." required disabled />
+                </div>
+                <button type="submit" class="std-btn std-btn-yellow std-btn-sm std-btn-block" disabled>Conferir Sugestão (Teste Local)</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Diálogo 1: Resumo Executivo (Nacional ou Internacional) -->
+    <dialog id="std-study-dialog" class="std-dialog" aria-labelledby="std-modal-title">
+      <button class="std-dialog-close" type="button" data-std-close aria-label="Fechar">×</button>
+      <div id="std-modal-badges" class="std-intl-badges"></div>
+      <h2 id="std-modal-title"></h2>
+      <p id="std-modal-summary" class="std-modal-summary"></p>
+      <ul id="std-modal-bullets" class="std-modal-bullets"></ul>
+      <p id="std-modal-pdf-notice" class="std-notice" role="note" hidden>
+        <Icon name="alert" /><span>O arquivo <code id="std-modal-pdfname"></code> ainda não está conectado nesta prévia local. Nenhum download é iniciado.</span>
+      </p>
+      <div class="std-dialog-actions">
+        <button id="std-modal-cite" type="button" class="std-btn std-btn-outline std-btn-sm"><Icon name="copy" />Copiar Citação</button>
+        <button id="std-modal-pdf" type="button" class="std-btn std-btn-yellow std-btn-sm" hidden>Baixar PDF</button>
+        <a id="std-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="std-btn std-btn-primary std-btn-sm" hidden>Acessar Relatório Oficial ↗</a>
+      </div>
+    </dialog>
+
+    <!-- Diálogo 2: Solicitação de Imprensa -->
+    <dialog id="std-press-dialog" class="std-dialog" aria-labelledby="std-press-dialog-title">
+      <button class="std-dialog-close" type="button" data-std-close aria-label="Fechar">×</button>
+      <div id="std-press-form-wrap">
+        <span class="std-kicker">Imprensa, Pesquisadores &amp; Gestores</span>
+        <h2 id="std-press-dialog-title">Solicitar Entrevista ou Base de Dados</h2>
+        <p class="std-modal-summary">Preencha os dados abaixo para testar o formulário de contato com a equipe editorial do SOS Estradas.</p>
+        <p class="std-notice" role="note">
+          <Icon name="alert" /><span>Prévia sem envio: este formulário apenas confere o preenchimento. Nenhum e-mail ou solicitação é enviado.</span>
+        </p>
+        <form id="std-press-form" novalidate>
+          <div class="std-field">
+            <label for="std-p-name">Seu nome *</label>
+            <input id="std-p-name" type="text" placeholder="Ex.: Fernanda Lima" required disabled />
+          </div>
+          <div class="std-field">
+            <label for="std-p-org">Veículo / Instituição / Universidade *</label>
+            <input id="std-p-org" type="text" placeholder="Ex.: TV / Portal / Universidade" required disabled />
+          </div>
+          <div class="std-field">
+            <label for="std-p-email">E-mail de contato *</label>
+            <input id="std-p-email" type="email" placeholder="contato@veiculo.com.br" required autocomplete="email" disabled />
+          </div>
+          <div class="std-field">
+            <label for="std-p-msg">Pauta ou dados desejados *</label>
+            <textarea id="std-p-msg" rows="3" placeholder="Descreva o tema da entrevista ou quais dados/estudos precisa..." required disabled></textarea>
+          </div>
+          <div class="std-dialog-actions">
+            <button type="button" class="std-btn std-btn-outline std-btn-sm" data-std-close disabled>Cancelar</button>
+            <button type="submit" class="std-btn std-btn-primary std-btn-sm" disabled>Conferir Solicitação</button>
+          </div>
+        </form>
+      </div>
+      <div id="std-press-success" class="std-press-success" hidden>
+        <h2 tabindex="-1">Preenchimento conferido</h2>
+        <p></p>
+        <div class="std-dialog-actions">
+          <button type="button" class="std-btn std-btn-primary std-btn-sm" data-std-close>Fechar</button>
+        </div>
+      </div>
+    </dialog>
+
+    <p id="std-feedback" class="std-feedback" role="status" aria-live="polite"></p>
+  </div>
+</PortalLayout>
+<script>
+  import '../../scripts/studies';
+</script>

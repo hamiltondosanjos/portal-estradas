@@ -1,0 +1,18 @@
+---
+import { states } from '../../lib/highway-guide-data';
+import Icon from '../Icon.astro';
+const sp = states.find(state => state.uf === 'SP')!;
+const chips = [sp, ...states.filter(state => state.uf !== 'SP')];
+---
+<section class="guide-hero" aria-labelledby="guide-title">
+  <nav class="breadcrumbs" aria-label="Você está em"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/informacoes-das-estradas/">Informações das Estradas</a><span aria-hidden="true">›</span><span id="guide-breadcrumb" aria-current="page">São Paulo (SP)</span></nav>
+  <div class="guide-hero-top"><div><h1 id="guide-title">Rodovias e Estradas de São Paulo (SP)</h1><p>Telefones de emergência, concessionárias, 0800 de socorro e órgãos oficiais em um só lugar.</p></div>
+    <div class="guide-state-select"><label for="guide-state">Trocar de Estado</label><select id="guide-state" disabled>{states.map(state => <option value={state.uf} selected={state.uf === 'SP'}>{state.name} ({state.uf})</option>)}</select></div>
+  </div>
+  <div class="guide-state-bar"><button type="button" class="guide-scroll guide-scroll-back" data-scroll="-1" aria-label="Ver estados anteriores" disabled>←</button>
+    <nav class="guide-state-strip" aria-label="Escolher estado">{chips.map(state => <button type="button" class="guide-state-chip" data-state={state.uf} aria-label={`${state.name} (${state.uf})`} aria-pressed={state.uf === 'SP' ? 'true' : 'false'} disabled>{state.uf === 'SP' && <Icon name="pin" />}<span>{state.uf}</span></button>)}</nav>
+    <button type="button" class="guide-scroll" data-scroll="1" aria-label="Ver próximos estados" disabled>→</button>
+  </div>
+  <div id="guide-state-preview" class="guide-state-preview" hidden role="status"><p></p><button type="button" class="button" data-state="SP" disabled>← Voltar para São Paulo (SP)</button></div>
+  <p class="guide-provenance">Prévia local · Cadastro de concessionárias e relatos reproduzidos do protótipo para avaliar o layout.</p>
+</section>

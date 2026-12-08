@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rodolfo Alberto Rizzotto — Colaboradores | Estradas.com.br</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (IDENTIDADE OFICIAL ESTRADAS.COM.BR)             */
+    /* ===================================================================== */
+    :root {
+      --blue: #002e8c;
+      --blue-hover: #001f60;
+      --blue-dark: #00184d;
+      --blue-soft: #eef3fc;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --yellow-soft: #fef9c3;
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-sec: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 10px 26px rgba(0, 46, 140, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                      */
+    /* ===================================================================== */
+    .pres-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .pres-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pres-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-center {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vp-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .vp-btn:hover { color: #ffffff; }
+
+    .vp-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .model-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .model-switcher select {
+      background: transparent;
+      border: none;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .model-switcher select option {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. VIEWPORT SHELL (DESKTOP vs MOLDURA SMARTPHONE 390PX)               */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 52px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar { display: none; }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #0f172a;
+      border-radius: 40px;
+      box-shadow: 0 28px 65px -12px rgba(0, 46, 140, 0.35), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .status-pill {
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--yellow);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (6 BADGES EXPLICATIVOS)                                */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note { display: flex; }
+
+    .ux-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. BOTÕES LIMPOS (SEM AMARELO COM BORDA AZUL)                         */
+    /* ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 6. CABEÇALHO DO PORTAL ESTRADAS.COM.BR                                */
+    /* ===================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header-top {
+      background: var(--blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 13px 0;
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .site-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sec);
+      padding: 14px 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    .breadcrumb-bar {
+      padding: 14px 0 8px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breadcrumb-bar a:hover { color: var(--blue); text-decoration: underline; }
+    .breadcrumb-bar .current { color: var(--blue); font-weight: 700; }
+
+    /* ===================================================================== */
+    /* 7. HERO DO COLABORADOR                                                */
+    /* ===================================================================== */
+    .main-body {
+      padding: 10px 0 48px 0;
+    }
+
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    .hero-profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 30px;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-profile-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 140px;
+      height: 5px;
+      background: var(--yellow);
+    }
+
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .portrait-frame {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--blue) 0%, #2563eb 65%, var(--yellow) 100%);
+      box-shadow: 0 10px 24px rgba(0, 46, 140, 0.18);
+      position: relative;
+    }
+
+    .portrait-svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      background: var(--blue-dark);
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-yellow {
+      background: var(--yellow-soft);
+      color: #854d0e;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .hero-name {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--text-sec);
+      line-height: 1.62;
+      margin-bottom: 20px;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .metric-lbl {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .social-icon-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 8. BLOCO E-E-A-T: CREDENCIAIS, TEMAS E LIVROS PUBLICADOS              */
+    /* ===================================================================== */
+    .eeat-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cred-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .cred-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cred-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cred-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cred-text {
+      font-size: 13px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+
+    .spec-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .spec-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .spec-chip:hover, .spec-chip.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    /* Livros */
+    .books-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .book-card {
+      display: flex;
+      gap: 16px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    .book-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .book-cover-svg {
+      width: 74px;
+      height: 102px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 46, 140, 0.22);
+    }
+
+    .book-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .book-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 9. ARTIGO EM DESTAQUE                                                 */
+    /* ===================================================================== */
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .featured-thumb-wrap {
+      position: relative;
+      min-height: 250px;
+      background: var(--blue-dark);
+      overflow: hidden;
+    }
+
+    .featured-thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .featured-body {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .featured-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .featured-summary {
+      font-size: 14.5px;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    .audio-progress-wrap {
+      display: none;
+      margin-top: 10px;
+      background: var(--blue-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .audio-progress-wrap.playing {
+      display: flex;
+    }
+
+    .audio-bar-track {
+      flex: 1;
+      height: 6px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .audio-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.3s linear;
+    }
+
+    /* ===================================================================== */
+    /* 10. TODOS OS ARTIGOS E ANÁLISES (BUSCA, FILTROS E GRID)               */
+    /* ===================================================================== */
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .articles-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .sort-select {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sec);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .filter-chip.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .article-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-thumb {
+      position: relative;
+      height: 150px;
+      background: var(--blue-dark);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .card-title:hover { color: var(--blue); }
+
+    .card-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .audio-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .audio-mini-btn.playing {
+      background: var(--blue);
+      color: var(--yellow);
+      border-color: var(--blue);
+    }
+
+    .comment-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: none;
+      background: #f3f4f6;
+      color: var(--text-sec);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .comment-mini-btn:hover {
+      background: var(--yellow);
+      color: var(--blue);
+    }
+
+    .load-more-wrap {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* ===================================================================== */
+    /* 11. BLOCO "PERGUNTE AO COLABORADOR"                                   */
+    /* ===================================================================== */
+    .qa-box {
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 46, 140, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .qa-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-q {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .qa-a {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.55;
+      padding-left: 12px;
+      border-left: 3px solid var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .qa-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .useful-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #f9fafb;
+      color: var(--text-sec);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .useful-btn.voted {
+      background: var(--blue);
+      color: var(--yellow);
+      border-color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 12. OUTROS COLABORADORES & RODAPÉ                                     */
+    /* ===================================================================== */
+    .others-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .other-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .other-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .other-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .other-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .other-spec {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .other-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .other-link:hover { text-decoration: underline; }
+
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 4px solid var(--yellow);
+      padding: 24px 0;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 13. MODAIS E TOASTS                                                   */
+    /* ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f3f4f6;
+      color: var(--text-sec);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--blue); }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--blue);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    /* ===================================================================== */
+    /* 14. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA 390PX)                  */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .hero-profile-card, .eeat-grid, .featured-card { grid-template-columns: 1fr; }
+      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+      .others-grid { grid-template-columns: repeat(2, 1fr); }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .articles-grid { grid-template-columns: 1fr; }
+      .hero-profile-card { padding: 20px 16px; }
+      .hero-name { font-size: 24px; }
+    }
+
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-profile-card { grid-template-columns: 1fr; padding: 20px 16px; gap: 18px; }
+    #viewport-shell.mobile-frame .portrait-frame { width: 124px; height: 124px; }
+    #viewport-shell.mobile-frame .hero-name { font-size: 23px; }
+    #viewport-shell.mobile-frame .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    #viewport-shell.mobile-frame .hero-actions .btn { width: 100%; }
+    #viewport-shell.mobile-frame .eeat-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .featured-card { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .featured-body { padding: 18px 16px; }
+    #viewport-shell.mobile-frame .featured-title { font-size: 19px; }
+    #viewport-shell.mobile-frame .articles-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .others-grid { grid-template-columns: repeat(2, 1fr); }
+    #viewport-shell.mobile-frame .qa-box { padding: 18px 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                      -->
+  <!-- ===================================================================== -->
+  <div class="pres-bar">
+    <div class="pres-inner">
+      <div class="pres-left">
+        <span class="pres-pill">Protótipo UX/UI</span>
+        <span class="pres-title">Perfil de Colaborador (Modelo Padrão)</span>
+      </div>
+
+      <div class="pres-center">
+        <div class="vp-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+
+        <div class="model-switcher">
+          <span>Testar modelo com:</span>
+          <select id="profile-selector" onchange="loadProfile(this.value)" aria-label="Selecionar colaborador">
+            <option value="rodolfo" selected>Rodolfo Alberto Rizzotto</option>
+            <option value="garonce">Francisco Garonce</option>
+            <option value="diniz">Fernando Diniz</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA SMARTPHONE 390PX)                 -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <div class="mobile-status-bar">
+      <span>15:08</span>
+      <span class="status-pill">Estradas • Perfil</span>
+      <span>🔋 92%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. CABEÇALHO DO PORTAL ESTRADAS.COM.BR                              -->
+    <!-- =================================================================== -->
+    <header>
+      <div class="site-header-top">
+        <div class="container">
+          <div class="header-top-inner">
+            <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+              <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+                <g transform="skewX(-12) translate(16, 0)">
+                  <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+                </g>
+                <text x="27" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+                <g transform="translate(56, 7)">
+                  <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                  <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+                </g>
+                <text x="98" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+                <text x="256" y="54" fill="#ffcc00" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+              </svg>
+              <span class="logo-slogan">O portal de rodovias do Brasil</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav-bar" aria-label="Menu principal">
+        <div class="container">
+          <div class="nav-links">
+            <a href="#" onclick="event.preventDefault()">Home</a>
+            <a href="#" onclick="event.preventDefault()">Notícias</a>
+            <a href="#" onclick="event.preventDefault()">Informações das Estradas</a>
+            <a href="#" onclick="event.preventDefault()">Pedágios</a>
+            <a href="#" class="active" onclick="event.preventDefault()">SOS Estradas</a>
+            <a href="#" class="active" onclick="event.preventDefault()">Colaboradores</a>
+            <a href="#" onclick="event.preventDefault()">Fale Conosco</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CORPO PRINCIPAL                                                     -->
+    <!-- =================================================================== -->
+    <main class="main-body">
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-bar">
+          <a href="#" onclick="event.preventDefault()">Início</a>
+          <span>›</span>
+          <a href="#" onclick="event.preventDefault()">Colaboradores</a>
+          <span>›</span>
+          <span id="breadcrumb-name" class="current">Rodolfo Alberto Rizzotto</span>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 3. HERO DO COLABORADOR (UX 1 + UX 3)                              -->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 1</span>
+            <div><strong>Fim dos shortcodes quebrados ([vc_wp_text]) + Hero E-E-A-T:</strong> substitui o bloco desformatado atual por um perfil editorial limpo com selo de verificação e métricas de autoridade que fortalecem o ranqueamento no Google.</div>
+          </div>
+
+          <div id="hero-profile-container" class="hero-profile-card">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+
+          <div class="ux-note" style="margin-top: 12px; margin-bottom: 0;">
+            <span class="ux-badge">UX 3</span>
+            <div><strong>CTA Direto "Pergunte ao Especialista":</strong> o botão principal no Hero convida o leitor a interagir diretamente com o autor, gerando novas pautas e aumentando o tempo de permanência.</div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. BLOCO DE AUTORIDADE E-E-A-T: CREDENCIAIS, TEMAS E LIVROS (UX 2)-->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 2</span>
+            <div><strong>Credenciais e Livros em Destaque:</strong> destaca formação acadêmica, atuação institucional e obras publicadas para comprovar experiência real (E-E-A-T) e permitir filtrar artigos clicando nas especialidades.</div>
+          </div>
+
+          <div id="eeat-container" class="eeat-grid">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. ARTIGO EM DESTAQUE DO COLABORADOR (UX 4)                       -->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 4</span>
+            <div><strong>Artigo em Destaque sem cortes ou ALL CAPS:</strong> valoriza a análise mais recente com título completo, resumo limpo, prévia de leitura e player de áudio integrado (🎧 Ouvir).</div>
+          </div>
+
+          <div id="featured-article-container">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. TODOS OS ARTIGOS E ANÁLISES (UX 5)                             -->
+        <!-- ================================================================= -->
+        <section id="articles-section" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 5</span>
+            <div><strong>Busca, Filtros, Comentários e Áudio nos Cards:</strong> corrige títulos em caixa alta da página antiga, adiciona busca instantânea, filtros por tema, contador de comentários clicável e reprodução de áudio.</div>
+          </div>
+
+          <div class="section-head-row">
+            <h2 class="section-title">Artigos e Análises</h2>
+            <span id="articles-count-pill" class="count-pill">5 artigos encontrados</span>
+          </div>
+
+          <div class="articles-toolbar">
+            <div class="toolbar-top">
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input
+                  id="article-search"
+                  type="text"
+                  placeholder="Buscar nos artigos deste colaborador..."
+                  oninput="handleArticleSearch(this.value)"
+                />
+              </div>
+              <select id="article-sort" class="sort-select" onchange="renderArticles()" aria-label="Ordenar artigos">
+                <option value="recent">Ordenar: Mais recentes</option>
+                <option value="comments">Ordenar: Mais comentados</option>
+              </select>
+            </div>
+            <div id="article-filter-chips" class="filter-chips-row">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+
+          <div id="articles-grid" class="articles-grid">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <div id="load-more-wrap" class="load-more-wrap">
+            <button id="btn-load-more" type="button" class="btn btn-outline" onclick="loadMoreArticles()">
+              Carregar mais artigos (+)
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. BLOCO "PERGUNTE AO COLABORADOR" (UX 6)                         -->
+        <!-- ================================================================= -->
+        <section id="qa-section" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 6</span>
+            <div><strong>Dúvidas Respondidas + Descoberta de Outros Colaboradores:</strong> fecha a página com prova real de interação com motoristas (voto 👍 Útil) e um carrossel para explorar os demais especialistas do portal.</div>
+          </div>
+
+          <div class="qa-box">
+            <div class="section-head-row" style="margin-bottom: 6px;">
+              <div>
+                <h2 id="qa-title" class="section-title">💬 Pergunte ao Rodolfo</h2>
+                <p style="font-size: 13.5px; color: var(--text-sec);">Dúvidas reais de motoristas respondidas diretamente pelo especialista.</p>
+              </div>
+              <button id="btn-open-ask-qa" type="button" class="btn btn-primary" onclick="openAskModal()">
+                Enviar uma dúvida para Rodolfo Rizzotto
+              </button>
+            </div>
+
+            <div id="qa-list" class="qa-list">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 8. CONHEÇA OUTROS COLABORADORES DO ESTRADAS                       -->
+        <!-- ================================================================= -->
+        <section class="section-block" style="margin-bottom: 10px;">
+          <div class="section-head-row">
+            <h2 class="section-title">Conheça outros colaboradores do Estradas</h2>
+          </div>
+          <div id="others-grid" class="others-grid">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Rodapé Oficial -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>© Todos os direitos reservados | <strong>Estradas.com.br</strong> 2026</span>
+          <span>O portal de rodovias do Brasil • SOS Estradas</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAIS (PERGUNTAR, DETALHES DO LIVRO, PRÉVIA DO ARTIGO)               -->
+  <!-- ===================================================================== -->
+  <div id="ask-modal" class="modal-overlay" onclick="if(event.target.id==='ask-modal') closeAllModals()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeAllModals()" aria-label="Fechar">✕</button>
+      <h3 id="ask-modal-title" style="font-size: 19px; font-weight: 800; color: var(--blue); margin-bottom: 4px;">💬 Perguntar ao Especialista</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Sua pergunta será enviada à redação e publicada na seção de dúvidas abaixo.</p>
+      <form id="ask-form" onsubmit="submitQuestion(event)">
+        <div class="form-group">
+          <label for="q-name" class="form-label">Seu nome</label>
+          <input id="q-name" type="text" class="form-control" placeholder="Ex.: João Carlos (Motorista)" required />
+        </div>
+        <div class="form-group">
+          <label for="q-city" class="form-label">Cidade / Estado</label>
+          <input id="q-city" type="text" class="form-control" placeholder="Ex.: Campinas/SP" required />
+        </div>
+        <div class="form-group">
+          <label for="q-text" class="form-label">Sua dúvida</label>
+          <textarea id="q-text" rows="3" class="form-control" placeholder="Escreva sua dúvida sobre rodovias, legislação ou segurança viária..." required style="resize:none;"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAllModals()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Enviar dúvida</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="info-modal" class="modal-overlay" onclick="if(event.target.id==='info-modal') closeAllModals()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeAllModals()" aria-label="Fechar">✕</button>
+      <div id="info-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. BANCO DE DADOS DOS PERFIS (ESCALABILIDADE DO TEMPLATE)
+    // -----------------------------------------------------------------------
+    const profilesDB = {
+      rodolfo: {
+        id: 'rodolfo',
+        name: 'Rodolfo Alberto Rizzotto',
+        shortName: 'Rodolfo',
+        initials: 'RR',
+        badge1: 'Fundador e Coordenador',
+        badge2: 'Jornalista desde 1987',
+        bio: "Formado em Direito e Economia, com mestrado em Planificação em Roma, Itália. Desde 1987 atua também como jornalista. Tem centenas de artigos publicados, é autor de diversos estudos sobre segurança nas estradas e dos livros 'Recall – O que as montadoras não contam' e 'Acidentes Não Acontecem'. Criador da Revista das Estradas e Editor do Estradas.com.br, também é Coordenador do SOS Estradas e um dos fundadores da O Trânsito Amigo.",
+        metrics: [
+          { val: '39+ anos', lbl: 'Atuação jornalística' },
+          { val: '120+', lbl: 'Artigos e estudos' },
+          { val: '2 livros', lbl: 'Obras publicadas' },
+          { val: 'SOS Estradas', lbl: 'Coordenador' }
+        ],
+        credentials: [
+          { icon: 'edu', title: 'Formação Acadêmica', text: 'Direito, Economia e Mestrado em Planificação em Roma, Itália.' },
+          { icon: 'news', title: 'Liderança Editorial', text: 'Criador da Revista das Estradas e Editor do portal Estradas.com.br.' },
+          { icon: 'shield', title: 'Segurança Viária', text: 'Coordenador do SOS Estradas e um dos fundadores da O Trânsito Amigo.' }
+        ],
+        specialties: ['Segurança Viária', 'Legislação & PRF', 'Concessões & Pedágios', 'Ônibus & Rodovias', 'Vítimas de Trânsito'],
+        books: [
+          {
+            id: 'b1',
+            title: 'Recall – O que as montadoras não contam',
+            tag: 'Livro • Segurança Automotiva',
+            color1: '#002e8c',
+            color2: '#1e40af',
+            synopsis: 'Uma investigação aprofundada sobre defeitos de fabricação em veículos, bastidores das campanhas de recall no Brasil e como a falta de transparência coloca motoristas em risco nas rodovias.'
+          },
+          {
+            id: 'b2',
+            title: 'Acidentes Não Acontecem',
+            tag: 'Livro • Segurança Viária',
+            color1: '#0f172a',
+            color2: '#002e8c',
+            synopsis: 'Obra referência em segurança viária que demonstra por que a maioria das tragédias no trânsito são sinistros evitáveis — resultado de falhas de fiscalização, infraestrutura e comportamento.'
+          }
+        ],
+        featured: {
+          id: 'r-art1',
+          title: 'Governo quer acabar com a PRF?',
+          date: '11/02/2025',
+          readTime: '5 min de leitura',
+          audioDuration: '04:30',
+          comments: 84,
+          category: 'Legislação & PRF',
+          theme: 'prf',
+          summary: 'Essa foi a impressão que ficou ao analisarmos a Proposta de Emenda à Constituição (PEC) capitaneada pelo ministro da Justiça e Segurança Pública, Ricardo Lewandowski, e seus impactos na fiscalização das rodovias federais.',
+          fullPreview: 'A proposta de reformulação das forças de segurança pública reacendeu o alerta entre especialistas em segurança viária. Reduzir a autonomia ou descaracterizar a atuação especializada da Polícia Rodoviária Federal (PRF) nas rodovias federais pode comprometer diretamente a fiscalização de excesso de velocidade, embriaguez ao volante e transporte clandestino de passageiros.'
+        },
+        articles: [
+          { id: 'r-art1', title: 'Governo quer acabar com a PRF?', date: '11/02/2025', sortDate: 20250211, category: 'Legislação & PRF', comments: 84, audio: '4 min', theme: 'prf', summary: 'Análise sobre a PEC da Segurança Pública e seus impactos na fiscalização das rodovias federais.' },
+          { id: 'r-art2', title: "No país do 'lugar de fala', as vítimas de trânsito são esquecidas", date: '05/12/2024', sortDate: 20241205, category: 'Vítimas de Trânsito', comments: 47, audio: '5 min', theme: 'victims', summary: 'Reflexão sobre o 3º Seminário Internacional de Segurança do Trânsito da Senatran e a ausência de voz das famílias.' },
+          { id: 'r-art3', title: 'Editorial: Onde está a transparência das agências reguladoras e concessionárias de rodovias?', date: '15/06/2024', sortDate: 20240615, category: 'Concessões & Pedágios', comments: 63, audio: '6 min', theme: 'toll', summary: 'Por que dados essenciais de sinistros, obras e tarifas da ANTT e ARTESP precisam ser abertos à sociedade.' },
+          { id: 'r-art4', title: 'O dia em que esqueceram das vítimas de trânsito', date: '21/11/2023', sortDate: 20231121, category: 'Vítimas de Trânsito', comments: 39, audio: '4 min', theme: 'victims', summary: 'No Dia Mundial em Memória das Vítimas de Trânsito, autoridades voltaram a deixar a preservação da vida em segundo plano.' },
+          { id: 'r-art5', title: 'Entenda por que temos tantas tragédias de ônibus nas rodovias brasileiras', date: '24/01/2021', sortDate: 20210124, category: 'Ônibus & Rodovias', comments: 112, audio: '7 min', theme: 'bus', summary: 'Fadiga de motoristas, transporte clandestino e falta de fiscalização eficaz explicam por que não são acidentes, mas tragédias anunciadas.' }
+        ],
+        extraArticle: {
+          id: 'r-art6', title: 'Por que o exame toxicológico salva vidas nas rodovias federais', date: '18/09/2023', sortDate: 20230918, category: 'Segurança Viária', comments: 58, audio: '5 min', theme: 'safety', summary: 'Dados oficiais mostram a queda expressiva de sinistros envolvendo caminhões após a obrigatoriedade do exame toxicológico.'
+        },
+        qa: [
+          {
+            id: 'qa-r1',
+            user: 'Marcos Vinícius • Ribeirão Preto/SP',
+            q: 'Se um motorista sofre um acidente por causa de um animal solto em rodovia pedagiada, a concessionária é responsável?',
+            a: 'Sim. A jurisprudência consolidada entende que a concessionária tem o dever objetivo de garantir a segurança e a integridade da pista. É fundamental registrar o boletim de ocorrência, fotografar o local e acionar o socorro da própria rodovia para documentar o fato.',
+            useful: 42,
+            voted: false
+          },
+          {
+            id: 'qa-r2',
+            user: 'Luciana Ferreira • Belo Horizonte/MG',
+            q: 'Como o passageiro pode saber antes de embarcar se um ônibus interestadual é regular ou clandestino?',
+            a: 'Antes de comprar a passagem ou embarcar, o passageiro pode consultar a placa do veículo diretamente no aplicativo ou portal da ANTT. Ônibus clandestinos costumam operar sem seguro obrigatório, sem revisão periódica e com motoristas em jornada excessiva.',
+            useful: 31,
+            voted: false
+          }
+        ]
+      },
+
+      garonce: {
+        id: 'garonce',
+        name: 'Francisco Garonce',
+        shortName: 'Francisco',
+        initials: 'FG',
+        badge1: 'Especialista em Legislação',
+        badge2: 'Professor & Analista de CTB',
+        bio: 'Especialista em Legislação de Trânsito, Código de Trânsito Brasileiro (CTB) e resoluções do Contran. Professor e palestrante dedicado à educação viária e à tradução clara das regras de multas, CNH e pedágio eletrônico para motoristas de todo o país.',
+        metrics: [
+          { val: '20+ anos', lbl: 'Educação no trânsito' },
+          { val: '89+', lbl: 'Artigos publicados' },
+          { val: 'CTB', lbl: 'Especialista' },
+          { val: 'Verificado', lbl: 'Colaborador' }
+        ],
+        credentials: [
+          { icon: 'edu', title: 'Especialidade Técnica', text: 'Interpretação do Código de Trânsito Brasileiro (CTB) e Resoluções do Contran.' },
+          { icon: 'news', title: 'Educação Viária', text: 'Professor e palestrante em formação de condutores e cursos de reciclagem.' },
+          { icon: 'shield', title: 'Consultoria ao Motorista', text: 'Colunista do Estradas.com.br sobre CNH, infrações e pedágio Free Flow.' }
+        ],
+        specialties: ['Legislação & PRF', 'Segurança Viária', 'Concessões & Pedágios'],
+        books: [
+          {
+            id: 'bg1',
+            title: 'Guia Prático do CTB para Motoristas',
+            tag: 'Publicação • Legislação',
+            color1: '#002e8c',
+            color2: '#0284c7',
+            synopsis: 'Manual descomplicado com as principais mudanças recentes no Código de Trânsito Brasileiro, pontuação na CNH e defesa de autuações.'
+          }
+        ],
+        featured: {
+          id: 'g-art1',
+          title: 'Pedágio Free Flow: quando o atraso no pagamento vira multa grave na CNH?',
+          date: '18/02/2025',
+          readTime: '4 min de leitura',
+          audioDuration: '03:50',
+          comments: 61,
+          category: 'Concessões & Pedágios',
+          theme: 'toll',
+          summary: 'Entenda o prazo oficial de 30 dias estabelecido pelo Contran, como consultar a placa e em quais casos o motorista pode recorrer de autuações indevidas.',
+          fullPreview: 'Com a expansão dos pórticos sem cancela, muitos motoristas ainda confundem o prazo de quitação da tarifa avulsa. O Artigo 209-A do CTB prevê infração grave e 5 pontos na CNH para evasão, mas exige sinalização clara no trecho.'
+        },
+        articles: [
+          { id: 'g-art1', title: 'Pedágio Free Flow: quando o atraso no pagamento vira multa grave na CNH?', date: '18/02/2025', sortDate: 20250218, category: 'Concessões & Pedágios', comments: 61, audio: '4 min', theme: 'toll', summary: 'Prazos, regras do Contran e direitos do motorista nos pórticos eletrônicos.' },
+          { id: 'g-art2', title: 'Exame toxicológico e novas regras da CNH: tire todas as suas dúvidas', date: '10/01/2025', sortDate: 20250110, category: 'Legislação & PRF', comments: 54, audio: '5 min', theme: 'prf', summary: 'Quem precisa fazer o exame periódico e como evitar a multa automática de balcão.' },
+          { id: 'g-art3', title: 'Farol baixo nas rodovias: onde ainda é obrigatório durante o dia?', date: '02/11/2024', sortDate: 20241102, category: 'Segurança Viária', comments: 37, audio: '3 min', theme: 'safety', summary: 'A diferença entre pista simples e pista dupla após a atualização do CTB.' }
+        ],
+        extraArticle: null,
+        qa: [
+          {
+            id: 'qa-g1',
+            user: 'Eduardo Silva • Curitiba/PR',
+            q: 'Recebi uma multa por não pagar Free Flow, mas não havia placa informando o site da concessionária. Posso recorrer?',
+            a: 'Sim. A resolução do Contran exige sinalização clara e visível informando a existência do sistema e os canais de pagamento. Fotos do trecho ajudam muito na defesa prévia.',
+            useful: 27,
+            voted: false
+          }
+        ]
+      },
+
+      diniz: {
+        id: 'diniz',
+        name: 'Fernando Diniz',
+        shortName: 'Fernando',
+        initials: 'FD',
+        badge1: 'Presidente da Trânsito Amigo',
+        badge2: 'Ativista de Segurança Viária',
+        bio: 'Presidente da Associação Trânsito Amigo e referência nacional na defesa das vítimas de sinistros rodoviários. Atua há décadas em campanhas de conscientização, fortalecimento da Lei Seca e educação para um trânsito mais humano.',
+        metrics: [
+          { val: '25+ anos', lbl: 'Defesa da vida' },
+          { val: '68+', lbl: 'Artigos publicados' },
+          { val: 'Lei Seca', lbl: 'Atuação nacional' },
+          { val: 'Verificado', lbl: 'Colaborador' }
+        ],
+        credentials: [
+          { icon: 'shield', title: 'Liderança Social', text: 'Presidente da Associação Trânsito Amigo, referência no acolhimento às vítimas.' },
+          { icon: 'news', title: 'Campanhas Nacionais', text: 'Articulador de ações do Maio Amarelo e debates no Congresso Nacional.' },
+          { icon: 'edu', title: 'Educação Viária', text: 'Palestrante sobre prevenção de sinistros e responsabilidade ao volante.' }
+        ],
+        specialties: ['Vítimas de Trânsito', 'Segurança Viária', 'Legislação & PRF'],
+        books: [
+          {
+            id: 'bd1',
+            title: 'Vidas no Trânsito: Histórias e Prevenção',
+            tag: 'Obra • Conscientização',
+            color1: '#14532d',
+            color2: '#002e8c',
+            synopsis: 'Coletânea de relatos reais e propostas práticas para transformar a cultura de segurança nas ruas e rodovias brasileiras.'
+          }
+        ],
+        featured: {
+          id: 'd-art1',
+          title: 'O impacto humano dos sinistros evitáveis nas rodovias federais',
+          date: '22/01/2025',
+          readTime: '5 min de leitura',
+          audioDuration: '04:45',
+          comments: 44,
+          category: 'Vítimas de Trânsito',
+          theme: 'victims',
+          summary: 'Por trás de cada estatística anual existem famílias inteiras transformadas para sempre. Veja por que a impunidade ainda estimula comportamentos de risco.',
+          fullPreview: 'Quando tratamos mortes nas rodovias apenas como números frios, perdemos a dimensão real da tragédia brasileira. Fiscalização rigorosa e educação contínua são os únicos caminhos comprovados.'
+        },
+        articles: [
+          { id: 'd-art1', title: 'O impacto humano dos sinistros evitáveis nas rodovias federais', date: '22/01/2025', sortDate: 20250122, category: 'Vítimas de Trânsito', comments: 44, audio: '5 min', theme: 'victims', summary: 'A importância de colocar as famílias e a preservação da vida no centro das políticas públicas.' },
+          { id: 'd-art2', title: 'Álcool e direção: por que a fiscalização precisa ser constante o ano todo', date: '14/10/2024', sortDate: 20241014, category: 'Segurança Viária', comments: 33, audio: '4 min', theme: 'safety', summary: 'Balanço das operações da Lei Seca e o efeito direto da certeza da punição.' }
+        ],
+        extraArticle: null,
+        qa: [
+          {
+            id: 'qa-d1',
+            user: 'Patrícia Moura • Rio de Janeiro/RJ',
+            q: 'Como empresas podem levar palestras de conscientização da Trânsito Amigo para seus motoristas?',
+            a: 'Basta entrar em contato pelos canais da Trânsito Amigo ou pelo Fale Conosco do Estradas.com.br. Realizamos encontros presenciais e online focados em direção defensiva.',
+            useful: 19,
+            voted: false
+          }
+        ]
+      }
+    };
+
+    const allOtherCollaborators = [
+      { id: 'rodolfo', name: 'Rodolfo Rizzotto', initials: 'RR', spec: 'Segurança Viária' },
+      { id: 'diniz', name: 'Fernando Diniz', initials: 'FD', spec: 'Trânsito Amigo' },
+      { id: 'pedrosa', name: 'Fernando Pedrosa', initials: 'FP', spec: 'Transporte de Cargas' },
+      { id: 'garonce', name: 'Francisco Garonce', initials: 'FG', spec: 'Legislação & CTB' },
+      { id: 'szymanski', name: 'Jack Szymanski', initials: 'JS', spec: 'Engenharia de Tráfego' },
+      { id: 'kleinubing', name: 'Rodrigo Kleinübing', initials: 'RK', spec: 'Perícia de Sinistros' }
+    ];
+
+    // Estado Global
+    let currentProfileId = 'rodolfo';
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let extraLoadedMap = {};
+    let playingAudioId = null;
+    let audioTimer = null;
+    let audioPct = 0;
+
+    // -----------------------------------------------------------------------
+    // 2. GERADOR DE SVGs VETORIAIS (RETRATO, LIVROS, THUMBNAILS)
+    // -----------------------------------------------------------------------
+    function buildPortraitSVG(initials) {
+      return `
+        <svg class="portrait-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrato editorial ${initials}">
+          <defs>
+            <linearGradient id="pGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#002e8c" />
+              <stop offset="100%" stop-color="#001440" />
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" fill="url(#pGrad)" />
+          <circle cx="145" cy="35" r="46" fill="#ffcc00" opacity="0.14" />
+          <circle cx="90" cy="68" r="30" fill="#dbeafe" opacity="0.22" />
+          <path d="M36 168 C36 124 60 108 90 108 C120 108 144 124 144 168 Z" fill="#dbeafe" opacity="0.22" />
+          <text x="90" y="103" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-1">${initials}</text>
+          <rect x="65" y="122" width="50" height="4" rx="2" fill="#ffcc00" />
+        </svg>
+      `;
+    }
+
+    function buildBookSVG(title, c1, c2) {
+      const short = title.length > 26 ? title.slice(0, 24) + '…' : title;
+      return `
+        <svg class="book-cover-svg" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bk_${c1.replace('#','')}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="80" height="110" rx="5" fill="url(#bk_${c1.replace('#','')})" />
+          <rect x="0" y="0" width="9" height="110" fill="rgba(0,0,0,0.28)" />
+          <rect x="16" y="14" width="48" height="4" rx="2" fill="#ffcc00" />
+          <line x1="44" y1="68" x2="44" y2="96" stroke="#ffcc00" stroke-width="2.5" stroke-dasharray="5,4" />
+          <path d="M22 96 L38 66 L50 66 L66 96 Z" fill="rgba(255,255,255,0.14)" />
+          <text x="16" y="34" fill="#ffffff" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800">${short.slice(0,13)}</text>
+          <text x="16" y="45" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="7" font-weight="700">${short.slice(13,26)}</text>
+        </svg>
+      `;
+    }
+
+    function buildArticleThumbSVG(theme) {
+      const themes = {
+        prf: { bg1: '#001f60', bg2: '#002e8c', accent: '#ffcc00', label: 'PRF • RODOVIAS FEDERAIS' },
+        victims: { bg1: '#1e293b', bg2: '#334155', accent: '#ffcc00', label: 'SEGURANÇA & VIDAS' },
+        toll: { bg1: '#0c4a6e', bg2: '#002e8c', accent: '#ffcc00', label: 'CONCESSÕES & PEDÁGIOS' },
+        bus: { bg1: '#312e81', bg2: '#1e1b4b', accent: '#ffcc00', label: 'TRANSPORTE RODOVIÁRIO' },
+        safety: { bg1: '#064e3b', bg2: '#002e8c', accent: '#ffcc00', label: 'ESTUDO • SOS ESTRADAS' }
+      };
+      const t = themes[theme] || themes.prf;
+      return `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="th_${theme}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${t.bg1}" />
+              <stop offset="100%" stop-color="${t.bg2}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#th_${theme})" />
+          <circle cx="340" cy="48" r="70" fill="${t.accent}" opacity="0.12" />
+          <polygon points="150,115 250,115 370,220 30,220" fill="#0f172a" opacity="0.72" />
+          <line x1="200" y1="120" x2="200" y2="220" stroke="${t.accent}" stroke-width="5" stroke-dasharray="14,12" />
+          <rect x="24" y="182" width="190" height="22" rx="4" fill="rgba(0,0,0,0.45)" />
+          <text x="34" y="197" fill="${t.accent}" font-family="system-ui, sans-serif" font-size="10" font-weight="800" letter-spacing="0.8">${t.label}</text>
+        </svg>
+      `;
+    }
+
+    function getCredIconSVG(type) {
+      if (type === 'edu') {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`;
+      }
+      if (type === 'news') {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>`;
+      }
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. CONTROLES DA BARRA SUPERIOR
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX ativadas na página' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CARREGAMENTO E RENDERIZAÇÃO DO PERFIL SELECIONADO
+    // -----------------------------------------------------------------------
+    function loadProfile(profileId) {
+      if (!profilesDB[profileId]) {
+        showToast('Neste protótipo, os perfis completos disponíveis são: Rodolfo Rizzotto, Francisco Garonce e Fernando Diniz.');
+        return;
+      }
+      currentProfileId = profileId;
+      activeCategory = 'Todos';
+      searchQuery = '';
+      stopAudio();
+
+      document.getElementById('profile-selector').value = profileId;
+      document.getElementById('article-search').value = '';
+
+      const p = profilesDB[profileId];
+      document.title = `${p.name} — Colaboradores | Estradas.com.br`;
+      document.getElementById('breadcrumb-name').textContent = p.name;
+
+      renderHero(p);
+      renderEEAT(p);
+      renderFeatured(p);
+      renderArticleFilters(p);
+      renderArticles();
+      renderQA(p);
+      renderOthers(p);
+
+      showToast(`Perfil carregado: ${p.name}`);
+    }
+
+    function renderHero(p) {
+      const el = document.getElementById('hero-profile-container');
+      el.innerHTML = `
+        <div class="portrait-col">
+          <div class="portrait-frame">
+            ${buildPortraitSVG(p.initials)}
+          </div>
+          <span class="verified-pill">✓ Especialista Verificado</span>
+        </div>
+
+        <div>
+          <div class="hero-badges">
+            <span class="badge-blue">${p.badge1}</span>
+            <span class="badge-yellow">${p.badge2}</span>
+          </div>
+
+          <h1 class="hero-name">${p.name}</h1>
+          <p class="hero-bio">${p.bio}</p>
+
+          <div class="metrics-strip">
+            ${p.metrics.map((m) => `
+              <div class="metric-item">
+                <span class="metric-val">${m.val}</span>
+                <span class="metric-lbl">${m.lbl}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="openAskModal()">
+              💬 Perguntar ao ${p.shortName}
+            </button>
+            <button type="button" class="btn btn-yellow" onclick="shareProfile()">
+              🔗 Compartilhar perfil
+            </button>
+            <button type="button" class="social-icon-btn" title="E-mail da Redação" onclick="showToast('Contato editorial: redacao@estradas.com.br')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </button>
+            <button type="button" class="social-icon-btn" title="LinkedIn / Perfil Profissional" onclick="showToast('Abrindo perfil profissional de ${p.name}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEEAT(p) {
+      const el = document.getElementById('eeat-container');
+      el.innerHTML = `
+        <div class="panel-card">
+          <h2 class="panel-title">🎓 Formação e Trajetória</h2>
+          <div class="cred-list">
+            ${p.credentials.map((c) => `
+              <div class="cred-item">
+                <div class="cred-icon">${getCredIconSVG(c.icon)}</div>
+                <div>
+                  <div class="cred-heading">${c.title}</div>
+                  <div class="cred-text">${c.text}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="spec-label">Especialidades (clique para filtrar artigos):</div>
+          <div class="spec-chips">
+            ${p.specialties.map((s) => `
+              <button type="button" class="spec-chip ${activeCategory === s ? 'active' : ''}" onclick="filterFromSpecialty('${s}')">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2 class="panel-title">📚 Livros e Obras Publicadas</h2>
+          <div class="books-stack">
+            ${p.books.map((b) => `
+              <div class="book-card">
+                ${buildBookSVG(b.title, b.color1, b.color2)}
+                <div>
+                  <span class="book-tag">${b.tag}</span>
+                  <h3 class="book-title">${b.title}</h3>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openBookModal('${b.id}')">
+                    Ver detalhes
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeatured(p) {
+      const f = p.featured;
+      const isPlaying = playingAudioId === 'featured';
+      const el = document.getElementById('featured-article-container');
+      el.innerHTML = `
+        <article class="featured-card">
+          <div class="featured-thumb-wrap">
+            ${buildArticleThumbSVG(f.theme)}
+            <span class="featured-badge">ANÁLISE • DESTAQUE</span>
+          </div>
+          <div class="featured-body">
+            <div>
+              <h2 class="featured-title">${f.title}</h2>
+              <div class="meta-row">
+                <span>📅 ${f.date}</span>
+                <span>•</span>
+                <span>⏱️ ${f.readTime}</span>
+                <span>•</span>
+                <span>💬 ${f.comments} comentários</span>
+              </div>
+              <p class="featured-summary">${f.summary}</p>
+
+              <div id="featured-audio-bar" class="audio-progress-wrap ${isPlaying ? 'playing' : ''}">
+                <span>🎧 Reproduzindo...</span>
+                <div class="audio-bar-track">
+                  <div id="featured-audio-fill" class="audio-bar-fill" style="width:${isPlaying ? audioPct : 0}%"></div>
+                </div>
+                <span>${f.audioDuration}</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openArticleModal('${f.id}')">
+                Ler artigo completo →
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleAudio('featured', '${f.title.replace(/'/g, '')}')">
+                ${isPlaying ? '⏸️ Pausar análise' : `🎧 Ouvir análise (${f.audioDuration})`}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderArticleFilters(p) {
+      const cats = ['Todos', ...new Set(p.articles.map((a) => a.category))];
+      const el = document.getElementById('article-filter-chips');
+      el.innerHTML = cats.map((c) => `
+        <button type="button" class="filter-chip ${activeCategory === c ? 'active' : ''}" onclick="setArticleCategory('${c}')">
+          ${c}
+        </button>
+      `).join('');
+    }
+
+    function setArticleCategory(cat) {
+      activeCategory = cat;
+      const p = profilesDB[currentProfileId];
+      renderArticleFilters(p);
+      renderEEAT(p);
+      renderArticles();
+    }
+
+    function filterFromSpecialty(spec) {
+      activeCategory = activeCategory === spec ? 'Todos' : spec;
+      const p = profilesDB[currentProfileId];
+      renderArticleFilters(p);
+      renderEEAT(p);
+      renderArticles();
+      document.getElementById('articles-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function handleArticleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const p = profilesDB[currentProfileId];
+      let list = [...p.articles];
+      if (extraLoadedMap[currentProfileId] && p.extraArticle) {
+        list.push(p.extraArticle);
+      }
+
+      const sortVal = document.getElementById('article-sort').value;
+      list = list.filter((a) => {
+        const matchCat = activeCategory === 'Todos' || a.category === activeCategory;
+        const matchSearch = !searchQuery || `${a.title} ${a.summary} ${a.category}`.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (sortVal === 'comments') {
+        list.sort((a, b) => b.comments - a.comments);
+      } else {
+        list.sort((a, b) => b.sortDate - a.sortDate);
+      }
+
+      document.getElementById('articles-count-pill').textContent = `${list.length} ${list.length === 1 ? 'artigo encontrado' : 'artigos encontrados'}`;
+
+      const grid = document.getElementById('articles-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:12px; padding:32px; text-align:center;">
+            <p style="font-weight:800; color:var(--blue); margin-bottom:6px;">Nenhum artigo encontrado</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setArticleCategory('Todos'); document.getElementById('article-search').value=''; handleArticleSearch('');">Mostrar todos os artigos</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = list.map((a) => {
+          const isPlaying = playingAudioId === a.id;
+          return `
+            <article class="article-card">
+              <div>
+                <div class="card-thumb" onclick="openArticleModal('${a.id}')">
+                  ${buildArticleThumbSVG(a.theme)}
+                  <span class="card-cat">${a.category}</span>
+                </div>
+                <div class="card-body">
+                  <div>
+                    <h3 class="card-title" onclick="openArticleModal('${a.id}')">${a.title}</h3>
+                    <div class="card-meta">📅 ${a.date} • 🎧 ${a.audio}</div>
+                  </div>
+                  <div class="card-footer">
+                    <button type="button" class="audio-mini-btn ${isPlaying ? 'playing' : ''}" onclick="toggleAudio('${a.id}', '${a.title.replace(/'/g, '')}')">
+                      ${isPlaying ? '⏸️ Pausar' : `🎧 Ouvir`}
+                    </button>
+                    <button type="button" class="comment-mini-btn" onclick="showToast('Abrindo os ${a.comments} comentários do artigo')">
+                      💬 ${a.comments}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const loadWrap = document.getElementById('load-more-wrap');
+      const loadBtn = document.getElementById('btn-load-more');
+      if (!p.extraArticle || extraLoadedMap[currentProfileId]) {
+        loadWrap.style.display = p.extraArticle ? 'block' : 'none';
+        if (extraLoadedMap[currentProfileId]) {
+          loadBtn.textContent = '✓ Todos os artigos carregados';
+          loadBtn.disabled = true;
+        }
+      } else {
+        loadWrap.style.display = 'block';
+        loadBtn.textContent = 'Carregar mais artigos (+)';
+        loadBtn.disabled = false;
+      }
+    }
+
+    function loadMoreArticles() {
+      extraLoadedMap[currentProfileId] = true;
+      renderArticles();
+      showToast('Mais artigos carregados no perfil!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. ÁUDIO SIMULADO
+    // -----------------------------------------------------------------------
+    function stopAudio() {
+      if (audioTimer) clearInterval(audioTimer);
+      audioTimer = null;
+      playingAudioId = null;
+      audioPct = 0;
+    }
+
+    function toggleAudio(id, title) {
+      if (playingAudioId === id) {
+        stopAudio();
+        showToast('Reprodução de áudio pausada.');
+      } else {
+        stopAudio();
+        playingAudioId = id;
+        audioPct = 8;
+        showToast(`🎧 Reproduzindo: "${title.slice(0, 44)}..."`);
+        audioTimer = setInterval(() => {
+          audioPct = Math.min(100, audioPct + 4);
+          const fill = document.getElementById('featured-audio-fill');
+          if (fill) fill.style.width = audioPct + '%';
+          if (audioPct >= 100) {
+            stopAudio();
+            renderFeatured(profilesDB[currentProfileId]);
+            renderArticles();
+          }
+        }, 500);
+      }
+      renderFeatured(profilesDB[currentProfileId]);
+      renderArticles();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. PERGUNTE AO ESPECIALISTA (Q&A) & OUTROS COLABORADORES
+    // -----------------------------------------------------------------------
+    function renderQA(p) {
+      document.getElementById('qa-title').textContent = `💬 Pergunte ao ${p.shortName}`;
+      document.getElementById('btn-open-ask-qa').textContent = `Enviar uma dúvida para ${p.name}`;
+
+      const list = document.getElementById('qa-list');
+      list.innerHTML = p.qa.map((item) => `
+        <div class="qa-item">
+          <div class="qa-q">“${escapeHtml(item.q)}”</div>
+          <div class="qa-a">${escapeHtml(item.a)}</div>
+          <div class="qa-foot">
+            <span>Enviada por <strong>${escapeHtml(item.user)}</strong></span>
+            <button type="button" class="useful-btn ${item.voted ? 'voted' : ''}" onclick="toggleUseful('${item.id}')">
+              👍 Útil (${item.useful})
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleUseful(qaId) {
+      const p = profilesDB[currentProfileId];
+      const item = p.qa.find((x) => x.id === qaId);
+      if (!item) return;
+      if (item.voted) {
+        item.useful -= 1;
+        item.voted = false;
+      } else {
+        item.useful += 1;
+        item.voted = true;
+        showToast('Obrigado pelo voto!');
+      }
+      renderQA(p);
+    }
+
+    function renderOthers(p) {
+      const others = allOtherCollaborators.filter((c) => c.id !== p.id);
+      const grid = document.getElementById('others-grid');
+      grid.innerHTML = others.map((c) => `
+        <div class="other-card">
+          <div class="other-avatar">${c.initials}</div>
+          <div>
+            <div class="other-name">${c.name}</div>
+            <div class="other-spec">${c.spec}</div>
+          </div>
+          <button type="button" class="other-link" onclick="loadProfile('${c.id}')">Ver perfil →</button>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. MODAIS E AÇÕES
+    // -----------------------------------------------------------------------
+    function openAskModal() {
+      const p = profilesDB[currentProfileId];
+      document.getElementById('ask-modal-title').textContent = `💬 Perguntar ao ${p.name}`;
+      document.getElementById('ask-modal').classList.add('open');
+    }
+
+    function submitQuestion(e) {
+      e.preventDefault();
+      const name = document.getElementById('q-name').value.trim();
+      const city = document.getElementById('q-city').value.trim();
+      const text = document.getElementById('q-text').value.trim();
+      if (!name || !text) return;
+
+      const p = profilesDB[currentProfileId];
+      p.qa.unshift({
+        id: 'qa_' + Date.now(),
+        user: `${name} • ${city}`,
+        q: text,
+        a: `Sua dúvida foi encaminhada para ${p.name}. Assim que a resposta técnica for publicada pela redação, ela aparecerá aqui.`,
+        useful: 1,
+        voted: true
+      });
+
+      document.getElementById('ask-form').reset();
+      closeAllModals();
+      renderQA(p);
+      showToast('Dúvida enviada com sucesso e adicionada à lista!');
+    }
+
+    function openBookModal(bookId) {
+      const p = profilesDB[currentProfileId];
+      const b = p.books.find((x) => x.id === bookId);
+      if (!b) return;
+      document.getElementById('info-modal-content').innerHTML = `
+        <span class="book-tag">${b.tag}</span>
+        <h3 style="font-size:20px; font-weight:800; color:var(--blue); margin:6px 0 10px 0;">${b.title}</h3>
+        <p style="font-size:14px; color:var(--text-sec); line-height:1.6; margin-bottom:16px;">${b.synopsis}</p>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:18px;">Autor: <strong>${p.name}</strong></p>
+        <div style="text-align:right;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeAllModals()">Fechar</button>
+        </div>
+      `;
+      document.getElementById('info-modal').classList.add('open');
+    }
+
+    function openArticleModal(artId) {
+      const p = profilesDB[currentProfileId];
+      const all = [...p.articles, ...(p.extraArticle ? [p.extraArticle] : [])];
+      const a = all.find((x) => x.id === artId) || p.featured;
+      document.getElementById('info-modal-content').innerHTML = `
+        <span class="badge-blue" style="display:inline-block; margin-bottom:8px;">${a.category}</span>
+        <h3 style="font-size:20px; font-weight:800; color:var(--blue); line-height:1.3; margin-bottom:8px;">${a.title}</h3>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600; margin-bottom:14px;">Por ${p.name} • ${a.date} • 💬 ${a.comments} comentários</div>
+        <p style="font-size:14.5px; color:var(--text-main); line-height:1.65; margin-bottom:14px;">${a.summary}</p>
+        <p style="font-size:14px; color:var(--text-sec); line-height:1.65; margin-bottom:18px;">${p.featured.fullPreview}</p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAllModals()">Fechar prévia</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeAllModals(); showToast('Abrindo página completa da matéria no Estradas.com.br')">Ir para matéria completa</button>
+        </div>
+      `;
+      document.getElementById('info-modal').classList.add('open');
+    }
+
+    function closeAllModals() {
+      document.getElementById('ask-modal').classList.remove('open');
+      document.getElementById('info-modal').classList.remove('open');
+    }
+
+    function shareProfile() {
+      const p = profilesDB[currentProfileId];
+      const url = `https://estradas.com.br/colaboradores/${p.id}/`;
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {}
+      showToast(`Link do perfil de ${p.shortName} copiado!`);
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProfile('rodolfo');
+    });
+  </script>
+</body>
+</html>

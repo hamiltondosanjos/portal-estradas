@@ -1,0 +1,56 @@
+---
+import type { HomeCommunity } from '../lib/community';
+interface Props { compact?: boolean; poll?: HomeCommunity['poll'] }
+const { compact = false, poll = null } = Astro.props;
+---
+<section class:list={['poll', { 'poll-compact': compact }]} data-poll-id={poll?.id} aria-label={poll ? 'Enquete' : 'Enquete demonstrativa'}>
+  <div class="row-between"><span class="mini-label">Enquete {compact ? 'do dia' : 'rápida'}</span><span class="muted small">Teste local</span></div>
+  <h3>{poll?.question ?? 'O pedágio Free Flow facilita a viagem ou aumenta o risco de multas?'}</h3>
+  <div class="poll-options">
+    {(poll?.options ?? ['Facilita a viagem, sem filas', 'Aumenta o risco de multas', 'Precisa de mais informação']).map((option, index) => <button type="button" class="poll-option" data-option={index} aria-pressed="false" disabled={!!poll}><span>{option}</span><span class="poll-check" aria-hidden="true">○</span></button>)}
+  </div>
+  <p class="poll-feedback small" role="status">{poll ? 'Carregando votação…' : 'Enquete de demonstração, sem envio de dados.'}</p>
+  <noscript><p class="small">Ative o JavaScript para testar a enquete.</p></noscript>
+</section>
+<script>
+  import { communityRequest, communitySession } from '../lib/community-client';
+  document.querySelectorAll<HTMLElement>('.poll').forEach(poll => {
+    if (poll.dataset.pollId) {
+      const id = poll.dataset.pollId;
+      const status = poll.querySelector<HTMLElement>('.poll-feedback')!;
+      const buttons = [...poll.querySelectorAll<HTMLButtonElement>('.poll-option')];
+      let selected: number | null = null;
+      let closed = false;
+      function results(data: { counts: number[]; total: number; myChoice: number | null; closed: boolean }) {
+        selected = data.myChoice; closed = data.closed;
+        buttons.forEach((button, index) => {
+          button.disabled = selected !== null || closed;
+          button.setAttribute('aria-pressed', String(selected === index));
+          button.querySelector('.poll-check')!.textContent = data.total ? `${Math.round((data.counts[index] / data.total) * 100)}% (${data.counts[index]})` : '0%';
+        });
+        status.textContent = `${data.total} voto(s). ${closed ? 'Votação encerrada.' : selected !== null ? 'Seu voto foi registrado neste navegador.' : 'Escolha uma opção para votar.'} Uma participação por navegador.`;
+      }
+      buttons.forEach((button, choice) => button.addEventListener('click', async () => {
+        buttons.forEach(b => b.disabled = true);
+        status.textContent = 'Registrando seu voto…';
+        try { results(await communityRequest(`/polls/${id}/vote`, { choice })); }
+        catch (error) {
+          status.textContent = (error as Error).message;
+          buttons.forEach(b => b.disabled = selected !== null || closed);
+        }
+      }));
+      communitySession().then(() => communityRequest(`/polls/${id}`)).then(results).catch(error => status.textContent = error.message);
+      return;
+    }
+    poll.querySelectorAll<HTMLButtonElement>('.poll-option').forEach(button => {
+      button.addEventListener('click', () => {
+        poll.querySelectorAll('.poll-option').forEach(option => {
+          const selected = option === button;
+          option.setAttribute('aria-pressed', String(selected));
+          option.querySelector('.poll-check')!.textContent = selected ? '✓' : '○';
+        });
+        poll.querySelector('.poll-feedback')!.textContent = 'Opção selecionada neste teste. Nenhum voto foi enviado.';
+      });
+    });
+  });
+</script>

@@ -1,0 +1,32 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import GuideHeader from '../../components/highway-guide/GuideHeader.astro';
+import GuideDirectory from '../../components/highway-guide/GuideDirectory.astro';
+import GuideReports from '../../components/highway-guide/GuideReports.astro';
+import Icon from '../../components/Icon.astro';
+import { states } from '../../lib/highway-guide-data';
+import '../../styles/highway-guide.css';
+const emergency = [
+  { number: '191', name: 'PRF', description: 'Rodovias Federais' },
+  { number: '190', name: 'PM Rodoviária', description: 'Rodovias Estaduais' },
+  { number: '193', name: 'Bombeiros', description: 'Resgate e Incêndio' },
+  { number: '192', name: 'SAMU', description: 'Urgência Médica' },
+  { number: '0800 055 5510', name: 'DER-SP', description: 'Rodovias Estaduais' },
+];
+---
+<PortalLayout title="Rodovias e Estradas de São Paulo (SP) — Estradas.com.br" description="Guia de rodovias de São Paulo: telefones, concessionárias e órgãos oficiais. Prévia local do novo layout." guide>
+  <div class="highway-guide">
+    <div class="guide-container"><GuideHeader />
+      <section class="guide-emergency" aria-labelledby="guide-emergency-title"><div class="guide-emergency-heading"><h2 id="guide-emergency-title"><Icon name="alert" />Emergência 24h — Toque para ligar ou copiar</h2><p>Atendimento nas rodovias</p></div>
+        <div class="guide-emergency-grid">{emergency.map(item => <div class:list={['guide-emergency-card', { 'guide-der': item.name === 'DER-SP' }]}><a href={`tel:${item.number.replace(/\s/g, '')}`} aria-label={`Ligar para ${item.name}: ${item.number}`}><strong>{item.number}</strong><span>{item.name}</span><small>{item.description}</small></a><button type="button" data-copy={item.number} aria-label={`Copiar telefone de ${item.name}: ${item.number}`} disabled><Icon name="copy" /></button></div>)}</div>
+      </section>
+      <GuideDirectory />
+      <GuideReports />
+    </div>
+    <section class="guide-state-footer" aria-labelledby="guide-state-footer-title"><div class="guide-container"><h2 id="guide-state-footer-title">Guia de Rodovias por Estado — Escolha outra UF</h2><div class="guide-regions">{['Sudeste', 'Sul', 'Centro-Oeste', 'Nordeste', 'Norte'].map(region => <div><h3>{region}</h3><div>{states.filter(state => state.region === region).map(state => <button type="button" data-state={state.uf} aria-label={`${state.name} (${state.uf})`} aria-pressed={state.uf === 'SP' ? 'true' : 'false'} disabled>{state.uf}</button>)}</div></div>)}</div></div></section>
+    <p class="guide-action-feedback" id="guide-action-feedback" role="status"></p>
+  </div>
+</PortalLayout>
+<script>
+  import '../../scripts/highway-guide';
+</script>

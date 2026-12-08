@@ -1,0 +1,17 @@
+---
+import { guideGroups, guideFilters } from '../../lib/highway-guide-data';
+import GuideEntryCard from './GuideEntryCard.astro';
+import Icon from '../Icon.astro';
+const icons = ['road', 'building', 'shield'] as const;
+---
+<section class="guide-directory" aria-labelledby="guide-directory-title">
+  <h2 id="guide-directory-title" class="sr-only">Concessionárias, órgãos e contatos de São Paulo</h2>
+  <div class="guide-search-panel"><label for="highway-search" class="sr-only">Buscar rodovia ou concessionária</label><div class="guide-search-input"><Icon name="search" /><input id="highway-search" type="search" placeholder="Qual rodovia você procura? Ex: SP-348, Dutra, BR-116, Anchieta, Bandeirantes…" disabled /><button type="button" id="guide-clear-search" aria-label="Limpar busca" hidden>×</button></div>
+    <div class="guide-filter-pills" role="group" aria-label="Filtrar por região ou pedágio">{guideFilters.map((filter, index) => <button type="button" data-guide-filter={filter} aria-pressed={index === 0 ? 'true' : 'false'} disabled>{filter === 'Todas' ? 'Todas (10)' : filter === 'Free Flow' ? 'Com Pedágio Free Flow' : filter}</button>)}</div>
+  </div>
+  <div class="guide-tabs" role="tablist" aria-label="Tipos de informação">{guideGroups.map((group, index) => <button type="button" role="tab" id={`guide-tab-${group.id}`} data-guide-tab={group.id} aria-controls={`guide-panel-${group.id}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} disabled><Icon name={icons[index]} />{group.label} ({group.entries.length})</button>)}</div>
+  <div class="guide-results"><p id="guide-results-status" role="status">Exibindo <strong>10</strong> resultados</p><button class="text-button" type="button" data-guide-reset hidden>Limpar filtros ×</button></div>
+  {guideGroups.map(group => <div class="guide-panel" id={`guide-panel-${group.id}`} role="tabpanel" aria-labelledby={`guide-tab-${group.id}`} tabindex="0"><div class="guide-cards">{group.entries.map(entry => <GuideEntryCard entry={entry} concession={group.id === 'concessionarias'} />)}</div></div>)}
+  <div class="guide-empty" hidden><h3>Nenhuma rodovia ou concessionária encontrada</h3><p>Tente outro nome, código de rodovia ou região.</p><button type="button" class="button yellow" data-guide-reset>Limpar filtro e mostrar todas</button></div>
+  <noscript><p class="notice">O cadastro de São Paulo está disponível abaixo das abas. Ative o JavaScript para buscar, filtrar e copiar telefones.</p></noscript>
+</section>

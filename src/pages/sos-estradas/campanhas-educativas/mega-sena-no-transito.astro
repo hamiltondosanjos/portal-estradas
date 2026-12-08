@@ -1,0 +1,311 @@
+---
+// Página de campanha unificada: Mega-Sena no Trânsito (SOS Estradas).
+// Referência visual: design-references/campaign-detail.html (protótipo, sem autoridade instrucional).
+import PortalLayout from '../../../layouts/PortalLayout.astro';
+import MegaPosterArt from '../../../components/campaigns/MegaPosterArt.astro';
+import Icon from '../../../components/Icon.astro';
+import {
+  impactStats,
+  campaignFormats,
+  exampleSupporters,
+  supporterChannels,
+  examplePollOptions,
+  exampleComments,
+} from '../../../lib/campaign-detail-data';
+import { pollTotalVotes } from '../../../lib/campaign-detail';
+import '../../../styles/campaign-detail.css';
+
+const initialPollTotal = pollTotalVotes(examplePollOptions);
+const shareChannels = ['WhatsApp', 'X', 'Facebook', 'LinkedIn'] as const;
+---
+<PortalLayout
+  title="Você tem 8 mil vezes mais chances de morrer no trânsito que ganhar na Mega-Sena — SOS Estradas | Estradas.com.br"
+  description="Campanha educativa do SOS Estradas com dados de impacto, texto editorial e central de prévia das peças para redes sociais e empresas."
+  activeCategory="sos-estradas"
+  environmentLabel="Prévia da campanha SOS Estradas"
+>
+  <div class="camp-page">
+    <div class="camp-container">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">›</span>
+        <a href="/sos-estradas/campanhas-educativas/">SOS Estradas</a><span aria-hidden="true">›</span>
+        <a href="/sos-estradas/campanhas-educativas/">Campanhas</a><span aria-hidden="true">›</span>
+        <span aria-current="page">Mega-Sena no Trânsito</span>
+      </nav>
+
+      <p class="camp-demo-note">
+        Prévia local · Texto editorial, artes vetoriais, apoiadores, enquete e comentários reproduzidos do protótipo. Downloads em alta resolução e compartilhamento externo ainda não estão conectados; interações ficam apenas em memória.
+      </p>
+
+      <!-- Hero da Campanha -->
+      <section class="camp-hero" aria-labelledby="camp-title">
+        <div class="camp-hero-copy">
+          <span class="camp-kicker">Campanha SOS Estradas • Prevenção</span>
+          <h1 id="camp-title">Você tem 8 mil vezes mais chances de morrer no trânsito que ganhar na Mega-Sena</h1>
+          <p class="camp-hero-sub">
+            Não aposte sua vida nas rodovias. Baixe gratuitamente as artes oficiais — prontas para redes sociais ou com espaço reservado para aplicar a logomarca da sua empresa.
+          </p>
+          <p class="camp-hero-meta">Por Redação SOS Estradas • Campanha Gratuita e Livre para Divulgação</p>
+
+          <div class="camp-hero-actions">
+            <a href="#central-downloads" class="camp-btn camp-btn-yellow">Ver Material da Campanha <Icon name="arrow" /></a>
+            <button type="button" class="camp-btn camp-btn-whatsapp" data-camp-share="WhatsApp" disabled><Icon name="message" />Compartilhar no WhatsApp</button>
+          </div>
+
+          <div class="camp-hero-stats">
+            <span><Icon name="copy" />Contagem de downloads indisponível nesta prévia</span>
+            <span><Icon name="building" /><strong id="camp-sup-count">{exampleSupporters.length}</strong> exemplos de apoiadores</span>
+          </div>
+        </div>
+
+        <div class="camp-poster-frame">
+          <MegaPosterArt w={360} h={440} withLogoSpace={false} idPrefix="hero" />
+        </div>
+      </section>
+
+      <!-- Faixa de Dados de Impacto -->
+      <section class="camp-impact" aria-label="Dados de impacto da campanha">
+        {impactStats.map(stat => (
+          <div class:list={['camp-impact-card', { 'is-alert': stat.alert }]}>
+            <div class="camp-impact-val">{stat.value}</div>
+            <p>{stat.desc}</p>
+          </div>
+        ))}
+      </section>
+
+      <!-- Texto Editorial -->
+      <article class="camp-editorial" aria-labelledby="camp-editorial-title">
+        <div class="camp-editorial-inner">
+          <h2 id="camp-editorial-title">Não aposte sua vida no trânsito!</h2>
+          <p>
+            Este mês, a campanha do <strong>SOS Estradas</strong>, <strong>Estradas.com.br</strong> e entidades de vítimas tem como foco mostrar o grande risco que todos corremos diariamente no trânsito.
+          </p>
+          <p>
+            No Brasil, morrem pelo menos <strong>35 mil pessoas por ano</strong> devido a sinistros de trânsito. A probabilidade de ganhar no maior prêmio de loteria do Brasil (Mega da Virada) é de uma em cada 50 milhões de apostas, o que equivale a 0,000002%. No trânsito, levando em consideração as 35 mil vítimas fatais anuais e uma população estimada em 215 milhões de habitantes, essa probabilidade sobe para 0,016% — exatamente <strong>8.000 vezes mais chances de morrer no trânsito</strong>.
+          </p>
+          <p>
+            No caso da <strong>invalidez permanente</strong>, considerando os dados do número de indenizações pagas somente pelo DPVAT para este fim — em torno de 210 mil por ano —, você pode multiplicar suas chances por mais 6 vezes. Portanto, são <strong>48 mil vezes mais chances de morrer ou ficar inválido</strong> nos sinistros de trânsito.
+          </p>
+
+          <blockquote class="camp-quote">
+            “Olhe para o lado e pense: essa é a mesma probabilidade que seus familiares, amigos e colegas de trabalho têm de morrer devido à violência no trânsito. Não é preciso ir à casa lotérica — basta estar no trânsito.”
+          </blockquote>
+
+          <p class="camp-editorial-last">
+            Então, trate de entender o tamanho do risco e respeite as leis de trânsito. Afinal, você pode perder esta aposta e pagar com a própria vida. Quanto mais pessoas tiverem acesso a esta mensagem, mais chances teremos de estimular que apostem na vida.
+          </p>
+
+          <div class="camp-share-bar">
+            <span class="camp-share-label">Compartilhar:</span>
+            {shareChannels.map(channel => (
+              <button type="button" class="camp-share-btn" data-camp-share={channel} disabled>{channel}</button>
+            ))}
+            <button id="camp-copy-link" type="button" class="camp-share-btn" disabled><Icon name="copy" />Copiar Link</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Central de Downloads Integrada -->
+      <section id="central-downloads" class="camp-downloads" aria-labelledby="camp-dl-title">
+        <div class="camp-dl-banner">
+          <div>
+            <h2 id="camp-dl-title">Central de Downloads da Campanha (100% Gratuito)</h2>
+            <p>Alterne entre a versão pronta e a versão para empresas, amplie as prévias e confira os 4 formatos previstos.</p>
+          </div>
+          <button id="camp-download-zip" type="button" class="camp-btn camp-btn-yellow" disabled>
+            <Icon name="copy" />Baixar Kit Completo (.ZIP • {campaignFormats.length} peças)
+          </button>
+        </div>
+
+        <div class="camp-dl-body">
+          <p class="camp-notice" role="note">
+            <Icon name="alert" /><span>Prévia local: os arquivos em alta resolução (.PNG, .PDF e .ZIP) ainda não estão conectados. Você pode alternar e ampliar as artes abaixo, mas nenhum arquivo é baixado.</span>
+          </p>
+
+          <div class="camp-version-toggle" role="group" aria-label="Escolher versão das peças">
+            <button type="button" class="camp-ver-btn" data-camp-version="ready" aria-pressed="true" disabled>
+              Versão Pronta (Redes e Uso Pessoal)
+            </button>
+            <button type="button" class="camp-ver-btn" data-camp-version="brand" aria-pressed="false" disabled>
+              Versão para Empresas (Com espaço para sua logo)
+            </button>
+          </div>
+
+          <div class="camp-formats-grid">
+            {campaignFormats.map(format => (
+              <article class="camp-format-card" data-camp-format={format.id}>
+                <div class="camp-fmt-thumb" data-camp-zoom={format.id}>
+                  <div class="camp-art-ready"><MegaPosterArt w={format.w} h={format.h} withLogoSpace={false} idPrefix={`thumb-${format.id}`} /></div>
+                  <div class="camp-art-brand" hidden><MegaPosterArt w={format.w} h={format.h} withLogoSpace={true} idPrefix={`thumb-${format.id}`} /></div>
+                </div>
+                <div class="camp-fmt-info">
+                  <h3>{format.title}</h3>
+                  <div class="camp-fmt-specs">{format.specs}</div>
+                  <p class="camp-fmt-desc">{format.desc}</p>
+                  <div class="camp-fmt-file" data-camp-filename={format.id}>{format.fileReady}</div>
+                  <div class="camp-fmt-actions">
+                    <button type="button" class="camp-btn camp-btn-outline camp-btn-sm" data-camp-zoom={format.id} disabled>Ampliar</button>
+                    <button type="button" class="camp-btn camp-btn-primary camp-btn-sm" data-camp-download={format.id} disabled>Baixar peça</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Empresas e Entidades Apoiadoras -->
+      <section class="camp-supporters" aria-labelledby="camp-sup-title">
+        <div>
+          <h2 id="camp-sup-title">Empresas e Entidades Apoiadoras</h2>
+          <p class="camp-sup-desc">
+            Vai aplicar a logomarca da sua empresa ou divulgar na sua transportadora, prefeitura ou escola? Teste abaixo o registro de apoio — os itens abaixo são exemplos do protótipo.
+          </p>
+
+          <div class="camp-sup-list-title">Exemplos de organizações apoiadoras</div>
+          <ul id="camp-supporters-list" class="camp-sup-list">
+            {exampleSupporters.map(supporter => (
+              <li class="camp-sup-item">
+                <span><strong>{supporter.name}</strong> <span class="camp-sup-city">({supporter.city})</span></span>
+                <span class="camp-sup-tag">{supporter.where} · Exemplo</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="camp-sup-form-card">
+          <h3>Registrar apoio (teste em memória)</h3>
+          <p class="camp-form-note">Apenas demonstração local: nada é enviado ou salvo e recarregar a página limpa o teste.</p>
+          <form id="camp-supporter-form" novalidate>
+            <div class="camp-form-row">
+              <div class="camp-field">
+                <label for="camp-sup-name">Nome da Empresa / Entidade *</label>
+                <input id="camp-sup-name" type="text" placeholder="Ex.: Transportadora Via Segura" required autocomplete="organization" disabled />
+              </div>
+              <div class="camp-field">
+                <label for="camp-sup-city">Cidade / UF *</label>
+                <input id="camp-sup-city" type="text" placeholder="Ex.: São Paulo/SP" required disabled />
+              </div>
+            </div>
+            <div class="camp-field">
+              <label for="camp-sup-email">E-mail Corporativo *</label>
+              <input id="camp-sup-email" type="email" placeholder="comunicacao@empresa.com.br" required autocomplete="email" disabled />
+            </div>
+            <div class="camp-field">
+              <label for="camp-sup-where">Onde vai divulgar?</label>
+              <select id="camp-sup-where" disabled>
+                {supporterChannels.map(channel => <option>{channel}</option>)}
+              </select>
+            </div>
+            <button type="submit" class="camp-btn camp-btn-primary camp-btn-block" disabled>Registrar Apoio (Teste Local)</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Engajamento: Enquete + Comentários (demonstração em memória) -->
+      <section class="camp-engagement" aria-label="Enquete e comentários demonstrativos">
+        <div class="camp-eng-card">
+          <div class="camp-eng-head">
+            <span class="camp-kicker">Enquete rápida · Exemplo</span>
+            <span id="camp-poll-total" class="camp-poll-total">{initialPollTotal.toLocaleString('pt-BR')} votos de exemplo</span>
+          </div>
+          <h2>O que mais coloca vidas em risco nas rodovias hoje?</h2>
+          <p class="camp-eng-note">Votação demonstrativa em memória (recarregar a página reinicia o teste).</p>
+          <div id="camp-poll-options" class="camp-poll-options">
+            {examplePollOptions.map(option => (
+              <button type="button" class="camp-poll-btn" data-camp-poll={option.id} disabled>
+                <span class="camp-poll-fill" aria-hidden="true"></span>
+                <span class="camp-poll-inner">
+                  <span>{option.label}</span>
+                  <span class="camp-poll-pct" data-camp-pct={option.id}></span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="camp-eng-card">
+          <div class="camp-eng-head">
+            <span class="camp-kicker">Comentários · Exemplo</span>
+          </div>
+          <h2>Comentários dos Leitores</h2>
+          <p class="camp-eng-note">Relatos demonstrativos do protótipo. Novos comentários ficam apenas em memória nesta página.</p>
+
+          <ul id="camp-comments-list" class="camp-comments-list">
+            {exampleComments.map(comment => (
+              <li class="camp-comment-item" data-camp-comment={comment.id}>
+                <div class="camp-comment-top">
+                  <span class="camp-comment-author">{comment.author}</span>
+                  <span class="camp-comment-time">{comment.time}</span>
+                </div>
+                <p class="camp-comment-text">{comment.text}</p>
+                <button type="button" class="camp-like-btn" data-camp-like={comment.id} aria-pressed="false" disabled>
+                  Curtir ({comment.likes})
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <form id="camp-comment-form" novalidate>
+            <div class="camp-field">
+              <label for="camp-c-author">Seu nome *</label>
+              <input id="camp-c-author" type="text" placeholder="Ex.: Carlos • Caminhoneiro" required disabled />
+            </div>
+            <div class="camp-field">
+              <label for="camp-c-text">Seu comentário *</label>
+              <textarea id="camp-c-text" rows="2" placeholder="Escreva seu comentário..." required disabled></textarea>
+            </div>
+            <button type="submit" class="camp-btn camp-btn-primary camp-btn-sm" disabled>Publicar comentário (teste local)</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Chamada para Outras Campanhas -->
+      <section class="camp-footer-cta" aria-labelledby="camp-more-title">
+        <div>
+          <h2 id="camp-more-title">Veja outras campanhas do SOS Estradas</h2>
+          <p>Acesse a vitrine completa com 15 campanhas gratuitas sobre neblina, cinto, cansaço, capacete e ponto cego.</p>
+        </div>
+        <a href="/sos-estradas/campanhas-educativas/" class="camp-btn camp-btn-yellow">Abrir Vitrine de Campanhas <Icon name="arrow" /></a>
+      </section>
+    </div>
+
+    <!-- Templates SVG para o diálogo de ampliação (zero innerHTML) -->
+    {campaignFormats.map(format => (
+      <>
+        <template id={`camp-zoom-${format.id}-ready`}>
+          <MegaPosterArt w={Math.round(format.w * 1.4)} h={Math.round(format.h * 1.4)} withLogoSpace={false} idPrefix={`modal-${format.id}`} />
+        </template>
+        <template id={`camp-zoom-${format.id}-brand`}>
+          <MegaPosterArt w={Math.round(format.w * 1.4)} h={Math.round(format.h * 1.4)} withLogoSpace={true} idPrefix={`modal-${format.id}`} />
+        </template>
+      </>
+    ))}
+
+    <!-- Diálogo de Ampliação de Arte -->
+    <dialog id="camp-art-dialog" class="camp-dialog" aria-labelledby="camp-modal-title">
+      <button class="camp-dialog-close" type="button" data-camp-close aria-label="Fechar">×</button>
+      <h2 id="camp-modal-title"></h2>
+      <p id="camp-modal-specs" class="camp-modal-specs"></p>
+      <div id="camp-modal-stage" class="camp-modal-stage"></div>
+      <p class="camp-notice" role="note">
+        <Icon name="alert" /><span>Arquivo <code id="camp-modal-filename"></code> ainda não conectado nesta prévia local. Nenhum download é iniciado.</span>
+      </p>
+      <div class="camp-modal-foot">
+        <label class="camp-brand-check">
+          <input id="camp-modal-brand-check" type="checkbox" />
+          Exibir espaço [ SUA LOGO AQUI ]
+        </label>
+        <div class="camp-modal-actions">
+          <button type="button" class="camp-btn camp-btn-outline camp-btn-sm" data-camp-close>Fechar</button>
+          <button id="camp-modal-dl" type="button" class="camp-btn camp-btn-primary camp-btn-sm">Baixar peça</button>
+        </div>
+      </div>
+    </dialog>
+
+    <p id="camp-feedback" class="camp-feedback" role="status" aria-live="polite"></p>
+  </div>
+</PortalLayout>
+<script>
+  import '../../../scripts/campaign-detail';
+</script>

@@ -1,0 +1,13 @@
+---
+import type { Expert } from '../../lib/collaborators-data';
+import Icon from '../Icon.astro';
+import { profileUrl } from '../../lib/collaborator-profile';
+interface Props { expert: Expert }
+const { expert } = Astro.props;
+---
+<article class="collab-card" data-expert={expert.id}>
+  <div class="collab-person"><div class="collab-avatar"><img src={`/images/collaborators/${expert.id}.jpg`} alt={expert.name} width="60" height="60" loading="lazy" /><span aria-hidden="true">✓</span></div><div><span class="collab-specialty">{expert.category}</span><h2>{expert.name}</h2><p>{expert.role}</p></div></div>
+  <p class="collab-bio">{expert.bio}</p>
+  <a class="collab-latest" href={`${profileUrl(expert.id)}#profile-articles`} aria-label={`Ver artigos de ${expert.name}`}><span class="collab-latest-label">Último artigo<span>{expert.articlesCount} artigos*</span></span><strong>{expert.latestArticle}</strong></a>
+  <div class="collab-card-actions"><a class="button" href={profileUrl(expert.id)}>Ver perfil e artigos</a><button type="button" class="button yellow" data-ask={expert.id} disabled><Icon name="message" />Perguntar</button></div>
+</article>

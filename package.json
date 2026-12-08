@@ -1,0 +1,21 @@
+{
+  "name": "estradas-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "preview:demo": "astro preview --outDir dist-demo --background --host 127.0.0.1 --port 4322",
+    "build:demo": "node scripts/demo.mjs build --outDir dist-demo",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "entities": "4.5.0"
+  }
+}

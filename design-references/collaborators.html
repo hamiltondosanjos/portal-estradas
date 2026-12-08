@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Especialistas &amp; Colaboradores — Estradas.com.br</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (IDENTIDADE OFICIAL ESTRADAS.COM.BR)             */
+    /* ===================================================================== */
+    :root {
+      --brand-blue: #002e8c;
+      --brand-blue-hover: #001f60;
+      --brand-blue-dark: #00184d;
+      --brand-blue-soft: #eef3fc;
+      --brand-yellow: #ffcc00;
+      --brand-yellow-hover: #e6b800;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(0, 46, 140, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                      */
+    /* ===================================================================== */
+    .presentation-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .presentation-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-badge {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .viewport-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vp-btn:hover {
+      color: #ffffff;
+    }
+
+    .vp-btn.active {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--brand-yellow);
+      color: var(--brand-yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border-color: var(--brand-yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. SHELL DE VIEWPORT (DESKTOP vs MOLDURA SMARTPHONE 390PX)            */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 54px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar {
+      display: none;
+    }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #0f172a;
+      border-radius: 40px;
+      box-shadow: 0 28px 65px -12px rgba(0, 46, 140, 0.35), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--brand-blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .status-pill {
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--brand-yellow);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (MODO APRESENTAÇÃO)                                    */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--brand-yellow);
+      border: 2px solid var(--brand-blue);
+      color: var(--brand-blue);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 46, 140, 0.12);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note {
+      display: flex;
+    }
+
+    .ux-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. CABEÇALHO OFICIAL DO PORTAL                                        */
+    /* ===================================================================== */
+    .site-header {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--brand-yellow);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex-shrink: 0;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .main-nav a {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .main-nav a:hover {
+      color: var(--brand-yellow);
+    }
+
+    .main-nav a.active {
+      color: var(--brand-yellow);
+      border-bottom-color: var(--brand-yellow);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* ===================================================================== */
+    /* 6. HERO DA PÁGINA DE COLABORADORES                                    */
+    /* ===================================================================== */
+    .main-body {
+      padding: 24px 0 48px 0;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 240px;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(0, 46, 140, 0.06), transparent 70%);
+      pointer-events: none;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--brand-blue);
+      text-decoration: underline;
+    }
+
+    .breadcrumb .current {
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    .hero-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+    }
+
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .eeat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--brand-blue-soft);
+      border: 1px solid rgba(0, 46, 140, 0.2);
+      color: var(--brand-blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .eeat-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .btn-cta-yellow {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border: 2px solid var(--brand-blue);
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0, 46, 140, 0.14);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta-yellow:hover {
+      background: var(--brand-yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ===================================================================== */
+    /* 7. BARRA DE BUSCA E FILTROS POR ESPECIALIDADE                         */
+    /* ===================================================================== */
+    .search-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 40px 13px 44px;
+      border-radius: 11px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 46, 140, 0.1);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .filter-pill.active {
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      border-color: var(--brand-blue);
+    }
+
+    /* ===================================================================== */
+    /* 8. GRID DE CARDS DE ESPECIALISTAS (3 COLUNAS DESKTOP / 1 MOBILE)      */
+    /* ===================================================================== */
+    .experts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .expert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .expert-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .expert-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-blue) 0%, #1d4ed8 72%, var(--brand-yellow) 100%);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      border: 3px solid var(--brand-blue-soft);
+      box-shadow: 0 4px 10px rgba(0, 46, 140, 0.2);
+    }
+
+    .verified-dot {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border: 2px solid #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .expert-cat-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+    }
+
+    .expert-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      line-height: 1.2;
+    }
+
+    .expert-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .expert-bio {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .latest-article-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--brand-yellow);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .latest-article-box:hover {
+      background: var(--brand-blue-soft);
+      border-color: rgba(0, 46, 140, 0.25);
+    }
+
+    .latest-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .articles-count {
+      color: var(--brand-blue);
+      background: #ffffff;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .latest-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-blue);
+      line-height: 1.35;
+    }
+
+    .expert-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-profile {
+      flex: 1;
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-profile:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    .btn-ask {
+      background: var(--brand-yellow);
+      color: var(--brand-blue);
+      border: 1.5px solid var(--brand-blue);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-ask:hover {
+      background: var(--brand-yellow-hover);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      color: var(--brand-blue);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      color: var(--text-light);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* ===================================================================== */
+    /* 9. SEÇÃO "PERGUNTE A QUEM ENTENDE — DÚVIDAS RESPONDIDAS"              */
+    /* ===================================================================== */
+    .qa-section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-question-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .qa-user {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .qa-status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .qa-status-badge.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .qa-question-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .qa-answer-box {
+      background: var(--brand-blue-soft);
+      border-left: 4px solid var(--brand-blue);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .qa-expert-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .qa-expert-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .qa-expert-tag {
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .qa-answer-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .qa-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-useful {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-useful:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .btn-useful.voted {
+      background: var(--brand-blue);
+      color: var(--brand-yellow);
+      border-color: var(--brand-blue);
+    }
+
+    /* ===================================================================== */
+    /* 10. BLOCO INSTITUCIONAL "QUER CONTRIBUIR COM O ESTRADAS?"             */
+    /* ===================================================================== */
+    .contribute-banner {
+      background: var(--brand-blue-soft);
+      border: 2px solid var(--brand-blue);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .contribute-copy {
+      max-width: 640px;
+    }
+
+    .contribute-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-bottom: 6px;
+    }
+
+    .contribute-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .btn-contribute {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-contribute:hover {
+      background: var(--brand-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ===================================================================== */
+    /* 11. RODAPÉ OFICIAL SIMPLES                                            */
+    /* ===================================================================== */
+    .site-footer {
+      background: var(--brand-blue-dark);
+      color: #dbeafe;
+      border-top: 4px solid var(--brand-yellow);
+      padding: 24px 0;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 12. MODAIS INTERATIVOS (PERGUNTE + PERFIL DO ESPECIALISTA)            */
+    /* ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+      padding-right: 32px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-control:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-cancel {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      border: none;
+      background: var(--brand-blue);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    /* Estilos específicos do Modal de Perfil */
+    .profile-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-right: 30px;
+    }
+
+    .cred-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px 0 18px 0;
+      background: var(--brand-blue-soft);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--brand-blue);
+      font-weight: 600;
+    }
+
+    .profile-articles {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .profile-article-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .profile-article-item:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background: #f8fafc;
+    }
+
+    /* ===================================================================== */
+    /* 13. TOAST DE FEEDBACK                                                 */
+    /* ===================================================================== */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--brand-blue);
+      color: #ffffff;
+      border: 1.5px solid var(--brand-yellow);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-yellow);
+      flex-shrink: 0;
+    }
+
+    /* ===================================================================== */
+    /* 14. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .main-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .experts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .experts-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 24px; }
+    }
+
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .main-nav { display: none; }
+    #viewport-shell.mobile-frame .mobile-menu-btn { display: inline-flex; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-card { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .hero-title { font-size: 23px; }
+    #viewport-shell.mobile-frame .hero-subtitle { font-size: 13.5px; }
+    #viewport-shell.mobile-frame .btn-cta-yellow { width: 100%; justify-content: center; }
+    #viewport-shell.mobile-frame .experts-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .contribute-banner { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .btn-contribute { width: 100%; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                         -->
+  <!-- ===================================================================== -->
+  <div class="presentation-bar">
+    <div class="presentation-inner">
+      <div class="pres-title-group">
+        <span class="pres-badge">Protótipo UX/UI</span>
+        <span class="pres-title">Protótipo UX/UI — Página de Colaboradores (Estradas.com.br)</span>
+      </div>
+      <div class="pres-controls">
+        <div class="viewport-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA DE SMARTPHONE 390PX)              -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <!-- Barra de Status Simulada do Smartphone -->
+    <div class="mobile-status-bar">
+      <span>14:40</span>
+      <span class="status-pill">Estradas • Mobile</span>
+      <span>🔋 91%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 1. CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                             -->
+    <!-- =================================================================== -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+            <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+              <g transform="skewX(-12) translate(16, 0)">
+                <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+              </g>
+              <text x="27" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+              <g transform="translate(56, 7)">
+                <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+              </g>
+              <text x="98" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+              <text x="256" y="54" fill="#ffcc00" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+            </svg>
+            <span class="logo-slogan">O portal de rodovias do Brasil</span>
+          </a>
+
+          <nav class="main-nav" aria-label="Menu principal">
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Home')">Home</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Notícias')">Notícias</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Informações das Estradas')">Informações das Estradas</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Pedágios')">Pedágios</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para SOS Estradas')">SOS Estradas</a>
+            <a href="#" class="active" onclick="event.preventDefault()">Colaboradores</a>
+            <a href="#" onclick="event.preventDefault(); showToast('Navegando para Fale Conosco')">Fale Conosco</a>
+          </nav>
+
+          <button type="button" class="mobile-menu-btn" onclick="showToast('Menu: Home • Notícias • Estradas • Pedágios • SOS Estradas • Colaboradores')" aria-label="Menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CORPO PRINCIPAL                                                     -->
+    <!-- =================================================================== -->
+    <main class="main-body">
+      <div class="container">
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO DA PÁGINA DE COLABORADORES (NOTA UX 1)                    -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">1</span>
+          <div><strong>Autoridade E-E-A-T + CTA Claro:</strong> Na página antiga, o texto era solto e sem ação. Aqui, o Hero apresenta o selo de especialistas verificados (fortalecendo o E-E-A-T exigido pelo Google) e um botão direto para o "Pergunte a Quem Entende".</div>
+        </div>
+
+        <section class="hero-card">
+          <div class="breadcrumb">
+            <a href="#" onclick="event.preventDefault()">Home</a>
+            <span>›</span>
+            <a href="#" onclick="event.preventDefault()">SOS Estradas</a>
+            <span>›</span>
+            <span class="current">Colaboradores</span>
+          </div>
+
+          <div class="hero-flex">
+            <div class="hero-copy">
+              <h1 class="hero-title">Especialistas &amp; Colaboradores</h1>
+              <p class="hero-subtitle">
+                O Estradas.com.br reúne profissionais, engenheiros, peritos e entidades que conhecem profundamente a segurança viária para informar e tirar dúvidas dos usuários de rodovias.
+              </p>
+              <div class="eeat-badge">
+                <span class="eeat-check">✓</span>
+                <span>Conteúdo revisado por especialistas verificados • +450 artigos publicados</span>
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn-cta-yellow" onclick="openAskModal('')">
+                ❓ Pergunte a Quem Entende
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. BARRA DE BUSCA E FILTROS POR ESPECIALIDADE (NOTA UX 2)         -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">2</span>
+          <div><strong>Descoberta por Tema:</strong> Permite que o leitor encontre rapidamente quem entende da sua dúvida (ex.: perícia, legislação, frete) em vez de clicar às cegas em fotos sem contexto.</div>
+        </div>
+
+        <section class="search-panel" aria-label="Buscar especialista">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              id="expert-search"
+              type="text"
+              class="search-input"
+              placeholder="Buscar especialista por nome ou tema... Ex: perícia, legislação, frete"
+              oninput="handleSearch(this.value)"
+            />
+            <button id="clear-search-btn" type="button" class="clear-search-btn" onclick="clearSearch()" aria-label="Limpar busca">✕</button>
+          </div>
+          <div id="filter-pills" class="filter-pills">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. GRID DE CARDS DE ESPECIALISTAS (NOTA UX 3)                     -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">3</span>
+          <div><strong>Cards de Autoridade (Fim das Datas de 2021):</strong> Remove as datas antigas ("23/01/2021") que passavam sensação de abandono e exibe cargo, bio curta, último artigo clicável e acesso direto ao perfil e perguntas.</div>
+        </div>
+
+        <section aria-label="Lista de Especialistas">
+          <div id="experts-grid" class="experts-grid">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. PERGUNTE A QUEM ENTENDE — DÚVIDAS RESPONDIDAS (NOTA UX 4)      -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">4</span>
+          <div><strong>Engajamento &amp; Comunidade Viva:</strong> Conecta os colaboradores diretamente às dúvidas reais dos motoristas, com botão "👍 Útil" e publicação imediata de novas perguntas enviadas pelo modal.</div>
+        </div>
+
+        <section class="qa-section" aria-label="Dúvidas respondidas recentemente">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">💬 Pergunte a Quem Entende — Dúvidas Respondidas Recentemente</h2>
+              <p class="section-sub">Veja perguntas reais de motoristas e caminhoneiros respondidas pela nossa rede de especialistas.</p>
+            </div>
+            <button type="button" class="btn-ask" style="padding: 10px 16px;" onclick="openAskModal('')">
+              + Enviar minha dúvida
+            </button>
+          </div>
+
+          <div id="qa-list" class="qa-list">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. BLOCO INSTITUCIONAL "QUER CONTRIBUIR?" (NOTA UX 5)             -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-num">5</span>
+          <div><strong>Captação de Novos Especialistas:</strong> Transforma a página em um canal ativo para atrair novos peritos, engenheiros e entidades do setor rodoviário, ampliando a autoridade editorial do portal.</div>
+        </div>
+
+        <section class="contribute-banner" aria-label="Quer contribuir com o Estradas?">
+          <div class="contribute-copy">
+            <h2 class="contribute-title">Quer contribuir com o Estradas.com.br?</h2>
+            <p class="contribute-text">
+              Você é engenheiro viário, perito, advogado de trânsito ou representa uma entidade do setor rodoviário? Junte-se ao nosso time de colaboradores e ajude a levar informação técnica de qualidade a milhões de motoristas.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn-contribute"
+            onclick="showToast('Proposta iniciada! Envie seu currículo e sugestão de pauta para redacao@estradas.com.br')"
+          >
+            ✉️ Enviar proposta de colaboração
+          </button>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 7. RODAPÉ OFICIAL SIMPLES                                           -->
+    <!-- =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>© 2026 <strong>Estradas.com.br</strong> — O portal de rodovias do Brasil. Todos os direitos reservados.</span>
+          <span>SOS Estradas • Segurança Viária e Informação Confiável</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: "PERGUNTE A QUEM ENTENDE" (NOTA UX 6)                        -->
+  <!-- ===================================================================== -->
+  <div id="ask-modal" class="modal-overlay" onclick="handleOverlayClick(event, 'ask-modal')">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="ask-modal-title">
+      <button type="button" class="modal-close" onclick="closeModal('ask-modal')" aria-label="Fechar">✕</button>
+
+      <div class="ux-note" style="margin-bottom: 14px;">
+        <span class="ux-num">6</span>
+        <div><strong>Modais sem Fricção:</strong> O leitor envia dúvidas sem sair da página e já vê sua pergunta listada na hora, incentivando a participação.</div>
+      </div>
+
+      <h3 id="ask-modal-title" class="modal-title">❓ Pergunte a Quem Entende</h3>
+      <p class="modal-sub">Envie sua dúvida sobre rodovias, legislação, multas ou segurança viária para nossos especialistas.</p>
+
+      <form id="ask-form" onsubmit="submitQuestion(event)">
+        <div class="form-group">
+          <label for="ask-expert" class="form-label">Escolha o especialista</label>
+          <select id="ask-expert" class="form-control">
+            <option value="">Qualquer especialista disponível</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ask-name" class="form-label">Seu nome</label>
+          <input id="ask-name" type="text" class="form-control" placeholder="Ex.: Carlos Eduardo (Motorista)" required />
+        </div>
+        <div class="form-group">
+          <label for="ask-email" class="form-label">Seu e-mail (para avisarmos quando for respondida)</label>
+          <input id="ask-email" type="email" class="form-control" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="ask-question" class="form-label">Sua dúvida</label>
+          <textarea id="ask-question" rows="3" class="form-control" placeholder="Descreva sua dúvida sobre trânsito, rodovias ou legislação..." required style="resize:none;"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal('ask-modal')">Cancelar</button>
+          <button type="submit" class="btn-submit">Enviar dúvida agora</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: "PERFIL DO ESPECIALISTA" (E-E-A-T + ARTIGOS)                 -->
+  <!-- ===================================================================== -->
+  <div id="profile-modal" class="modal-overlay" onclick="handleOverlayClick(event, 'profile-modal')">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="profile-modal-name">
+      <button type="button" class="modal-close" onclick="closeModal('profile-modal')" aria-label="Fechar">✕</button>
+      <div id="profile-modal-content">
+        <!-- Preenchido dinamicamente via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS DOS 6 COLABORADORES REAIS DO ESTRADAS.COM.BR
+    // -----------------------------------------------------------------------
+    const experts = [
+      {
+        id: 'rodolfo',
+        name: 'Rodolfo Alberto Rizzotto',
+        initials: 'RR',
+        category: 'Segurança Viária',
+        role: 'Coordenador do SOS Estradas & Especialista em Segurança Viária',
+        bio: 'Mais de 25 anos dedicados à redução de sinistros nas rodovias brasileiras, fiscalização e políticas públicas de trânsito.',
+        fullBio: 'Coordenador do SOS Estradas e idealizador do portal Estradas.com.br. Atua há mais de 25 anos no monitoramento de rodovias, análise de estatísticas da PRF, defesa do exame toxicológico e campanhas nacionais pela redução de mortes no trânsito.',
+        credentials: [
+          '✓ Coordenador Nacional do Programa SOS Estradas',
+          '✓ Palestrante em fóruns nacionais e internacionais de segurança viária',
+          '✓ Analista de políticas públicas de trânsito e fiscalização rodoviária'
+        ],
+        articlesCount: 142,
+        latestArticle: 'Por que a fiscalização eletrônica salva vidas nos trechos de serra',
+        recentArticles: [
+          'Por que a fiscalização eletrônica salva vidas nos trechos de serra',
+          'Exame toxicológico e redução de sinistros envolvendo caminhões',
+          'Rodovias federais em 2026: o que os números da PRF revelam'
+        ]
+      },
+      {
+        id: 'diniz',
+        name: 'Fernando Diniz',
+        initials: 'FD',
+        category: 'Segurança Viária',
+        role: 'Presidente da Trânsito Amigo & Ativista Viário',
+        bio: 'Referência nacional na defesa das vítimas de trânsito, campanhas de conscientização e educação para motoristas.',
+        fullBio: 'Presidente da Associação Trânsito Amigo, atua diretamente na mobilização social por leis mais rigorosas contra a embriaguez ao volante e no acolhimento de famílias impactadas por sinistros rodoviários.',
+        credentials: [
+          '✓ Presidente da Associação Trânsito Amigo',
+          '✓ Ativista de referência na Lei Seca e campanhas Maio Amarelo',
+          '✓ Consultor em projetos de conscientização para motoristas'
+        ],
+        articlesCount: 68,
+        latestArticle: 'O impacto humano dos sinistros evitáveis nas rodovias federais',
+        recentArticles: [
+          'O impacto humano dos sinistros evitáveis nas rodovias federais',
+          'Álcool e direção: por que a impunidade ainda custa vidas',
+          'Educação no trânsito começa antes da primeira CNH'
+        ]
+      },
+      {
+        id: 'pedrosa',
+        name: 'Fernando Pedrosa',
+        initials: 'FP',
+        category: 'Transporte & Logística',
+        role: 'Especialista em Transporte Rodoviário de Cargas',
+        bio: 'Consultor focado na rotina dos caminhoneiros, gestão de frotas, infraestrutura de paradas e custos operacionais.',
+        fullBio: 'Especialista em logística e transporte rodoviário de cargas, analisa os desafios diários dos motoristas profissionais, legislação trabalhista do setor, custos de frete e condições de infraestrutura nas estradas.',
+        credentials: [
+          '✓ Consultor em gestão de frotas e transporte rodoviário de cargas',
+          '✓ Especialista em Lei do Motorista e pontos de parada e descanso (PPDs)',
+          '✓ Colunista convidado sobre custos operacionais e frete'
+        ],
+        articlesCount: 54,
+        latestArticle: 'Pontos de parada e descanso: o que falta para cumprir a lei',
+        recentArticles: [
+          'Pontos de parada e descanso: o que falta para cumprir a lei',
+          'Como a jornada excessiva afeta a segurança e o custo do frete',
+          'Renovação de frota: desafios para o caminhoneiro autônomo'
+        ]
+      },
+      {
+        id: 'garonce',
+        name: 'Francisco Garonce',
+        initials: 'FG',
+        category: 'Legislação & Educação',
+        role: 'Especialista em Legislação de Trânsito e Educação Viária',
+        bio: 'Professor, palestrante e analista do Código de Trânsito Brasileiro (CTB), normas do Contran e formação de condutores.',
+        fullBio: 'Professor e referência nacional na interpretação do Código de Trânsito Brasileiro (CTB) e resoluções do Contran. Dedica-se a traduzir regras complexas de multas, CNH e pedágio eletrônico para a linguagem do motorista.',
+        credentials: [
+          '✓ Especialista em Código de Trânsito Brasileiro (CTB) e Resoluções do Contran',
+          '✓ Professor e palestrante em formação de condutores',
+          '✓ Consultor jurídico-educacional sobre infrações e pontuação na CNH'
+        ],
+        articlesCount: 89,
+        latestArticle: 'Exame toxicológico e novas regras da CNH: tire suas dúvidas',
+        recentArticles: [
+          'Exame toxicológico e novas regras da CNH: tire suas dúvidas',
+          'Pedágio Free Flow: quando o atraso vira multa grave por evasão',
+          'Mudanças no CTB: o que todo motorista precisa saber em 2026'
+        ]
+      },
+      {
+        id: 'szymanski',
+        name: 'Jack Szymanski',
+        initials: 'JS',
+        category: 'Engenharia & Perícia',
+        role: 'Consultor em Engenharia de Tráfego e Mobilidade',
+        bio: 'Especialista em projetos viários, sinalização inteligente, tecnologia aplicada às rodovias e prevenção de colisões.',
+        fullBio: 'Engenheiro e consultor em engenharia de tráfego com foco em segurança viária, sinalização rodoviária, iluminação de trechos críticos e aplicação de novas tecnologias para evitar colisões.',
+        credentials: [
+          '✓ Consultor em Engenharia de Tráfego e Mobilidade Rodoviária',
+          '✓ Especialista em sinalização inteligente e dispositivos de contenção',
+          '✓ Pesquisador em tecnologia aplicada à prevenção de sinistros'
+        ],
+        articlesCount: 47,
+        latestArticle: 'Sinalização horizontal e tecnologia: como reduzir colisões noturnas',
+        recentArticles: [
+          'Sinalização horizontal e tecnologia: como reduzir colisões noturnas',
+          'Como a engenharia viária pode perdoar erros humanos na pista',
+          'Sistemas inteligentes de alerta em trechos com neblina'
+        ]
+      },
+      {
+        id: 'kleinubing',
+        name: 'Rodrigo Kleinübing',
+        initials: 'RK',
+        category: 'Engenharia & Perícia',
+        role: 'Engenheiro e Perito em Sinistros de Trânsito',
+        bio: 'Especialista em reconstrução de acidentes rodoviários, dinâmica veicular e análise técnica de falhas na pista.',
+        fullBio: 'Engenheiro mecânico e perito especializado em reconstrução de sinistros de trânsito. Analisa dinâmica veicular, sistemas de freios em descidas de serra, áreas de escape e causas técnicas de acidentes graves.',
+        credentials: [
+          '✓ Engenheiro e Perito Especialista em Reconstrução de Sinistros',
+          '✓ Referência em dinâmica veicular e falhas em sistemas de freios',
+          '✓ Analista técnico de áreas de escape em rodovias de serra'
+        ],
+        articlesCount: 61,
+        latestArticle: 'Falha mecânica ou erro humano? O que a perícia revela nas rodovias',
+        recentArticles: [
+          'Falha mecânica ou erro humano? O que a perícia revela nas rodovias',
+          'Áreas de escape em serras: como funcionam e por que salvam vidas',
+          'Superaquecimento de freios em caminhões: sinais e prevenção'
+        ]
+      }
+    ];
+
+    const categories = [
+      { id: 'Todos', label: 'Todos (6)' },
+      { id: 'Segurança Viária', label: 'Segurança Viária' },
+      { id: 'Legislação & Educação', label: 'Legislação & Educação' },
+      { id: 'Engenharia & Perícia', label: 'Engenharia & Perícia' },
+      { id: 'Transporte & Logística', label: 'Transporte & Logística' }
+    ];
+
+    // Dúvidas respondidas inicialmente
+    let qaItems = [
+      {
+        id: 'qa1',
+        user: 'Marcelo Henrique • Campinas/SP',
+        question: 'Passei por um pórtico Free Flow sem tag e esqueci de pagar em 30 dias. Ainda consigo evitar os 5 pontos na CNH?',
+        expertName: 'Francisco Garonce',
+        expertRole: 'Legislação & Educação',
+        answer: 'Após o prazo regulamentar de 30 dias sem quitação da tarifa avulsa, a concessionária comunica o órgão de trânsito e o registro é convertido em infração grave (Art. 209-A do CTB — evasão de pedágio, 5 pontos e R$ 195,23). Se houve falha de sinalização no pórtico ou erro de leitura de placa, você pode apresentar defesa prévia com comprovantes.',
+        usefulCount: 38,
+        voted: false,
+        pending: false
+      },
+      {
+        id: 'qa2',
+        user: 'Sérgio Caminhoneiro • Curitiba/PR',
+        question: 'Se eu precisar usar a área de escape na descida da serra por perda de freio, a concessionária cobra pelo guincho?',
+        expertName: 'Rodrigo Kleinübing',
+        expertRole: 'Engenharia & Perícia',
+        answer: 'Não há cobrança pela utilização da área de escape nem pela remoção inicial do veículo da caixa de brita pela concessionária. O dispositivo existe justamente para salvar vidas em emergências de freio — jamais hesite em entrar na área de escape ao notar perda de eficiência na descida.',
+        usefulCount: 52,
+        voted: false,
+        pending: false
+      },
+      {
+        id: 'qa3',
+        user: 'Antônio Carlos • Betim/MG',
+        question: 'Onde posso consultar os Pontos de Parada e Descanso (PPDs) oficiais regulamentados nas rodovias federais?',
+        expertName: 'Rodolfo Alberto Rizzotto',
+        expertRole: 'Segurança Viária',
+        answer: 'O Ministério dos Transportes mantém a lista oficial de PPDs certificados por rodovia, e aqui no Estradas.com.br também atualizamos regularmente os trechos que contam com áreas de descanso seguras. Planejar a parada antes de iniciar a viagem reduz drasticamente o risco de fadiga.',
+        usefulCount: 29,
+        voted: false,
+        pending: false
+      }
+    ];
+
+    // Estado da interface
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+
+    // -----------------------------------------------------------------------
+    // 2. BARRA DE APRESENTAÇÃO (DESKTOP / CELULAR E NOTAS DE UX)
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX/E-E-A-T ativadas' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. BUSCA E FILTROS COMBINADOS
+    // -----------------------------------------------------------------------
+    function renderFilterPills() {
+      const container = document.getElementById('filter-pills');
+      container.innerHTML = categories.map((cat) => `
+        <button
+          type="button"
+          class="filter-pill ${activeCategory === cat.id ? 'active' : ''}"
+          onclick="setCategory('${cat.id}')"
+        >
+          ${cat.label}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderFilterPills();
+      renderExperts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('visible', searchQuery.length > 0);
+      renderExperts();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      activeCategory = 'Todos';
+      document.getElementById('expert-search').value = '';
+      document.getElementById('clear-search-btn').classList.remove('visible');
+      renderFilterPills();
+      renderExperts();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. RENDERIZAÇÃO DOS CARDS DE ESPECIALISTAS
+    // -----------------------------------------------------------------------
+    function renderExperts() {
+      const grid = document.getElementById('experts-grid');
+      const filtered = experts.filter((e) => {
+        const matchCat = activeCategory === 'Todos' || e.category === activeCategory;
+        const haystack = `${e.name} ${e.category} ${e.role} ${e.bio} ${e.latestArticle}`.toLowerCase();
+        const matchSearch = !searchQuery || haystack.includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum especialista encontrado</h3>
+            <p>Não encontramos resultados para "${escapeHtml(searchQuery)}" na categoria selecionada.</p>
+            <button type="button" class="btn-ask" onclick="clearSearch()">Limpar filtros e mostrar todos</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((e) => `
+        <article class="expert-card">
+          <div>
+            <div class="expert-header">
+              <div class="avatar-circle" aria-hidden="true">
+                ${e.initials}
+                <span class="verified-dot" title="Especialista Verificado">✓</span>
+              </div>
+              <div>
+                <span class="expert-cat-badge">${e.category}</span>
+                <h2 class="expert-name">${e.name}</h2>
+                <p class="expert-role">${e.role}</p>
+              </div>
+            </div>
+
+            <p class="expert-bio" style="margin-top: 12px;">${e.bio}</p>
+
+            <div class="latest-article-box" style="margin-top: 14px;" onclick="showToast('Abrindo artigo: ${e.latestArticle.replace(/'/g, '')}')">
+              <div class="latest-label">
+                <span>Último artigo</span>
+                <span class="articles-count">${e.articlesCount} artigos</span>
+              </div>
+              <p class="latest-title">“${e.latestArticle}”</p>
+            </div>
+          </div>
+
+          <div class="expert-actions">
+            <button type="button" class="btn-profile" onclick="openProfileModal('${e.id}')">
+              Ver Perfil e Artigos
+            </button>
+            <button type="button" class="btn-ask" onclick="openAskModal('${e.id}')">
+              ❓ Perguntar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SEÇÃO "PERGUNTE A QUEM ENTENDE" (DÚVIDAS + CURTIDAS)
+    // -----------------------------------------------------------------------
+    function renderQA() {
+      const list = document.getElementById('qa-list');
+      list.innerHTML = qaItems.map((item) => `
+        <article class="qa-card">
+          <div class="qa-question-top">
+            <span class="qa-user">Pergunta de <strong>${escapeHtml(item.user)}</strong></span>
+            <span class="qa-status-badge ${item.pending ? 'pending' : ''}">
+              ${item.pending ? '⏳ Aguardando resposta da redação' : '✓ Respondida por especialista'}
+            </span>
+          </div>
+
+          <h3 class="qa-question-text">“${escapeHtml(item.question)}”</h3>
+
+          ${item.pending ? `
+            <div class="qa-answer-box" style="border-left-color: #d97706; background: #fffbeb;">
+              <p class="qa-answer-text" style="color: #92400e;">
+                Sua dúvida foi encaminhada para <strong>${escapeHtml(item.expertName)}</strong>. Assim que for respondida, avisaremos por e-mail e publicaremos aqui!
+              </p>
+            </div>
+          ` : `
+            <div class="qa-answer-box">
+              <div class="qa-expert-meta">
+                <span class="qa-expert-name">${escapeHtml(item.expertName)}</span>
+                <span class="qa-expert-tag">${escapeHtml(item.expertRole)} ✓</span>
+              </div>
+              <p class="qa-answer-text">${escapeHtml(item.answer)}</p>
+            </div>
+          `}
+
+          <div class="qa-footer">
+            <button
+              type="button"
+              class="btn-useful ${item.voted ? 'voted' : ''}"
+              onclick="toggleUseful('${item.id}')"
+            >
+              👍 Útil (${item.usefulCount})
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleUseful(qaId) {
+      const item = qaItems.find((q) => q.id === qaId);
+      if (!item) return;
+      if (item.voted) {
+        item.usefulCount -= 1;
+        item.voted = false;
+      } else {
+        item.usefulCount += 1;
+        item.voted = true;
+        showToast('Obrigado! Seu voto ajuda a destacar as melhores respostas.');
+      }
+      renderQA();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. MODAIS INTERATIVOS (PERGUNTE + PERFIL DO ESPECIALISTA)
+    // -----------------------------------------------------------------------
+    function populateExpertSelect() {
+      const select = document.getElementById('ask-expert');
+      experts.forEach((e) => {
+        const opt = document.createElement('option');
+        opt.value = e.id;
+        opt.textContent = `${e.name} (${e.category})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function openAskModal(expertId) {
+      const select = document.getElementById('ask-expert');
+      select.value = expertId || '';
+      document.getElementById('ask-modal').classList.add('open');
+    }
+
+    function openProfileModal(expertId) {
+      const e = experts.find((x) => x.id === expertId);
+      if (!e) return;
+
+      const content = document.getElementById('profile-modal-content');
+      content.innerHTML = `
+        <div class="profile-modal-head">
+          <div class="avatar-circle">
+            ${e.initials}
+            <span class="verified-dot">✓</span>
+          </div>
+          <div>
+            <span class="expert-cat-badge">${e.category}</span>
+            <h3 id="profile-modal-name" class="modal-title" style="padding-right:0; margin-bottom:2px;">${e.name}</h3>
+            <p class="expert-role">${e.role}</p>
+          </div>
+        </div>
+
+        <p class="expert-bio" style="margin-bottom: 10px;">${e.fullBio}</p>
+
+        <ul class="cred-list">
+          ${e.credentials.map((c) => `<li>${c}</li>`).join('')}
+        </ul>
+
+        <h4 style="font-size:13px; font-weight:800; color:var(--brand-blue); margin-bottom:8px;">
+          Últimos artigos publicados (${e.articlesCount} no total)
+        </h4>
+        <div class="profile-articles">
+          ${e.recentArticles.map((art) => `
+            <div class="profile-article-item" onclick="showToast('Abrindo artigo: ${art.replace(/'/g, '')}')">
+              📄 ${art}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal('profile-modal')">Fechar</button>
+          <button type="button" class="btn-ask" style="padding:10px 18px;" onclick="closeModal('profile-modal'); openAskModal('${e.id}')">
+            ❓ Fazer uma pergunta para ${e.name.split(' ')[0]}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('profile-modal').classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function handleOverlayClick(e, modalId) {
+      if (e.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    function submitQuestion(e) {
+      e.preventDefault();
+      const expertId = document.getElementById('ask-expert').value;
+      const name = document.getElementById('ask-name').value.trim();
+      const question = document.getElementById('ask-question').value.trim();
+      if (!name || !question) return;
+
+      const selectedExpert = experts.find((x) => x.id === expertId);
+      const expertLabel = selectedExpert ? selectedExpert.name : 'nossa equipe de especialistas';
+
+      qaItems.unshift({
+        id: 'qa_' + Date.now(),
+        user: name,
+        question: question,
+        expertName: expertLabel,
+        expertRole: selectedExpert ? selectedExpert.category : 'Redação',
+        answer: '',
+        usefulCount: 1,
+        voted: true,
+        pending: true
+      });
+
+      document.getElementById('ask-form').reset();
+      closeModal('ask-modal');
+      renderQA();
+      showToast('Dúvida enviada com sucesso! Ela já aparece em "Dúvidas Respondidas Recentemente".');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. UTILITÁRIOS (TOAST E ESCAPE HTML)
+    // -----------------------------------------------------------------------
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span class="toast-dot"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      populateExpertSelect();
+      renderFilterPills();
+      renderExperts();
+      renderQA();
+    });
+  </script>
+</body>
+</html>

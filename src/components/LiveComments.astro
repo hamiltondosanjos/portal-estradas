@@ -1,0 +1,121 @@
+---
+interface Props { postId: number }
+const { postId } = Astro.props;
+---
+<section id="comentarios" class="comments" data-live-comments data-post-id={postId} aria-labelledby="comments-title">
+  <h2 id="comments-title">Comentários <span class="count-badge" data-live-count>0</span></h2>
+  <p class="small muted">Compartilhe sua experiência. Comentários e respostas passam pela aprovação da redação. Seu e-mail não será publicado.</p>
+  <form class="comment-composer" data-live-form>
+    <div class="composer-heading"><strong>Participe da conversa</strong></div>
+    <label>Seu nome<input name="author" required maxlength="100" autocomplete="name" disabled /></label>
+    <label>Seu e-mail<input name="email" type="email" required maxlength="254" autocomplete="email" disabled /></label>
+    <p class="small" data-reply-target hidden></p>
+    <label>Seu comentário<textarea name="text" required maxlength="2000" rows="3" disabled></textarea></label>
+    <div class="row-between"><button type="button" class="text-button" data-cancel-reply hidden>Cancelar resposta</button><button class="button" type="submit" disabled>Enviar para aprovação</button></div>
+  </form>
+  <p role="status" class="small" data-live-status>Carregando comentários…</p>
+  <div class="sort-tabs"><label>Ordenar comentários carregados <select data-live-sort><option value="recent">Mais recentes</option><option value="likes">Mais curtidos</option><option value="editorial">Com participação da redação</option></select></label></div>
+  <div class="comments-list" data-live-list></div>
+  <button type="button" class="button" data-load-more hidden>Carregar mais comentários</button>
+  <noscript><p>Ative o JavaScript para ler e enviar comentários.</p></noscript>
+</section>
+<script>
+  import { communityRequest, communitySession } from '../lib/community-client';
+  type Entry = { id: number; parent: number; author: string; text: string; date: string; official: boolean; likes: number; dislikes: number; myReaction: number };
+  const root = document.querySelector<HTMLElement>('[data-live-comments]');
+  if (root) {
+    const postId = root.dataset.postId;
+    const form = root.querySelector<HTMLFormElement>('[data-live-form]')!;
+    const status = root.querySelector<HTMLElement>('[data-live-status]')!;
+    const list = root.querySelector<HTMLElement>('[data-live-list]')!;
+    const sort = root.querySelector<HTMLSelectElement>('[data-live-sort]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-load-more]')!;
+    const cancel = root.querySelector<HTMLButtonElement>('[data-cancel-reply]')!;
+    const target = root.querySelector<HTMLElement>('[data-reply-target]')!;
+    let entries: Entry[] = [], page = 0, parent = 0, open = false;
+    function text(tag: string, value: string, className = '') {
+      const node = document.createElement(tag); node.textContent = value; node.className = className; return node;
+    }
+    function reply(entry: Entry) {
+      parent = entry.id; target.textContent = `Respondendo a ${entry.author}`; target.hidden = false; cancel.hidden = false;
+      form.querySelector<HTMLTextAreaElement>('textarea')!.focus();
+      form.scrollIntoView({ block: 'center' });
+    }
+    cancel.addEventListener('click', () => { parent = 0; target.hidden = true; cancel.hidden = true; });
+    function render() {
+      list.replaceChildren();
+      let ordered = [...entries];
+      if (sort.value === 'editorial') ordered = ordered.filter(c => c.official || entries.some(r => r.parent === c.id && r.official));
+      ordered.sort((a, b) => sort.value === 'likes' ? b.likes - a.likes || b.id - a.id : b.id - a.id);
+      const visible = new Set(ordered.map(c => c.id));
+      const rendered = new Set<number>();
+      function card(c: Entry): HTMLElement {
+        rendered.add(c.id);
+        const article = document.createElement('article'); article.className = 'comment-card'; article.id = `comment-${c.id}`;
+        article.append(text('strong', c.author + (c.official ? ' · Redação Estradas' : '')));
+        const date = document.createElement('time'); date.dateTime = c.date;
+        date.textContent = new Date(c.date).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }); article.append(date);
+        if (c.parent && !visible.has(c.parent)) article.append(text('p', `Em resposta ao comentário #${c.parent}`, 'small muted'));
+        article.append(text('p', c.text, 'comment-text'));
+        const actions = document.createElement('div'); actions.className = 'comment-actions';
+        for (const [value, label, count] of [[1, 'Curtir', c.likes], [-1, 'Descurtir', c.dislikes]] as const) {
+          const button = document.createElement('button'); button.type = 'button'; button.textContent = `${label} ${count}`;
+          button.setAttribute('aria-pressed', String(c.myReaction === value));
+          button.addEventListener('click', async () => {
+            const buttons = [...actions.querySelectorAll('button')]; buttons.forEach(b => b.disabled = true);
+            const reaction = c.myReaction === value ? 0 : value;
+            try {
+              const counts = await communityRequest(`/comments/${c.id}/reaction`, { reaction });
+              c.likes = counts.likes; c.dislikes = counts.dislikes; c.myReaction = reaction;
+              status.textContent = 'Reação salva.'; render();
+              list.querySelector<HTMLButtonElement>(`#comment-${c.id} button[aria-pressed="${reaction === value}"]`)?.focus();
+            } catch (error) { status.textContent = (error as Error).message; buttons.forEach(b => b.disabled = false); }
+          }); actions.append(button);
+        }
+        if (open) { const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Responder'; button.addEventListener('click', () => reply(c)); actions.append(button); }
+        article.append(actions);
+        const replies = document.createElement('div'); replies.className = 'replies';
+        ordered.filter(r => r.parent === c.id && !rendered.has(r.id)).sort((a, b) => a.id - b.id).forEach(r => replies.append(card(r)));
+        if (replies.children.length) article.append(replies);
+        return article;
+      }
+      ordered.filter(c => !c.parent || !visible.has(c.parent)).forEach(c => {
+        if (!rendered.has(c.id)) list.append(card(c));
+      });
+      if (!list.children.length) list.append(text('p', entries.length ? 'Nenhum comentário neste filtro.' : 'Seja o primeiro a participar.'));
+    }
+    async function load() {
+      more.disabled = true;
+      try {
+        await communitySession();
+        const data = await communityRequest(`/posts/${postId}/comments?page=${page + 1}`);
+        entries.push(...data.items); page++; open = data.open;
+        root!.querySelector('[data-live-count]')!.textContent = String(data.total);
+        more.hidden = !data.hasMore;
+        form.querySelectorAll<HTMLInputElement | HTMLButtonElement | HTMLTextAreaElement>('input, textarea, button[type="submit"]').forEach(e => e.disabled = !open);
+        status.textContent = open ? '' : 'Esta notícia está com os comentários encerrados.'; render();
+      } catch (error) { status.textContent = (error as Error).message; more.hidden = false; more.textContent = 'Tentar carregar comentários'; }
+      finally { more.disabled = false; }
+    }
+    sort.addEventListener('change', render); more.addEventListener('click', load);
+    form.addEventListener('submit', async event => {
+      event.preventDefault(); const fields = new FormData(form);
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!; submit.disabled = true;
+      status.textContent = 'Enviando comentário…';
+      try {
+        const result = await communityRequest(`/posts/${postId}/comments`, { author: fields.get('author'), email: fields.get('email'), text: fields.get('text'), parent });
+        form.querySelector<HTMLTextAreaElement>('textarea')!.value = ''; cancel.click(); status.textContent = result.message;
+      } catch (error) { status.textContent = (error as Error).message; }
+      finally { submit.disabled = !open; }
+    });
+    load();
+  }
+</script>
+<style>
+  input, select { max-width: 100%; min-height: 44px; border: 1px solid var(--line, #dce2ec); border-radius: .5rem; padding: .6rem; font: inherit; }
+  input { display: block; width: 100%; margin: .4rem 0 1rem; background: white; }
+  .comments-list :global(time) { display: block; font-size: .8rem; color: #526075; margin-top: .3rem; }
+  .comments-list :global(.comment-text) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .comments-list :global(.replies) { margin-top: 1rem; padding-left: 1rem; }
+  .comments-list :global(.comment-actions) { flex-wrap: wrap; }
+</style>

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00-03:00",
+  "title": "Design System: Estradas — portal local",
+  "extensions": {
+    "tokens": { "blue": "#002e8c", "blueDark": "#00184d", "blueSoft": "#eef3fc", "yellow": "#ffcc00", "paper": "#f4f6fa", "ink": "#0f172a", "muted": "#526075", "line": "#dce2ec", "white": "#ffffff" },
+    "breakpoints": [{ "name": "compact", "value": "1100px" }, { "name": "tablet", "value": "900px" }, { "name": "mobile", "value": "600px" }],
+    "focus": { "outline": "3px solid var(--blue)", "outlineOffset": "4px", "darkSurfaceColor": "var(--yellow)" },
+    "provenance": "Protótipos HTML e logo fornecidos pelo usuário em 02/12/2026; tokens extraídos do CSS implementado. Revisão com capturas inline no Chrome, sem detector Impeccable. Data de registro, sem horário de auditoria aferido."
+  },
+  "components": [
+    { "name": "Ação principal", "kind": "custom", "description": "Botão azul usado para participar e testar comentários.", "html": "<button class=\"ds-button\">Participar da conversa</button>", "css": ".ds-button{background:#002e8c;color:white;border:1px solid transparent;border-radius:.5rem;padding:.625rem 1rem;min-height:44px;font-family:Inter,Arial,Helvetica,sans-serif;font-size:.75rem;font-weight:700}.ds-button:hover{background:#001f60}.ds-button:focus-visible{outline:3px solid #002e8c;outline-offset:4px}" },
+    { "name": "Busca", "kind": "custom", "description": "Busca local sobre as notícias já carregadas.", "html": "<label class=\"ds-search\">Buscar notícias<input type=\"search\" placeholder=\"Buscar rodovia, pedágio, obra…\" /></label>", "css": ".ds-search{display:grid;gap:.5rem;font-family:Inter,Arial,Helvetica,sans-serif;font-size:.75rem;color:#002e8c}.ds-search input{background:#f4f6fa;border:1px solid #dce2ec;border-radius:.5rem;padding:.625rem .75rem;color:#0f172a}.ds-search input:focus-visible{outline:3px solid #002e8c;outline-offset:4px}" },
+    { "name": "Filtro de notícias", "kind": "custom", "description": "Controle de categoria com seleção explícita.", "html": "<div class=\"ds-filters\"><button aria-pressed=\"true\">Todas</button><button aria-pressed=\"false\">Notícias</button></div>", "css": ".ds-filters{display:flex;gap:.5rem}.ds-filters button{min-height:44px;border:1px solid #dce2ec;border-radius:2rem;background:white;color:#526075;padding:.5rem 1rem;font-size:.75rem;font-weight:700}.ds-filters button[aria-pressed=true]{background:#002e8c;color:white;border-color:#002e8c}" }
+  ],
+  "narrative": {
+    "northStar": "Informação para quem vive a estrada",
+    "overview": "Layout local baseado nos protótipos HTML fornecidos pelo usuário: azul e amarelo, logotipo oficial, fotos das notícias e hierarquia editorial compacta.",
+    "dos": ["Preservar logo oficial, paleta do protótipo e identificação de ambiente local.", "Distinguir exemplos de relatos reais e funções locais de publicação real.", "Usar conteúdo e imagens da API local, preservando datas e fontes."],
+    "donts": ["Não inventar métricas, login autenticado ou confirmação de envio externo.", "Não publicar nem alterar sistemas de produção nesta etapa."]
+  }
+}

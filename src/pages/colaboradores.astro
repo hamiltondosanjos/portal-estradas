@@ -1,0 +1,25 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import ExpertCard from '../components/collaborators/ExpertCard.astro';
+import ProfileDialog from '../components/collaborators/ProfileDialog.astro';
+import QuestionDialog from '../components/collaborators/QuestionDialog.astro';
+import ExpertQuestions from '../components/collaborators/ExpertQuestions.astro';
+import Icon from '../components/Icon.astro';
+import { experts, expertCategories } from '../lib/collaborators-data';
+import '../styles/collaborators.css';
+---
+<PortalLayout title="Especialistas & Colaboradores — Estradas.com.br" description="Conheça a prévia da página de especialistas e colaboradores do Estradas.com.br.">
+  <div class="collaborators-page"><div class="collab-container">
+    <section class="collab-hero" aria-labelledby="collab-title"><nav class="breadcrumbs" aria-label="Você está em"><a href="/">Home</a><span aria-hidden="true">›</span><span>SOS Estradas</span><span aria-hidden="true">›</span><span aria-current="page">Colaboradores</span></nav><div class="collab-hero-flex"><div><h1 id="collab-title">Especialistas &amp; Colaboradores</h1><p>O Estradas.com.br reúne profissionais, engenheiros, peritos e entidades que conhecem profundamente a segurança viária para informar e tirar dúvidas dos usuários de rodovias.</p><span class="collab-trust"><Icon name="shield" />Rede de especialistas · 6 perfis nesta prévia</span></div><button class="button yellow collab-hero-cta" type="button" data-ask="" disabled><Icon name="message" />Pergunte a Quem Entende</button></div><p class="collab-demo-note">Prévia local · Perfis, credenciais, artigos, contagens* e respostas reproduzidos do protótipo para avaliar o layout.</p></section>
+    <section class="collab-search-panel" aria-label="Buscar especialista"><label class="sr-only" for="collab-search">Buscar especialista por nome ou tema</label><div class="collab-search-input"><Icon name="search" /><input id="collab-search" type="search" placeholder="Buscar especialista por nome ou tema… Ex: perícia, legislação, frete" disabled /><button type="button" id="collab-clear-search" aria-label="Limpar busca de especialistas" hidden>×</button></div><div class="collab-filters" role="group" aria-label="Filtrar especialistas por especialidade">{expertCategories.map(category => <button type="button" data-expert-category={category} aria-pressed={category === 'Todos' ? 'true' : 'false'} disabled>{category === 'Todos' ? `Todos (${experts.length})` : category}</button>)}</div></section>
+    <section aria-label="Lista de especialistas"><p id="collab-search-status" class="sr-only" role="status">6 especialistas encontrados</p><div class="collab-grid">{experts.map(expert => <ExpertCard expert={expert} />)}</div><div class="collab-empty" hidden><h2>Nenhum especialista encontrado</h2><p>Tente outro nome ou tema, ou escolha outra especialidade.</p><button type="button" class="button yellow" id="collab-reset">Limpar filtros e mostrar todos</button></div></section>
+    <noscript><p class="notice">Os seis perfis estão listados nesta página. Ative o JavaScript para usar a busca, os filtros e os diálogos de demonstração.</p></noscript>
+    <ExpertQuestions />
+    <section class="collab-contribute" aria-labelledby="collab-contribute-title"><div><h2 id="collab-contribute-title">Quer contribuir com o Estradas.com.br?</h2><p>Você é engenheiro viário, perito, advogado de trânsito ou representa uma entidade do setor rodoviário? Junte-se ao nosso time de colaboradores e ajude a levar informação técnica de qualidade aos motoristas.</p></div><button class="button yellow" type="button" id="collab-contribute" disabled>Enviar proposta de colaboração <Icon name="arrow" /></button></section>
+    <p id="collab-feedback" class="collab-feedback" role="status"></p>
+    {experts.map(expert => <ProfileDialog expert={expert} />)}<QuestionDialog />
+  </div></div>
+</PortalLayout>
+<script>
+  import '../scripts/collaborators';
+</script>

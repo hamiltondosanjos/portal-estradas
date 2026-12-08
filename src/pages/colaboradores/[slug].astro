@@ -1,0 +1,42 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import {profiles,profileUrl} from '../../lib/collaborator-profile';
+import Illustration from '../../components/collaborator-profile/ProfileIllustration.astro';
+import Article from '../../components/collaborator-profile/ProfileArticle.astro';
+import Dialogs from '../../components/collaborator-profile/ProfileDialogs.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/collaborator-profile.css';
+export function getStaticPaths(){return profiles.map(profile=>({params:{slug:profile.id},props:{profile}}));}
+const {profile:p}=Astro.props;
+const categories=['Todos',...new Set([...p.specialties,...p.articles.map(a=>a.category)])];
+const f=p.featured;
+---
+<PortalLayout title={`${p.name} — Colaboradores | Estradas.com.br`} description={p.bio}>
+<div class="profile-page" data-profile-id={p.id}><div class="profile-container">
+ <nav class="breadcrumb-bar" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">›</span><a href="/colaboradores/">Colaboradores</a><span aria-hidden="true">›</span><span class="current" aria-current="page">{p.name}</span></nav>
+ <p class="profile-note">Prévia local · Biografias, credenciais, obras, artigos e respostas são exemplos dos layouts fornecidos, sem validação editorial nesta etapa.</p>
+ <section class="section-block hero-profile-card" aria-labelledby="profile-name">
+  <div class="portrait-col"><div class="portrait-frame"><img class="portrait-svg" src={`/images/collaborators/${p.id}.jpg`} alt={p.name} width="176" height="176"/></div><span class="verified-pill">Colaborador do Estradas</span></div>
+  <div><div class="hero-badges"><span class="badge-blue">{p.badge1}</span><span class="badge-yellow">{p.badge2}</span></div><h1 class="hero-name" id="profile-name">{p.name}</h1><p class="hero-bio">{p.bio}</p>
+   <dl class="metrics-strip">{p.metrics.map(m=><div class="metric-item"><dt class="metric-val">{m.val==='Verificado' ? 'Colaborador' : m.val}</dt><dd class="metric-lbl">{m.lbl}</dd></div>)}</dl>
+   <div class="hero-actions"><button class="btn btn-primary" data-ask-profile disabled><Icon name="message"/>Perguntar a {p.shortName}</button><button class="btn btn-yellow" id="profile-share" disabled><Icon name="copy"/>Copiar link do perfil</button><button class="social-icon-btn" id="profile-email" aria-label="Ver e-mail da redação" disabled><Icon name="message"/></button></div>
+  </div>
+ </section>
+ <section class="section-block eeat-grid" aria-label="Trajetória e obras">
+  <div class="panel-card"><h2 class="panel-title"><Icon name="shield"/>Formação e Trajetória</h2><div class="cred-list">{p.credentials.map(c=><div class="cred-item"><span class="cred-icon"><Icon name="shield"/></span><div><h3 class="cred-heading">{c.title}</h3><p class="cred-text">{c.text}</p></div></div>)}</div><p class="spec-label">Especialidades (clique para filtrar artigos):</p><div class="spec-chips">{p.specialties.map(s=><button class="spec-chip" data-specialty={s} aria-pressed="false" disabled>{s}</button>)}</div></div>
+  <div class="panel-card"><h2 class="panel-title"><Icon name="copy"/>Livros e Obras Publicadas</h2><div class="books-stack">{p.books.map(b=><article class="book-card"><Illustration book title={b.title}/><div><span class="book-tag">{b.tag}</span><h3 class="book-title">{b.title}</h3><button class="btn btn-outline btn-sm" data-book={b.id} disabled>Ver detalhes<span class="sr-only"> de {b.title}</span></button></div></article>)}</div><p class="profile-note">{p.books.length ? 'Capas ilustrativas para avaliação do layout.' : 'Obras não informadas no material fornecido para este colaborador.'}</p></div>
+ </section>
+ <section class="section-block" aria-label="Análise em destaque"><article class="featured-card"><div class="featured-thumb-wrap"><Illustration theme={f.theme}/><span class="featured-badge">ANÁLISE · DESTAQUE</span></div><div class="featured-body"><div><h2 class="featured-title">{f.title}</h2><div class="meta-row"><span>{f.date}</span><span>{f.readTime}</span><span>{f.comments} comentários de exemplo</span></div><p class="featured-summary">{f.summary}</p></div><div class="hero-actions"><button class="btn btn-primary btn-sm" data-article={f.id} disabled>Ler prévia do artigo <Icon name="arrow"/></button><button class="btn btn-outline btn-sm" data-audio disabled><Icon name="play"/>Ouvir análise</button></div></div></article></section>
+ <section class="section-block" id="profile-articles" aria-labelledby="profile-articles-title">
+  <div class="section-head-row"><h2 class="section-title" id="profile-articles-title">Artigos e Análises</h2><span class="count-pill" id="profile-results" role="status">{p.articles.length} artigos de exemplo</span></div>
+  <div class="articles-toolbar"><div class="toolbar-top"><div class="search-box"><label class="sr-only" for="profile-search">Buscar nos artigos deste colaborador</label><span class="search-icon"><Icon name="search"/></span><input type="search" id="profile-search" placeholder="Buscar nos artigos deste colaborador..." disabled/></div><select class="sort-select" id="profile-sort" aria-label="Ordenar artigos" disabled><option value="recent">Ordenar: Mais recentes</option><option value="comments">Ordenar: Mais comentados</option></select></div><div class="filter-chips-row" aria-label="Filtrar artigos por tema">{categories.map(c=><button class:list={['filter-chip',{active:c==='Todos'}]} data-category={c} aria-pressed={c==='Todos' ? 'true' : 'false'} disabled>{c}</button>)}</div></div>
+  <div class="articles-grid" id="profile-grid">{p.articles.map(a=><Article article={a}/>)}{p.extraArticle && <Article article={p.extraArticle} extra/>}</div>
+  <div class="profile-empty panel-card" hidden><h3>Nenhum artigo encontrado</h3><p>Experimente outro termo ou remova os filtros.</p><button class="btn btn-outline" id="profile-reset" disabled>Mostrar todos os artigos</button></div>
+  {p.extraArticle && <div class="load-more-wrap"><button class="btn btn-outline" id="profile-load" disabled>Carregar mais artigos (+)</button></div>}
+ </section>
+ <section class="section-block qa-box" id="profile-questions" aria-labelledby="profile-qa-title"><div class="section-head-row"><div><h2 class="section-title" id="profile-qa-title"><Icon name="message"/>Pergunte a {p.shortName}</h2><p class="profile-note">Respostas do protótipo, sem revisão técnica nesta etapa. Novas perguntas ficam apenas nesta prévia.</p></div><button class="btn btn-primary" data-ask-profile disabled>Testar pergunta para {p.shortName}</button></div><div class="qa-list" id="profile-qa-list">{p.qa.map(q=><article class="qa-item"><h3 class="qa-q">“{q.q}”</h3><p class="qa-a">{q.a}</p><div class="qa-foot"><span>Enviada por <strong>{q.user}</strong></span><button class="useful-btn" data-useful={q.useful} aria-pressed="false" disabled>Útil (<span>{q.useful}</span>)</button></div></article>)}</div>{!p.qa.length && <p class="profile-note" id="profile-qa-empty">Ainda não há perguntas de exemplo para este colaborador.</p>}</section>
+ <section class="section-block" aria-labelledby="profile-others"><h2 class="section-title" id="profile-others">Conheça outros colaboradores do Estradas</h2><div class="others-grid">{profiles.filter(other=>other.id!==p.id).map(other=><article class="other-card"><img class="other-avatar" src={`/images/collaborators/${other.id}.jpg`} alt="" width="48" height="48" loading="lazy"/><div><h3 class="other-name">{other.name}</h3><p class="other-spec">{other.badge1}</p></div><a class="other-link" href={profileUrl(other.id)}>Ver perfil <Icon name="arrow"/><span class="sr-only"> de {other.name}</span></a></article>)}</div></section>
+ <Dialogs name={p.name}/><p id="profile-feedback" class="profile-feedback" role="status"></p>
+</div></div>
+</PortalLayout>
+<script>import '../../scripts/collaborator-profile';</script>

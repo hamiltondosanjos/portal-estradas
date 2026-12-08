@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedágios / SIPE — Sistema de Informações sobre Pedágios | Estradas.com.br</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (PALETA OFICIAL ESTRADAS.COM.BR)                 */
+    /* ===================================================================== */
+    :root {
+      --blue: #002e8c;
+      --blue-hover: #001f60;
+      --blue-dark: #001a52;
+      --blue-soft: #eef3fc;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --yellow-soft: #fffbeb;
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 46, 140, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                      */
+    /* ===================================================================== */
+    .pres-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .pres-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vp-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .vp-btn:hover { color: #ffffff; }
+
+    .vp-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. VIEWPORT SHELL (DESKTOP vs MOLDURA SMARTPHONE 390PX)               */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 54px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar { display: none; }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 780px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #0f172a;
+      border-radius: 40px;
+      box-shadow: 0 28px 65px -12px rgba(0, 46, 140, 0.35), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .status-pill {
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--yellow);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (BADGES UX 1 A UX 6)                                   */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note { display: flex; }
+
+    .ux-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. BOTÕES LIMPOS (SEM BOTÃO AMARELO COM BORDA AZUL)                   */
+    /* ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-white {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(4px);
+    }
+    .btn-ghost-white:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 6. CABEÇALHO OFICIAL ESTRADAS.COM.BR + MENU BRANCO                    */
+    /* ===================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header-top {
+      background: var(--blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 14px 0;
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .header-b2b-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .header-b2b-tag strong { color: var(--yellow); }
+
+    .site-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      padding: 15px 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+      font-weight: 800;
+    }
+
+    .breadcrumb-bar {
+      padding: 14px 0 6px 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breadcrumb-bar .current {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 7. HERO B2B DE ALTO IMPACTO                                           */
+    /* ===================================================================== */
+    .hero-section {
+      padding: 14px 0 36px 0;
+    }
+
+    .hero-box {
+      position: relative;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      border-radius: 20px;
+      padding: 44px 40px;
+      color: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 46, 140, 0.2);
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.16;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .sipe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 204, 0, 0.45);
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .sipe-badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sipe-badge-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .sipe-badge-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--yellow);
+      letter-spacing: 0.03em;
+    }
+
+    .sipe-badge-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #dbeafe;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #dbeafe;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Card de Autoridade / Prova Social à direita */
+    .authority-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: 0 18px 36px rgba(0, 16, 51, 0.25);
+    }
+
+    .authority-header {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ===================================================================== */
+    /* 8. SEÇÕES PADRÃO E BLOCO "O QUE É O SIPE?"                            */
+    /* ===================================================================== */
+    .section-block {
+      margin-bottom: 42px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 740px;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-highlights {
+      background: var(--blue-soft);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .about-hi-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .check-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===================================================================== */
+    /* 9. GRID 8 ENTREGÁVEIS ("O QUE VOCÊ RECEBE")                           */
+    /* ===================================================================== */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .deliv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deliv-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .deliv-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deliv-icon.excel {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .deliv-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.25;
+    }
+
+    .deliv-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* ===================================================================== */
+    /* 10. PRÉVIA INTERATIVA DA PLANILHA EXCEL DO SIPE                       */
+    /* ===================================================================== */
+    .excel-window {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .excel-topbar {
+      background: var(--green);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .excel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .excel-toolbar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .select-clean {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .select-clean:focus { border-color: var(--blue); }
+
+    .uf-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .uf-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .uf-pill.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .sipe-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13px;
+    }
+
+    .sipe-table th {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--border);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .sipe-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      vertical-align: middle;
+    }
+
+    .sipe-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .road-code {
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .price-cell {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .price-tag {
+      color: var(--green);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .st-amber { background: var(--amber-soft); color: var(--amber); }
+    .st-blue { background: var(--blue-soft); color: var(--blue); }
+    .st-red { background: var(--red-soft); color: var(--red); }
+    .st-green { background: var(--green-soft); color: var(--green); }
+
+    .excel-footnote {
+      padding: 12px 20px;
+      background: #f8fafc;
+      font-size: 12px;
+      color: var(--text-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 11. COMO FUNCIONA NA PRÁTICA (4 PASSOS)                               */
+    /* ===================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===================================================================== */
+    /* 12. FAIXA DE CONFIANÇA & EXPERIÊNCIA                                  */
+    /* ===================================================================== */
+    .trust-banner {
+      background: var(--blue-soft);
+      border: 1px solid rgba(0, 46, 140, 0.18);
+      border-left: 5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+
+    .trust-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .trust-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ===================================================================== */
+    /* 13. FORMULÁRIO INTELIGENTE + AVISO CORPORATIVO                        */
+    /* ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .notice-box {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .notice-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice-text {
+      font-size: 13px;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    .email-direct-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .email-direct-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .email-direct-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .form-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 46, 140, 0.1);
+    }
+
+    .form-control.invalid {
+      border-color: var(--red);
+      background: #fff5f5;
+    }
+
+    .form-control.valid {
+      border-color: var(--green);
+    }
+
+    .email-alert {
+      display: none;
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .email-alert.error {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fca5a5;
+    }
+
+    .email-alert.ok {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #86efac;
+    }
+
+    .form-success-box {
+      display: none;
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .form-success-box.visible { display: block; }
+
+    /* ===================================================================== */
+    /* 14. FAQ EM ACORDEÃO                                                   */
+    /* ===================================================================== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .faq-btn:hover { background: #f8fafc; }
+
+    .faq-chevron {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--blue);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* ===================================================================== */
+    /* 15. RODAPÉ OFICIAL (#0f172a)                                          */
+    /* ===================================================================== */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 4px solid var(--yellow);
+      padding: 32px 0;
+      margin-top: 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--yellow); }
+
+    .footer-copy {
+      width: 100%;
+      padding-top: 18px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 16. MODAL DE ALERTA DO DIÁRIO OFICIAL & TOAST                         */
+    /* ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .do-preview-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 340px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--blue);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    /* ===================================================================== */
+    /* 17. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid, .about-card, .contact-grid { grid-template-columns: 1fr; }
+      .deliverables-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .deliverables-grid, .steps-grid, .form-row-2 { grid-template-columns: 1fr; }
+      .hero-box { padding: 28px 20px; }
+      .hero-h1 { font-size: 26px; }
+      .trust-banner { flex-direction: column; align-items: flex-start; }
+      .header-b2b-tag { display: none; }
+    }
+
+    /* Regras forçadas para a moldura de 390px no Desktop */
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .header-b2b-tag { display: none; }
+    #viewport-shell.mobile-frame .hero-box { padding: 24px 18px; border-radius: 14px; }
+    #viewport-shell.mobile-frame .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+    #viewport-shell.mobile-frame .hero-h1 { font-size: 24px; }
+    #viewport-shell.mobile-frame .hero-sub { font-size: 14px; }
+    #viewport-shell.mobile-frame .hero-ctas .btn { width: 100%; }
+    #viewport-shell.mobile-frame .about-card { grid-template-columns: 1fr; padding: 20px 16px; }
+    #viewport-shell.mobile-frame .deliverables-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .steps-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .trust-banner { flex-direction: column; align-items: flex-start; padding: 20px 18px; }
+    #viewport-shell.mobile-frame .contact-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .form-row-2 { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .form-card { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .section-title { font-size: 21px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                         -->
+  <!-- ===================================================================== -->
+  <div class="pres-bar">
+    <div class="pres-inner">
+      <div class="pres-left">
+        <span class="pres-pill">Protótipo UX/UI</span>
+        <span class="pres-title">Protótipo UX/UI • Página Pedágios (SIPE)</span>
+      </div>
+      <div class="pres-controls">
+        <div class="vp-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA SMARTPHONE 390PX)                 -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <div class="mobile-status-bar">
+      <span>14:52</span>
+      <span class="status-pill">Estradas • SIPE B2B</span>
+      <span>🔋 94%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 1. CABEÇALHO OFICIAL ESTRADAS.COM.BR                                -->
+    <!-- =================================================================== -->
+    <header>
+      <div class="site-header-top">
+        <div class="container">
+          <div class="header-top-inner">
+            <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+              <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+                <g transform="skewX(-12) translate(16, 0)">
+                  <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+                </g>
+                <text x="27" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+                <g transform="translate(56, 7)">
+                  <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                  <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+                </g>
+                <text x="98" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+                <text x="256" y="54" fill="#ffcc00" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+              </svg>
+              <span class="logo-slogan">O portal de rodovias do Brasil</span>
+            </a>
+
+            <div class="header-b2b-tag">
+              <span>Solução Corporativa</span>
+              <strong>SIPE Pedágios</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav-bar" aria-label="Menu principal">
+        <div class="container">
+          <div class="nav-inner">
+            <div class="nav-links">
+              <a href="#" onclick="event.preventDefault()">HOME</a>
+              <a href="#" onclick="event.preventDefault()">NOTÍCIAS</a>
+              <a href="#" onclick="event.preventDefault()">INFORMAÇÕES DAS ESTRADAS</a>
+              <a href="#" class="active" onclick="event.preventDefault()">PEDÁGIOS</a>
+              <a href="#" onclick="event.preventDefault()">SOS ESTRADAS</a>
+              <a href="#formulario-sipe">FALE CONOSCO</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL (LANDING PAGE B2B SEM SIDEBAR)                   -->
+    <!-- =================================================================== -->
+    <main>
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-bar">
+          <a href="#" onclick="event.preventDefault()">Início</a>
+          <span>›</span>
+          <a href="#" onclick="event.preventDefault()">Pedágios</a>
+          <span>›</span>
+          <span class="current">SIPE</span>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO B2B DE ALTO IMPACTO (UX 1)                                -->
+        <!-- ================================================================= -->
+        <section class="hero-section">
+          <div class="ux-note">
+            <span class="ux-badge">UX 1</span>
+            <div><strong>Fim da imagem estática:</strong> transformar o infográfico em HTML nativo permite que o Google indexe todo o texto (SEO), carrega 5x mais rápido no 4G e se adapta perfeitamente à tela do celular.</div>
+          </div>
+
+          <div class="hero-box">
+            <!-- Linhas de rodovia abstratas em SVG -->
+            <svg class="hero-bg-svg" viewBox="0 0 1120 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M-40 380 Q 320 120 1160 220" stroke="#ffcc00" stroke-width="3" stroke-dasharray="18 14" fill="none" />
+              <path d="M-40 340 Q 320 80 1160 180" stroke="#ffffff" stroke-width="1.5" fill="none" />
+              <path d="M-40 420 Q 320 160 1160 260" stroke="#ffffff" stroke-width="1.5" fill="none" />
+              <circle cx="960" cy="80" r="140" fill="#ffcc00" opacity="0.2" />
+            </svg>
+
+            <div class="hero-grid">
+              <!-- Esquerda -->
+              <div>
+                <div class="sipe-badge">
+                  <div class="sipe-badge-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#002e8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 19L8 5h8l4 14" />
+                      <path d="M12 5v3M12 11v3M12 17v2" />
+                    </svg>
+                  </div>
+                  <div class="sipe-badge-text">
+                    <span class="sipe-badge-title">SIPE • Sistema de Informações sobre Pedágios</span>
+                    <span class="sipe-badge-sub">SERVIÇO EXCLUSIVO ESTRADAS.COM.BR</span>
+                  </div>
+                </div>
+
+                <h1 class="hero-h1">Informações de pedágios atualizadas para sua empresa</h1>
+                <p class="hero-sub">
+                  Receba com antecedência reajustes tarifários, novas praças, decisões judiciais e planilhas completas em Excel de todo o Brasil — e evite surpresas no cálculo de frete.
+                </p>
+
+                <div class="hero-ctas">
+                  <a href="#formulario-sipe" class="btn btn-yellow">Solicitar Proposta Corporativa</a>
+                  <a href="#previa-planilha" class="btn btn-ghost-white">Ver Prévia da Planilha</a>
+                </div>
+              </div>
+
+              <!-- Direita: Card de Autoridade -->
+              <div class="authority-card">
+                <div class="authority-header">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#002e8c" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Indicadores de Confiança B2B
+                </div>
+                <div class="stat-list">
+                  <div class="stat-item">
+                    <div class="stat-value">Quase 20 anos</div>
+                    <div class="stat-label">Atendendo grandes transportadoras e embarcadores</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">0% de cancelamentos</div>
+                    <div class="stat-label">Nenhuma assinatura anual cancelada em quase duas décadas</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">100% Brasil</div>
+                    <div class="stat-label">Rodovias federais, estaduais, cobrança manual, automática e Free Flow</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. BLOCO "O QUE É O SIPE?" + PROVA DE VALOR (UX 2)                -->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 2</span>
+            <div><strong>Remoção da sidebar:</strong> páginas comerciais (B2B) convertem muito mais sem distrações de notícias laterais, mantendo o decisor focado na proposta do SIPE.</div>
+          </div>
+
+          <div class="about-card">
+            <div class="about-text">
+              <span class="section-kicker">O que é o SIPE?</span>
+              <h2 class="section-title" style="margin-bottom: 12px;">Previsibilidade real no custo de pedágio da sua operação</h2>
+              <p>
+                O <strong>SIPE (Sistema de Informações sobre Pedágios)</strong> é um serviço exclusivo do portal Estradas.com.br criado para que transportadoras e embarcadores acompanhem antecipadamente tudo o que impacta os custos de pedágio nas rodovias brasileiras.
+              </p>
+              <p>
+                Ao receber aumentos tarifários, novas praças, fechamentos e decisões judiciais antes que entrem em vigor, sua empresa evita prejuízos no fechamento de fretes e eleva o profissionalismo e a confiança na relação comercial com clientes, embarcadores e fornecedores.
+              </p>
+            </div>
+
+            <div class="about-highlights">
+              <div class="about-hi-item">
+                <span class="check-circle">✓</span>
+                <span>Elimina planilhas desatualizadas e erros na precificação de frete.</span>
+              </div>
+              <div class="about-hi-item">
+                <span class="check-circle">✓</span>
+                <span>Respaldo documental com páginas do Diário Oficial e liminares.</span>
+              </div>
+              <div class="about-hi-item">
+                <span class="check-circle">✓</span>
+                <span>Envio direto para toda a equipe (comercial, logística e faturamento).</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. GRID "O QUE VOCÊ RECEBE NA ASSINATURA" (8 ENTREGÁVEIS)         -->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="section-head">
+            <span class="section-kicker">Entregáveis inclusos</span>
+            <h2 class="section-title">O que você recebe na assinatura do SIPE</h2>
+            <p class="section-desc">Todos os dados estratégicos que antes ficavam dispersos em diários oficiais e concessionárias, organizados para o dia a dia da sua empresa.</p>
+          </div>
+
+          <div class="deliverables-grid">
+            <!-- 1 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3 class="deliv-title">Tarifas em todo o Brasil</h3>
+              <p class="deliv-desc">Custos atualizados para qualquer tipo de veículo e por quantidade exata de eixos em veículos de carga.</p>
+            </div>
+
+            <!-- 2 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M3 12h18M16 7l5 5-5 5"/></svg>
+              </div>
+              <h3 class="deliv-title">Sentido de Cobrança</h3>
+              <p class="deliv-desc">Indicação clara se a praça opera em sentido unidirecional ou bidirecional para cálculo exato da rota.</p>
+            </div>
+
+            <!-- 3 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <h3 class="deliv-title">Manual, Automática e Free Flow</h3>
+              <p class="deliv-desc">Valores discriminados para pagamento manual e automático/TAG quando o modelo estiver disponível.</p>
+            </div>
+
+            <!-- 4 -->
+            <div class="deliv-card">
+              <div class="deliv-icon excel">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l4 4m0-4l-4 4"/></svg>
+              </div>
+              <h3 class="deliv-title">Planilha em Excel (.xlsx)</h3>
+              <p class="deliv-desc">Base estruturada com valores das tarifas e localização exata das praças pronta para importar no seu ERP.</p>
+            </div>
+
+            <!-- 5 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <h3 class="deliv-title">Avisos Antecipados</h3>
+              <p class="deliv-desc">Alertas prévios de reajustes tarifários, possíveis fechamentos e surgimento de novas praças de pedágio.</p>
+            </div>
+
+            <!-- 6 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3 class="deliv-title">Páginas do Diário Oficial</h3>
+              <p class="deliv-desc">Envio da publicação oficial do órgão responsável pela alteração dos valores sempre que disponível online.</p>
+            </div>
+
+            <!-- 7 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 7h18M5 7l-2 7h6l-2-7M19 7l-2 7h6l-2-7"/></svg>
+              </div>
+              <h3 class="deliv-title">Decisões Judiciais</h3>
+              <p class="deliv-desc">Monitoramento de liminares sobre fechamento de praças, redução ou aumento de tarifas e fim de concessão.</p>
+            </div>
+
+            <!-- 8 -->
+            <div class="deliv-card">
+              <div class="deliv-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 20V8l7-4 7 4v12"/><path d="M9 20v-6h6v6"/></svg>
+              </div>
+              <h3 class="deliv-title">Novas Concessões</h3>
+              <p class="deliv-desc">Informações sobre operação de novos lotes, localização provável das futuras praças e tarifa prevista.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. PRÉVIA INTERATIVA DA PLANILHA EXCEL DO SIPE (UX 3)             -->
+        <!-- ================================================================= -->
+        <section id="previa-planilha" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 3</span>
+            <div><strong>Demonstração interativa:</strong> em vez de apenas descrever a planilha em texto, o gestor de frota testa os filtros por eixo e estado e visualiza o valor real do serviço antes de pedir orçamento.</div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-kicker">Demonstração prática</span>
+            <h2 class="section-title">Prévia Interativa: o que chega no e-mail da sua equipe</h2>
+            <p class="section-desc">Altere o tipo de veículo (quantidade de eixos) ou filtre por estado para ver como as tarifas são estruturadas na planilha Excel do SIPE.</p>
+          </div>
+
+          <div class="excel-window">
+            <div class="excel-topbar">
+              <div class="excel-title-group">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                <span>Prévia Demonstrativa • Base_SIPE_Pedagios_Brasil.xlsx</span>
+              </div>
+              <button type="button" class="btn btn-yellow" style="padding: 7px 14px; font-size: 12px;" onclick="openDoModal()">
+                📄 Simular Alerta do Diário Oficial
+              </button>
+            </div>
+
+            <div class="excel-toolbar">
+              <div class="toolbar-filters">
+                <div class="filter-group">
+                  <label for="axle-select" class="filter-label">Veículo / Eixos:</label>
+                  <select id="axle-select" class="select-clean" onchange="updateSpreadsheet()">
+                    <option value="2">Caminhão 2 eixos</option>
+                    <option value="3">Caminhão 3 eixos</option>
+                    <option value="6" selected>Carreta 6 eixos</option>
+                    <option value="9">Rodotrem 9 eixos</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <span class="filter-label">Estado:</span>
+                  <div id="uf-pills" class="uf-pills">
+                    <button type="button" class="uf-pill active" onclick="setUfFilter('Todos', this)">Todos</button>
+                    <button type="button" class="uf-pill" onclick="setUfFilter('SP', this)">SP</button>
+                    <button type="button" class="uf-pill" onclick="setUfFilter('PR', this)">PR</button>
+                    <button type="button" class="uf-pill" onclick="setUfFilter('MG', this)">MG</button>
+                    <button type="button" class="uf-pill" onclick="setUfFilter('RJ', this)">RJ</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="sipe-table">
+                <thead>
+                  <tr>
+                    <th>Rodovia / UF</th>
+                    <th>Praça / KM</th>
+                    <th>Sentido</th>
+                    <th>Manual (R$)</th>
+                    <th>Automática / TAG (R$)</th>
+                    <th>Status / Alerta</th>
+                  </tr>
+                </thead>
+                <tbody id="sipe-table-body">
+                  <!-- Renderizado via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="excel-footnote">
+              <span>*Valores meramente ilustrativos para demonstração do formato entregue aos assinantes do SIPE.</span>
+              <span style="font-weight: 700; color: var(--blue);">Cálculo automático por eixo ativo</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. COMO FUNCIONA NA PRÁTICA (4 PASSOS - UX 4)                     -->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 4</span>
+            <div><strong>Fluxo visual em 4 passos:</strong> substitui parágrafos longos por uma jornada clara de contratação, envio corporativo e pagamento.</div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-kicker">Jornada simples</span>
+            <h2 class="section-title">Como funciona na prática</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3 class="step-title">Contato Corporativo</h3>
+              <p class="step-desc">Sua empresa solicita informações usando um e-mail com domínio corporativo oficial.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3 class="step-title">Cadastro da Equipe</h3>
+              <p class="step-desc">Definimos a lista de contatos da sua transportadora ou embarcador (comercial, logística, faturamento).</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3 class="step-title">Envio Contínuo por E-mail</h3>
+              <p class="step-desc">Planilhas Excel, alertas antecipados, Diário Oficial e decisões judiciais chegam direto na caixa de entrada.</p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h3 class="step-title">Faturamento Simples</h3>
+              <p class="step-desc">Assinatura anual com pagamento em até 15 dias após emissão da Nota Fiscal, via depósito bancário na conta do Estradas.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. FAIXA DE CONFIANÇA & EXPERIÊNCIA                               -->
+        <!-- ================================================================= -->
+        <section class="trust-banner" aria-label="Experiência que gera confiança">
+          <div class="trust-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <h2 class="trust-title">Quase 20 anos sem um único cancelamento anual</h2>
+            <p class="trust-text">
+              Grandes transportadoras e embarcadores confiam no SIPE há quase duas décadas para calcular fretes com seriedade, profissionalismo e zero surpresas nas relações comerciais.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 8. FORMULÁRIO INTELIGENTE + AVISO CORPORATIVO (UX 5)              -->
+        <!-- ================================================================= -->
+        <section id="formulario-sipe" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 5</span>
+            <div><strong>Validação inteligente de e-mail corporativo:</strong> em vez de apenas avisar no final do texto que não respondem e-mails gratuitos, o formulário detecta @gmail/@hotmail/@yahoo em tempo real e orienta o usuário na hora.</div>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Esquerda: Aviso + E-mail Direto -->
+            <div>
+              <div class="notice-box">
+                <div class="notice-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  Aviso Importante — Atendimento Exclusivo B2B
+                </div>
+                <p class="notice-text">
+                  O SIPE é voltado exclusivamente para empresas. Por segurança e política comercial, <strong>não respondemos consultas enviadas por e-mails gratuitos</strong> (Gmail, Hotmail, Yahoo, etc.). Utilize sempre o e-mail com o domínio da sua empresa (ex: <strong>comercial@transportadora.com.br</strong>).
+                </p>
+              </div>
+
+              <div class="email-direct-card">
+                <div class="email-direct-label">Contato Direto Corporativo</div>
+                <div class="email-direct-value">pedagios@estradas.com.br</div>
+                <button id="btn-copy-email" type="button" class="btn btn-secondary" style="width: 100%;" onclick="copyEmail()">
+                  📋 Copiar e-mail
+                </button>
+              </div>
+            </div>
+
+            <!-- Direita: Formulário Interativo -->
+            <div class="form-card">
+              <div id="sipe-form-container">
+                <h2 class="form-title">Solicite informações sobre a assinatura do SIPE</h2>
+                <p class="form-sub">Preencha os dados corporativos abaixo para receber a proposta anual.</p>
+
+                <form id="sipe-form" onsubmit="handleSipeSubmit(event)" novalidate>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="f-name" class="form-label">Nome completo *</label>
+                      <input id="f-name" type="text" class="form-control" placeholder="Ex.: Roberto Mendes" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="f-company" class="form-label">Empresa (Transportadora / Embarcador) *</label>
+                      <input id="f-company" type="text" class="form-control" placeholder="Ex.: Transportes Brasil Ltda" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="f-email" class="form-label">E-mail Corporativo *</label>
+                    <input
+                      id="f-email"
+                      type="email"
+                      class="form-control"
+                      placeholder="nome@suaempresa.com.br"
+                      oninput="validateCorporateEmail(this.value)"
+                      required
+                    />
+                    <div id="email-alert" class="email-alert"></div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="f-profile" class="form-label">Perfil da empresa</label>
+                      <select id="f-profile" class="form-control">
+                        <option>Transportadora</option>
+                        <option>Embarcador / Indústria</option>
+                        <option>Operador Logístico</option>
+                        <option>Outro</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="f-contacts" class="form-label">Contatos para receber alertas</label>
+                      <select id="f-contacts" class="form-control">
+                        <option>1 a 5 contatos</option>
+                        <option>6 a 15 contatos</option>
+                        <option>16 a 30 contatos</option>
+                        <option>Mais de 30 contatos</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                    Solicitar Informações do SIPE
+                  </button>
+                </form>
+              </div>
+
+              <!-- Confirmação de Envio -->
+              <div id="form-success-box" class="form-success-box">
+                <div style="font-size: 32px; margin-bottom: 8px;">✅</div>
+                <h3 style="font-size: 18px; font-weight: 800; color: var(--green); margin-bottom: 6px;">
+                  Solicitação enviada com sucesso!
+                </h3>
+                <p id="success-details" style="font-size: 13.5px; color: var(--text-main); margin-bottom: 16px;"></p>
+                <button type="button" class="btn btn-secondary" onclick="resetSipeForm()">
+                  Enviar nova solicitação
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 9. PERGUNTAS FREQUENTES EM ACORDEÃO (UX 6)                        -->
+        <!-- ================================================================= -->
+        <section class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 6</span>
+            <div><strong>FAQ em acordeão:</strong> organiza as regras comerciais (envio, forma de pagamento, e-mail corporativo e cobertura) de forma limpa, eliminando o antigo paredão de texto no rodapé.</div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-kicker">Dúvidas comerciais</span>
+            <h2 class="section-title">Perguntas Frequentes sobre o SIPE</h2>
+          </div>
+
+          <div id="faq-list" class="faq-list">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 10. RODAPÉ OFICIAL ESTRADAS.COM.BR (#0f172a)                        -->
+    <!-- =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <svg style="height: 36px; width: auto;" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+            <g transform="skewX(-12) translate(16, 0)">
+              <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+            </g>
+            <text x="27" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+            <g transform="translate(56, 7)">
+              <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+              <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+            </g>
+            <text x="98" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+            <text x="256" y="54" fill="#ffcc00" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+          </svg>
+
+          <div class="footer-links">
+            <a href="#" onclick="event.preventDefault()">Home</a>
+            <a href="#" onclick="event.preventDefault()">Notícias</a>
+            <a href="#" onclick="event.preventDefault()">Informações das Estradas</a>
+            <a href="#" onclick="event.preventDefault()">SOS Estradas</a>
+            <a href="#formulario-sipe">Assinar SIPE</a>
+          </div>
+
+          <div class="footer-copy">
+            <span>© Todos os direitos reservados | Estradas.com.br 2026</span>
+            <span>SIPE — Sistema de Informações sobre Pedágios</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SIMULAÇÃO DE ALERTA DO DIÁRIO OFICIAL                          -->
+  <!-- ===================================================================== -->
+  <div id="do-modal" class="modal-overlay" onclick="if(event.target.id==='do-modal') closeDoModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="do-modal-title">
+      <button type="button" class="modal-close" onclick="closeDoModal()" aria-label="Fechar">✕</button>
+      <span class="section-kicker">Exemplo de Entrega SIPE</span>
+      <h3 id="do-modal-title" style="font-size: 19px; font-weight: 800; color: var(--blue); margin-bottom: 6px;">
+        📄 Alerta Antecipado + Diário Oficial
+      </h3>
+      <p style="font-size: 13px; color: var(--text-muted);">
+        Modelo de comunicado enviado diretamente para a lista de e-mails corporativos dos assinantes:
+      </p>
+
+      <div class="do-preview-box">
+        <p style="font-weight: 800; color: var(--blue); margin-bottom: 8px;">
+          [SIPE ALERTA] Reajuste Tarifário — BR-116 (Régis Bittencourt) • Vigência em 5 dias
+        </p>
+        <p style="margin-bottom: 8px;">
+          <strong>Órgão:</strong> ANTT — Deliberação nº 412 (Publicada no Diário Oficial da União, Seção 1, pág. 64).
+        </p>
+        <p style="margin-bottom: 8px;">
+          <strong>Resumo:</strong> Autorizado reajuste anual nas 6 praças da BR-116 entre SP e PR. Tarifa básica por eixo passa de R$ 4,10 para R$ 4,35 a partir da 0h de sexta-feira.
+        </p>
+        <p style="color: var(--green); font-weight: 700;">
+          📎 Anexos inclusos: Planilha_SIPE_Atualizada.xlsx • Pagina_DOU_Oficial.pdf
+        </p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary" onclick="closeDoModal()">Fechar</button>
+        <button type="button" class="btn btn-primary" onclick="closeDoModal(); document.getElementById('formulario-sipe').scrollIntoView({behavior:'smooth'});">
+          Quero receber esses alertas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS DA PLANILHA DEMONSTRATIVA DO SIPE
+    // -----------------------------------------------------------------------
+    const tollPlazas = [
+      {
+        road: 'BR-116 (Régis Bittencourt)', uf: 'SP',
+        plaza: 'São Lourenço da Serra — km 299', sentido: 'Bidirecional',
+        baseManual: 4.10, baseTag: 3.90,
+        status: 'Reajuste em 5 dias', statusClass: 'st-amber'
+      },
+      {
+        road: 'SP-348 (Bandeirantes)', uf: 'SP',
+        plaza: 'Caieiras — km 36', sentido: 'Unidirecional',
+        baseManual: 13.80, baseTag: 13.11,
+        status: 'Vigente', statusClass: 'st-green'
+      },
+      {
+        road: 'BR-277 (Motiva Paraná)', uf: 'PR',
+        plaza: 'São Luiz do Purunã — km 138', sentido: 'Bidirecional',
+        baseManual: 10.60, baseTag: 10.07,
+        status: 'Reajuste em 5 dias', statusClass: 'st-amber'
+      },
+      {
+        road: 'BR-381 (Fernão Dias)', uf: 'MG',
+        plaza: 'Carmópolis de Minas — km 597', sentido: 'Bidirecional',
+        baseManual: 3.10, baseTag: 2.95,
+        status: 'Decisão Judicial', statusClass: 'st-red'
+      },
+      {
+        road: 'BR-116 (Via Dutra)', uf: 'RJ',
+        plaza: 'Viúva Graça — km 207', sentido: 'Bidirecional',
+        baseManual: 15.20, baseTag: 14.44,
+        status: 'Vigente', statusClass: 'st-green'
+      },
+      {
+        road: 'SP-333 (EcoNoroeste)', uf: 'SP',
+        plaza: 'Itápolis (Pórtico) — km 179', sentido: 'Unidirecional',
+        baseManual: null, baseTag: 8.40,
+        status: 'Free Flow ativo', statusClass: 'st-blue'
+      }
+    ];
+
+    const faqData = [
+      {
+        q: 'Como e para quem as planilhas e alertas são enviados?',
+        a: 'Todas as informações, alertas antecipados e planilhas em Excel são enviadas diretamente por e-mail para a lista de contatos recomendada pela empresa contratante (como equipes comercial, logística e faturamento), sempre utilizando endereços com o domínio corporativo do cliente.'
+      },
+      {
+        q: 'Qual é a forma de pagamento e o prazo após a Nota Fiscal?',
+        a: 'A assinatura é anual e o pagamento é realizado em até 15 dias após a autorização de emissão da Nota Fiscal, por meio de depósito bancário no valor integral da assinatura para a conta oficial do Estradas, indicada na própria nota.'
+      },
+      {
+        q: 'Por que o atendimento exige e-mail corporativo?',
+        a: 'O SIPE é uma ferramenta profissional voltada exclusivamente para transportadoras, embarcadores e operadores logísticos. Para garantir segurança na comunicação comercial e exclusividade no envio da base de dados, não respondemos consultas originadas de provedores gratuitos (como Gmail, Hotmail ou Yahoo).'
+      },
+      {
+        q: 'O SIPE cobre cobrança manual, automática (TAG) e Free Flow?',
+        a: 'Sim. As tarifas informadas contemplam cobrança manual e automática (TAG) sempre que o modelo estiver disponível na praça, além de acompanhar a implantação e os valores dos pórticos eletrônicos Free Flow nas rodovias brasileiras.'
+      },
+      {
+        q: 'Quais documentos oficiais acompanham os avisos de reajuste ou liminares?',
+        a: 'Sempre que disponíveis online, enviamos as páginas do Diário Oficial do órgão responsável pela alteração dos valores e o teor de decisões judiciais pertinentes a fechamento de praças, redução ou aumento de tarifas e encerramento de concessões.'
+      }
+    ];
+
+    const blockedDomains = [
+      'gmail.com', 'hotmail.com', 'outlook.com', 'live.com',
+      'yahoo.com', 'yahoo.com.br', 'uol.com.br', 'bol.com.br',
+      'terra.com.br', 'icloud.com', 'me.com', 'globo.com'
+    ];
+
+    let currentUf = 'Todos';
+
+    // -----------------------------------------------------------------------
+    // 2. BARRA SUPERIOR (DESKTOP / CELULAR E NOTAS DE UX)
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX ativadas na página' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PRÉVIA INTERATIVA DA PLANILHA EXCEL
+    // -----------------------------------------------------------------------
+    function setUfFilter(uf, btnEl) {
+      currentUf = uf;
+      document.querySelectorAll('.uf-pill').forEach((b) => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      updateSpreadsheet();
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function updateSpreadsheet() {
+      const axles = parseInt(document.getElementById('axle-select').value, 10) || 6;
+      const tbody = document.getElementById('sipe-table-body');
+
+      const filtered = tollPlazas.filter((p) => currentUf === 'Todos' || p.uf === currentUf);
+
+      tbody.innerHTML = filtered.map((p) => {
+        const manualText = p.baseManual !== null ? formatBRL(p.baseManual * axles) : 'Apenas Eletrônico';
+        const tagText = formatBRL(p.baseTag * axles);
+        return `
+          <tr>
+            <td><span class="road-code">${p.road}</span> <span style="color:var(--text-light);font-weight:700;">(${p.uf})</span></td>
+            <td>${p.plaza}</td>
+            <td>${p.sentido}</td>
+            <td class="price-cell">${manualText}</td>
+            <td class="price-tag">${tagText}</td>
+            <td><span class="status-badge ${p.statusClass}">${p.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. VALIDAÇÃO INTELIGENTE DE E-MAIL CORPORATIVO E FORMULÁRIO
+    // -----------------------------------------------------------------------
+    function validateCorporateEmail(val) {
+      const input = document.getElementById('f-email');
+      const alertBox = document.getElementById('email-alert');
+      const email = val.trim().toLowerCase();
+
+      if (!email) {
+        input.classList.remove('invalid', 'valid');
+        alertBox.className = 'email-alert';
+        alertBox.textContent = '';
+        return false;
+      }
+
+      const parts = email.split('@');
+      if (parts.length !== 2 || !parts[1].includes('.')) {
+        input.classList.add('invalid');
+        input.classList.remove('valid');
+        alertBox.className = 'email-alert error';
+        alertBox.textContent = 'Digite um endereço de e-mail válido com o domínio da sua empresa.';
+        return false;
+      }
+
+      const domain = parts[1];
+      if (blockedDomains.includes(domain)) {
+        input.classList.add('invalid');
+        input.classList.remove('valid');
+        alertBox.className = 'email-alert error';
+        alertBox.textContent = `O domínio "@${domain}" é pessoal/gratuito. O SIPE atende exclusivamente via e-mail corporativo (ex: nome@suaempresa.com.br).`;
+        return false;
+      }
+
+      input.classList.remove('invalid');
+      input.classList.add('valid');
+      alertBox.className = 'email-alert ok';
+      alertBox.textContent = `✓ Domínio corporativo "@${domain}" validado.`;
+      return true;
+    }
+
+    function handleSipeSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const company = document.getElementById('f-company').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const profile = document.getElementById('f-profile').value;
+
+      if (!name || !company) {
+        showToast('Preencha seu nome e o nome da empresa.');
+        return;
+      }
+
+      if (!validateCorporateEmail(email)) {
+        document.getElementById('f-email').focus();
+        showToast('Informe um e-mail corporativo válido para continuar.');
+        return;
+      }
+
+      const protocol = 'SIPE-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('sipe-form-container').style.display = 'none';
+      const successBox = document.getElementById('form-success-box');
+      document.getElementById('success-details').innerHTML =
+        `Obrigado, <strong>${escapeHtml(name)}</strong> (${escapeHtml(company)} — ${profile}).<br>Protocolo simulado: <strong>${protocol}</strong>. Nossa equipe comercial responderá para <strong>${escapeHtml(email)}</strong>.`;
+      successBox.classList.add('visible');
+      showToast(`Solicitação ${protocol} registrada com sucesso!`);
+    }
+
+    function resetSipeForm() {
+      document.getElementById('sipe-form').reset();
+      document.getElementById('f-email').classList.remove('valid', 'invalid');
+      document.getElementById('email-alert').className = 'email-alert';
+      document.getElementById('form-success-box').classList.remove('visible');
+      document.getElementById('sipe-form-container').style.display = 'block';
+    }
+
+    function copyEmail() {
+      const email = 'pedagios@estradas.com.br';
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {}
+
+      const btn = document.getElementById('btn-copy-email');
+      btn.textContent = '✓ Copiado!';
+      showToast('E-mail pedagios@estradas.com.br copiado!');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar e-mail';
+      }, 2200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. FAQ EM ACORDEÃO & MODAL DO DIÁRIO OFICIAL
+    // -----------------------------------------------------------------------
+    function renderFaq() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = faqData.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+            <span>${item.q}</span>
+            <span class="faq-chevron">▾</span>
+          </button>
+          <div class="faq-answer">${item.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function openDoModal() {
+      document.getElementById('do-modal').classList.add('open');
+    }
+
+    function closeDoModal() {
+      document.getElementById('do-modal').classList.remove('open');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. UTILITÁRIOS
+    // -----------------------------------------------------------------------
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSpreadsheet();
+      renderFaq();
+    });
+  </script>
+</body>
+</html>

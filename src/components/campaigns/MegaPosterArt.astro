@@ -1,0 +1,63 @@
+---
+// Pôster vetorial "QUER APOSTAR SUA VIDA?" da campanha Mega-Sena no Trânsito.
+// Suporta proporções vertical/quadrada e horizontal, e as versões Pronta e Empresas ([ SUA LOGO AQUI ]).
+interface Props {
+  w: number;
+  h: number;
+  withLogoSpace?: boolean;
+  idPrefix: string;
+}
+const { w, h, withLogoSpace = false, idPrefix } = Astro.props;
+const isHorizontal = w > h;
+const footerH = isHorizontal ? 34 : Math.round(h * 0.16);
+const cx = isHorizontal ? w * 0.27 : w * 0.5;
+const cy = isHorizontal ? (h - footerH) * 0.52 : (h - footerH) * 0.6;
+const r = isHorizontal ? Math.min(w, h) * 0.27 : Math.min(w, h) * 0.24;
+const gradId = `${idPrefix}-${w}-${h}-${withLogoSpace ? 'brand' : 'ready'}`;
+---
+<svg class="camp-poster-svg" viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="60%" stop-color="#171923" />
+      <stop offset="100%" stop-color="#431407" />
+    </linearGradient>
+  </defs>
+  <rect width={w} height={h} fill={`url(#${gradId})`} />
+  <line x1="-15" y1={cy + r * 0.65} x2={w + 15} y2={cy - r * 0.5} stroke="#f97316" stroke-width={Math.max(5, h * 0.035)} opacity="0.7" />
+  <line x1="-15" y1={cy + r * 0.95} x2={w + 15} y2={cy - r * 0.2} stroke="#ffcc00" stroke-width="2" stroke-dasharray="10 8" opacity="0.9" />
+  <circle cx={cx} cy={cy} r={r} fill="#111827" stroke="#374151" stroke-width={Math.max(5, r * 0.2)} />
+  <circle cx={cx} cy={cy} r={r * 0.68} fill="#7f1d1d" stroke="#ffcc00" stroke-width="2.5" stroke-dasharray="6 4" />
+  <circle cx={cx} cy={cy} r={r * 0.23} fill="#ffcc00" />
+  <line x1={cx - r * 0.56} y1={cy} x2={cx + r * 0.56} y2={cy} stroke="#ffcc00" stroke-width="2" />
+  <line x1={cx} y1={cy - r * 0.56} x2={cx} y2={cy + r * 0.56} stroke="#ffcc00" stroke-width="2" />
+  <rect x={cx - r * 1.15} y={cy + r * 0.35} width={r * 0.42} height={r * 0.42} rx="3" fill="#ffffff" transform={`rotate(-14 ${cx - r} ${cy + r * 0.5})`} />
+  <rect x={cx + r * 0.72} y={cy - r * 0.85} width={r * 0.38} height={r * 0.38} rx="3" fill="#ffffff" transform={`rotate(18 ${cx + r * 0.9} ${cy - r * 0.65})`} />
+  {isHorizontal ? (
+    <>
+      <text x={w * 0.52} y={h * 0.28} fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size={(w * 0.05).toFixed(1)} font-weight="900">QUER APOSTAR</text>
+      <text x={w * 0.52} y={h * 0.43} fill="#ffcc00" font-family="Inter, Arial, sans-serif" font-size={(w * 0.053).toFixed(1)} font-weight="900">SUA VIDA?</text>
+      <text x={w * 0.52} y={h * 0.58} fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size={(w * 0.026).toFixed(1)} font-weight="700">8 MIL VEZES MAIS CHANCES DE</text>
+      <text x={w * 0.52} y={h * 0.68} fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size={(w * 0.026).toFixed(1)} font-weight="700">MORRER NO TRÂNSITO QUE NA MEGA</text>
+    </>
+  ) : (
+    <>
+      <text x={w * 0.5} y={h * 0.14} text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size={(w * 0.062).toFixed(1)} font-weight="900">QUER APOSTAR SUA VIDA?</text>
+      <text x={w * 0.5} y={h * 0.21} text-anchor="middle" fill="#ffcc00" font-family="Inter, Arial, sans-serif" font-size={(w * 0.032).toFixed(1)} font-weight="800">8 MIL VEZES MAIS CHANCES DE MORRER NO TRÂNSITO</text>
+      <text x={w * 0.5} y={h * 0.26} text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size={(w * 0.032).toFixed(1)} font-weight="700">DO QUE GANHAR NA MEGA DA VIRADA</text>
+    </>
+  )}
+  {withLogoSpace ? (
+    <>
+      <rect x="0" y={h - footerH} width={w} height={footerH} fill="#ffffff" />
+      <rect x="8" y={h - footerH + 6} width={w * 0.42} height={footerH - 12} rx="4" fill="#eef3fc" stroke="#002e8c" stroke-width="1.4" stroke-dasharray="4 3" />
+      <text x={8 + w * 0.21} y={h - footerH / 2 + 3} text-anchor="middle" fill="#002e8c" font-family="Inter, Arial, sans-serif" font-size={(w * 0.032).toFixed(1)} font-weight="800">[ SUA LOGO AQUI ]</text>
+      <text x={w - 10} y={h - footerH / 2 + 3} text-anchor="end" fill="#002e8c" font-family="Inter, Arial, sans-serif" font-size={(w * 0.032).toFixed(1)} font-weight="900" font-style="italic">SOS • ESTRADAS.com.br</text>
+    </>
+  ) : (
+    <>
+      <rect x="0" y={h - footerH} width={w} height={footerH} fill="#ffcc00" />
+      <text x={w * 0.5} y={h - footerH / 2 + 4} text-anchor="middle" fill="#002e8c" font-family="Inter, Arial, sans-serif" font-size={(w * 0.034).toFixed(1)} font-weight="900" font-style="italic">SOS • ESTRADAS.com.br • O TRÂNSITO AMIGO</text>
+    </>
+  )}
+</svg>

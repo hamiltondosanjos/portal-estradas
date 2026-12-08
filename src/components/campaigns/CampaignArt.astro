@@ -1,0 +1,53 @@
+---
+// Ilustração vetorial de cada campanha, convertida das funções SVG do protótipo.
+// `idPrefix` evita IDs de gradiente repetidos quando a mesma arte aparece duas vezes.
+import { campaignArt } from '../../lib/campaigns-data';
+interface Props { art: string; idPrefix: string }
+const { art, idPrefix } = Astro.props;
+const style = campaignArt[art] ?? campaignArt.cinto;
+const gradient = `${idPrefix}-${art}`;
+---
+{art === 'mega' ? (
+  <svg class="sos-art" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#090d16" /><stop offset="65%" stop-color="#171923" /><stop offset="100%" stop-color="#431407" />
+      </linearGradient>
+    </defs>
+    <rect width="400" height="300" fill={`url(#${gradient})`} />
+    <line x1="-20" y1="215" x2="420" y2="115" stroke="#f97316" stroke-width="14" opacity="0.7" />
+    <line x1="-20" y1="238" x2="420" y2="138" stroke="#ffcc00" stroke-width="3" stroke-dasharray="14 10" />
+    <circle cx="200" cy="170" r="68" fill="#111827" stroke="#374151" stroke-width="14" />
+    <circle cx="200" cy="170" r="46" fill="#7f1d1d" stroke="#ffcc00" stroke-width="3" stroke-dasharray="8 5" />
+    <circle cx="200" cy="170" r="16" fill="#ffcc00" />
+    <line x1="162" y1="170" x2="238" y2="170" stroke="#ffcc00" stroke-width="2.5" />
+    <line x1="200" y1="132" x2="200" y2="208" stroke="#ffcc00" stroke-width="2.5" />
+    <g transform="translate(105, 198) rotate(-14)">
+      <rect width="28" height="28" rx="5" fill="#ffffff" />
+      <circle cx="8" cy="8" r="2.5" fill="#0f172a" /><circle cx="20" cy="20" r="2.5" fill="#0f172a" /><circle cx="14" cy="14" r="2.5" fill="#0f172a" />
+    </g>
+    <g transform="translate(268, 108) rotate(18)">
+      <rect width="26" height="26" rx="5" fill="#ffffff" />
+      <circle cx="8" cy="8" r="2.3" fill="#0f172a" /><circle cx="18" cy="8" r="2.3" fill="#0f172a" /><circle cx="8" cy="18" r="2.3" fill="#0f172a" /><circle cx="18" cy="18" r="2.3" fill="#0f172a" />
+    </g>
+    <text x="200" y="42" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="900">QUER APOSTAR SUA VIDA?</text>
+    <text x="200" y="64" text-anchor="middle" fill="#ffcc00" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="800">8 MIL VEZES MAIS CHANCES DE MORRER NO TRÂNSITO</text>
+    <rect x="0" y="262" width="400" height="38" fill="#ffcc00" />
+    <text x="200" y="286" text-anchor="middle" fill="#002e8c" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="900" font-style="italic">SOS ESTRADAS  •  ESTRADAS.com.br</text>
+  </svg>
+) : (
+  <svg class="sos-art" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color={style.c1} /><stop offset="100%" stop-color={style.c2} />
+      </linearGradient>
+    </defs>
+    <rect width="360" height="200" fill={`url(#${gradient})`} />
+    <polygon points="135,105 225,105 335,200 25,200" fill="#020617" opacity="0.52" />
+    <line x1="180" y1="110" x2="180" y2="200" stroke={style.accent} stroke-width="4" stroke-dasharray="12 10" />
+    <circle cx="180" cy="76" r="34" fill="rgba(255,255,255,0.13)" />
+    <text x="180" y="88" text-anchor="middle" font-size="32">{style.icon}</text>
+    <rect x="60" y="160" width="240" height="24" rx="5" fill="rgba(0,0,0,0.58)" />
+    <text x="180" y="176" text-anchor="middle" fill={style.accent} font-family="Inter, Arial, sans-serif" font-size="11" font-weight="900" letter-spacing="0.6">{style.label}</text>
+  </svg>
+)}

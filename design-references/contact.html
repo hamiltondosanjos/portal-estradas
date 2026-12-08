@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fale Conosco — Estradas.com.br</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (IDENTIDADE OFICIAL ESTRADAS.COM.BR)             */
+    /* ===================================================================== */
+    :root {
+      --blue: #002e8c;
+      --blue-hover: #001f60;
+      --blue-dark: #00184d;
+      --blue-soft: #eef3fc;
+      --blue-border: #d6e2f8;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sec: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 46, 140, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.mobile-preview-bg {
+      background-color: #0b1120;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR FIXA DE APRESENTAÇÃO (MODO RODOLFO)                 */
+    /* ===================================================================== */
+    .pres-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .pres-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vp-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .vp-btn:hover { color: #ffffff; }
+
+    .vp-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. VIEWPORT SHELL (DESKTOP vs MOLDURA SMARTPHONE 390PX)               */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 52px);
+      background: var(--bg-page);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar { display: none; }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 790px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #020617;
+      border-radius: 42px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .notch-pill {
+      background: #020617;
+      color: var(--yellow);
+      padding: 2px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (6 BADGES NUMERADOS EXPLICATIVOS)                      */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.48;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note { display: flex; }
+
+    .ux-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. BOTÕES LIMPOS (AMARELO SEM BORDA AZUL)                             */
+    /* ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Botão amarelo limpo: texto #002e8c e SEM borda azul */
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 46, 140, 0.14);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 6. CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                               */
+    /* ===================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header-top {
+      background: var(--blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 13px 0;
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .site-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-sec);
+      padding: 14px 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 7. FAIXA DE ALERTA DE EMERGÊNCIA                                      */
+    /* ===================================================================== */
+    .main-body {
+      padding: 18px 0 56px 0;
+    }
+
+    .emergency-strip {
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .em-text {
+      font-size: 13px;
+      color: #7f1d1d;
+      line-height: 1.45;
+      max-width: 640px;
+    }
+
+    .em-text strong {
+      color: var(--red);
+    }
+
+    .em-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .em-btn {
+      border: 1px solid #fca5a5;
+      background: #ffffff;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .em-btn:hover {
+      background: var(--red);
+      color: #ffffff;
+      border-color: var(--red);
+    }
+
+    /* ===================================================================== */
+    /* 8. HERO INSTITUCIONAL LIMPO                                           */
+    /* ===================================================================== */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a:hover { color: var(--blue); text-decoration: underline; }
+    .breadcrumb .current { color: var(--blue); font-weight: 700; }
+
+    .hero-clean {
+      margin-bottom: 26px;
+    }
+
+    .hero-h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--text-sec);
+      max-width: 780px;
+    }
+
+    /* ===================================================================== */
+    /* 9. LAYOUT PRINCIPAL EM 2 COLUNAS                                      */
+    /* ===================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    /* Passo 1: Seletor Visual de Assunto em Cards Clicáveis */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .subject-card {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .subject-card:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .subject-card.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 2px rgba(0, 46, 140, 0.14);
+    }
+
+    .subject-card.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .subj-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .subj-check {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 10px;
+      font-weight: 900;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .subject-card.active .subj-check {
+      display: inline-flex;
+    }
+
+    .subj-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Banner Contextual Dinâmico */
+    .context-banner {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--blue);
+      line-height: 1.45;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .context-banner.warn {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+      border-left-color: var(--amber);
+      color: #78350f;
+    }
+
+    .tip-link-card {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+
+    /* Passo 2: Campos do Formulário */
+    .form-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .char-counter {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 46, 140, 0.1);
+    }
+
+    .form-control.invalid {
+      border-color: var(--red);
+      background: #fff5f5;
+    }
+
+    .form-control.valid {
+      border-color: var(--green);
+    }
+
+    .field-feedback {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .field-feedback.error {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fca5a5;
+    }
+
+    .field-feedback.ok {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #86efac;
+    }
+
+    .extra-fields-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 14px 2px 14px;
+      margin-bottom: 14px;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    .extra-fields-box.visible { display: block; }
+
+    /* Widget Simulado Cloudflare Turnstile */
+    .turnstile-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .turnstile-box:hover {
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .turnstile-box.verified {
+      border-color: #86efac;
+      background: #f0fdf4;
+      cursor: default;
+    }
+
+    .ts-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ts-checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      transition: all 0.2s;
+    }
+
+    .turnstile-box.verified .ts-checkbox {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .ts-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #cbd5e1;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .ts-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ts-brand {
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .ts-brand-name {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-sec);
+      letter-spacing: 0.04em;
+    }
+
+    .ts-brand-sub {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    /* Card de Sucesso Pós-Envio */
+    .success-panel {
+      display: none;
+      text-align: center;
+      padding: 24px 14px;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .success-panel.visible { display: block; }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px auto;
+    }
+
+    .protocol-pill {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin: 10px 0 14px 0;
+    }
+
+    /* ===================================================================== */
+    /* 10. COLUNA DIREITA: CANAIS DIRETOS, FAQ & REDES                       */
+    /* ===================================================================== */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .channels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .channel-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ch-area {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .ch-email {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--blue);
+      word-break: break-all;
+    }
+
+    /* FAQ em Acordeão */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 13px 14px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .faq-btn:hover { background: var(--blue-soft); }
+
+    .faq-chevron {
+      font-weight: 900;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-body {
+      display: none;
+      padding: 0 14px 13px 14px;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    .faq-item.open .faq-body { display: block; }
+
+    /* Redes Sociais e WhatsApp */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .social-pill {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .social-pill:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .social-pill.wa-full {
+      grid-column: 1 / -1;
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #16a34a;
+      font-weight: 800;
+    }
+
+    .social-pill.wa-full:hover {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    /* ===================================================================== */
+    /* 11. RODAPÉ OFICIAL & TOAST                                            */
+    /* ===================================================================== */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 4px solid var(--yellow);
+      padding: 24px 0;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 350px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--blue);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    /* ===================================================================== */
+    /* 12. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 920px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .subject-grid, .form-row-2 { grid-template-columns: 1fr; }
+      .panel-card { padding: 20px 16px; }
+      .hero-h1 { font-size: 26px; }
+    }
+
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-h1 { font-size: 25px; }
+    #viewport-shell.mobile-frame .contact-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .subject-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .form-row-2 { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .panel-card { padding: 18px 15px; }
+    #viewport-shell.mobile-frame .em-btns { width: 100%; }
+    #viewport-shell.mobile-frame .em-btn { flex: 1; justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE APRESENTAÇÃO FIXA NO TOPO (MODO RODOLFO)                     -->
+  <!-- ===================================================================== -->
+  <div class="pres-bar">
+    <div class="pres-inner">
+      <div class="pres-left">
+        <span class="pres-pill">Protótipo UX</span>
+        <span class="pres-title">Protótipo UX — Fale Conosco | Estradas.com.br</span>
+      </div>
+      <div class="pres-controls">
+        <div class="vp-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX (6)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA SMARTPHONE 390PX)                 -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <div class="mobile-status-bar">
+      <span>00:17</span>
+      <span class="notch-pill">Estradas.com.br</span>
+      <span>🔋 97%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                                -->
+    <!-- =================================================================== -->
+    <header>
+      <div class="site-header-top">
+        <div class="container">
+          <div class="header-top-inner">
+            <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+              <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+                <g transform="skewX(-12) translate(16, 0)">
+                  <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+                </g>
+                <text x="27" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+                <g transform="translate(56, 7)">
+                  <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                  <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+                </g>
+                <text x="98" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+                <text x="256" y="54" fill="#ffcc00" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+              </svg>
+              <span class="logo-slogan">O portal de rodovias do Brasil</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav-bar" aria-label="Menu principal">
+        <div class="container">
+          <div class="nav-links">
+            <a href="#" onclick="event.preventDefault()">HOME</a>
+            <a href="#" onclick="event.preventDefault()">NOTÍCIAS</a>
+            <a href="#" onclick="event.preventDefault()">INFORMAÇÕES DAS ESTRADAS</a>
+            <a href="#" onclick="event.preventDefault()">PEDÁGIOS</a>
+            <a href="#" onclick="event.preventDefault()">SOS ESTRADAS</a>
+            <a href="#" class="active" onclick="event.preventDefault()">FALE CONOSCO</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CORPO PRINCIPAL                                                     -->
+    <!-- =================================================================== -->
+    <main class="main-body">
+      <div class="container">
+
+        <!-- ================================================================= -->
+        <!-- 1. FAIXA DE ALERTA DE EMERGÊNCIA (NOTA UX #1)                     -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 1</span>
+          <div><strong>Triagem de Emergência no Topo:</strong> Evita que motoristas em apuros na rodovia percam tempo preenchendo formulário achando que o portal faz resgate, oferecendo acesso em 1 clique para PRF, SAMU e Bombeiros.</div>
+        </div>
+
+        <section class="emergency-strip" aria-label="Aviso de emergência">
+          <div class="em-text">
+            <strong>🚨 Está em uma emergência na rodovia agora?</strong> O Estradas.com.br é um portal de notícias e não realiza resgates. Acione imediatamente o socorro oficial:
+          </div>
+          <div class="em-btns">
+            <button type="button" class="em-btn" onclick="callEmergency('191', 'Polícia Rodoviária Federal (PRF)')">🚔 PRF 191</button>
+            <button type="button" class="em-btn" onclick="callEmergency('192', 'SAMU')">🚑 SAMU 192</button>
+            <button type="button" class="em-btn" onclick="callEmergency('193', 'Corpo de Bombeiros')">🚒 Bombeiros 193</button>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. HERO INSTITUCIONAL LIMPO (NOTA UX #2)                          -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 2</span>
+          <div><strong>Hero Institucional Limpo:</strong> Preserva a essência institucional da página atual (ligação com entidades de vítimas e prioridade à vida) com hierarquia tipográfica clara e sem poluição visual.</div>
+        </div>
+
+        <section class="hero-clean">
+          <div class="breadcrumb">
+            <a href="#" onclick="event.preventDefault()">Início</a>
+            <span>›</span>
+            <span class="current">Fale Conosco</span>
+          </div>
+          <h1 class="hero-h1">Fale Conosco</h1>
+          <p class="hero-lead">
+            O Estradas.com.br é ligado a entidades de vítimas. A preservação da vida é nossa prioridade. Escolha o assunto abaixo para falarmos mais rápido.
+          </p>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. LAYOUT EM 2 COLUNAS (FORMULÁRIO INTELIGENTE + AUTOATENDIMENTO) -->
+        <!-- ================================================================= -->
+        <div class="contact-grid">
+
+          <!-- COLUNA ESQUERDA: FORMULÁRIO INTELIGENTE COM TRIAGEM -->
+          <div>
+            <div class="ux-note">
+              <span class="ux-badge">UX 3</span>
+              <div><strong>Triagem Visual por Assunto:</strong> Substitui os antigos checkboxes genéricos ("Marketing" e "Redação") por 5 cards clicáveis que direcionam a mensagem ao setor certo e adaptam os campos automaticamente.</div>
+            </div>
+
+            <div class="panel-card">
+              <div id="form-wrapper">
+                <!-- Passo 1 -->
+                <div class="step-header">
+                  <span class="step-badge">1</span>
+                  <h2 class="step-title">Sobre o que você quer falar?</h2>
+                </div>
+
+                <div id="subject-grid" class="subject-grid" role="radiogroup" aria-label="Assunto do contato">
+                  <!-- Renderizado via JS -->
+                </div>
+
+                <!-- Banner Contextual Dinâmico -->
+                <div id="context-banner" class="context-banner">
+                  <!-- Atualizado via JS -->
+                </div>
+
+                <div class="form-divider"></div>
+
+                <!-- Nota UX #4 -->
+                <div class="ux-note">
+                  <span class="ux-badge">UX 4</span>
+                  <div><strong>Campos Inteligentes + Cloudflare + Protocolo:</strong> Valida e-mail corporativo para o SIPE em tempo real, inclui contador de caracteres, verificação interativa Cloudflare e gera número de protocolo no envio.</div>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="step-header">
+                  <span class="step-badge">2</span>
+                  <h2 class="step-title">Seus dados e mensagem</h2>
+                </div>
+
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="f-name" class="form-label">Nome Completo *</label>
+                      <input id="f-name" type="text" class="form-control" placeholder="Ex.: Carlos Eduardo" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="f-phone" class="form-label">Telefone / WhatsApp <span style="font-weight:500;color:var(--text-muted);">(opcional)</span></label>
+                      <input id="f-phone" type="tel" class="form-control" placeholder="(11) 99999-9999" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="f-email" class="form-label">E-mail *</label>
+                    <input
+                      id="f-email"
+                      type="email"
+                      class="form-control"
+                      placeholder="seuemail@exemplo.com.br"
+                      oninput="validateEmailField()"
+                      required
+                    />
+                    <div id="email-feedback" class="field-feedback"></div>
+                  </div>
+
+                  <!-- Campos Extras Dinâmicos (Apenas para Redação / Pauta) -->
+                  <div id="redacao-extra-fields" class="extra-fields-box visible">
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="f-road" class="form-label">Rodovia / Trecho <span style="font-weight:500;color:var(--text-muted);">(opcional)</span></label>
+                        <input id="f-road" type="text" class="form-control" placeholder="Ex: BR-116, km 320" />
+                      </div>
+                      <div class="form-group">
+                        <label for="f-city" class="form-label">Cidade / UF <span style="font-weight:500;color:var(--text-muted);">(opcional)</span></label>
+                        <input id="f-city" type="text" class="form-control" placeholder="Ex: Miracatu / SP" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="f-message" class="form-label">
+                      <span>Mensagem *</span>
+                      <span id="char-counter" class="char-counter">0/1000</span>
+                    </label>
+                    <textarea
+                      id="f-message"
+                      rows="4"
+                      maxlength="1000"
+                      class="form-control"
+                      placeholder="Escreva sua mensagem, sugestão de pauta, dúvida ou solicitação..."
+                      oninput="updateCharCount(this.value)"
+                      required
+                      style="resize: vertical;"
+                    ></textarea>
+                  </div>
+
+                  <!-- Widget Interativo Simulado Cloudflare Turnstile -->
+                  <div id="turnstile-box" class="turnstile-box" onclick="verifyTurnstile()" role="checkbox" aria-checked="false" tabindex="0">
+                    <div class="ts-left">
+                      <div id="ts-checkbox" class="ts-checkbox"></div>
+                      <span id="ts-label" class="ts-label">Verificar que você é humano</span>
+                    </div>
+                    <div class="ts-brand">
+                      <div class="ts-brand-name">CLOUDFLARE</div>
+                      <div class="ts-brand-sub">Privacidade • Termos</div>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    ✉️ Enviar Mensagem
+                  </button>
+                </form>
+              </div>
+
+              <!-- Card de Confirmação com Protocolo -->
+              <div id="success-panel" class="success-panel">
+                <div class="success-icon">✓</div>
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--blue);">Mensagem enviada com sucesso!</h3>
+                <div id="protocol-code" class="protocol-pill">#EST-2026-8492</div>
+                <p id="success-summary" style="font-size: 14px; color: var(--text-sec); max-width: 440px; margin: 0 auto 20px auto;"></p>
+                <button type="button" class="btn btn-outline btn-sm" onclick="resetContactForm()">
+                  Enviar outra mensagem
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUNA DIREITA: CENTRAL DE CANAIS & AUTOATENDIMENTO -->
+          <aside class="right-stack">
+            <!-- Nota UX #5 -->
+            <div class="ux-note" style="margin-bottom: 0;">
+              <span class="ux-badge">UX 5</span>
+              <div><strong>Fim da Imagem Estática Gigante:</strong> Substitui o antigo banner decorativo da direita por canais diretos copiáveis em 1 clique e redes sociais, gerando utilidade real e carregamento instantâneo.</div>
+            </div>
+
+            <!-- Card 1: Canais Diretos -->
+            <div class="panel-card">
+              <h3 class="side-title">📬 Canais Diretos por Área</h3>
+              <div class="channels-list">
+                <div class="channel-row">
+                  <div>
+                    <div class="ch-area">Redação &amp; Pautas</div>
+                    <div class="ch-email">redacao@estradas.com.br</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyEmail('redacao@estradas.com.br', this)">Copiar</button>
+                </div>
+
+                <div class="channel-row">
+                  <div>
+                    <div class="ch-area">Pedágios &amp; SIPE</div>
+                    <div class="ch-email">pedagios@estradas.com.br</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyEmail('pedagios@estradas.com.br', this)">Copiar</button>
+                </div>
+
+                <div class="channel-row">
+                  <div>
+                    <div class="ch-area">Comercial &amp; Mídia</div>
+                    <div class="ch-email">comercial@estradas.com.br</div>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyEmail('comercial@estradas.com.br', this)">Copiar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nota UX #6 -->
+            <div class="ux-note" style="margin-bottom: 0;">
+              <span class="ux-badge">UX 6</span>
+              <div><strong>FAQ de Autoatendimento:</strong> Responde de imediato às 4 dúvidas mais frequentes (como multas, uso de campanhas e SIPE), reduzindo mensagens repetitivas na caixa de entrada da equipe.</div>
+            </div>
+
+            <!-- Card 2: FAQ em Acordeão -->
+            <div class="panel-card">
+              <h3 class="side-title">❓ Antes de enviar, veja se já respondemos</h3>
+              <div class="faq-list">
+                <div class="faq-item open">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>O Estradas.com.br aplica ou recorre de multas de trânsito?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    Não. Somos um portal independente de notícias e segurança viária. Recursos de multas devem ser feitos diretamente no órgão autuador (PRF, DER, DNIT ou Detran) ou via Carteira Digital de Trânsito (CDT).
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Como posso usar o material das campanhas do SOS Estradas na minha empresa?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    O uso é 100% gratuito. Na seção de Campanhas do SOS Estradas você baixa as peças prontas ou na versão com espaço reservado para aplicar a logomarca da sua empresa ou entidade.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Como consultar valores de pedágio ou assinar o SIPE?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    Empresas e transportadoras podem assinar o SIPE (Sistema de Informações sobre Pedágios) selecionando o card "Pedágios / SIPE" ao lado com um e-mail corporativo oficial.
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+                    <span>Como anunciar no portal ou solicitar o Mídia Kit?</span>
+                    <span class="faq-chevron">▾</span>
+                  </button>
+                  <div class="faq-body">
+                    Selecione o assunto "Marketing / Anuncie" no formulário ao lado ou escreva diretamente para <strong>comercial@estradas.com.br</strong> para receber nosso Mídia Kit atualizado.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Acompanhe e Participe -->
+            <div class="panel-card">
+              <h3 class="side-title">📲 Acompanhe e participe</h3>
+              <div class="social-grid">
+                <button type="button" class="social-pill wa-full" onclick="showToast('Abrindo Canal Oficial de Alertas do Estradas no WhatsApp!')">
+                  💬 WhatsApp de Alertas das Rodovias
+                </button>
+                <button type="button" class="social-pill" onclick="showToast('Abrindo canal SOS Estradas no YouTube')">▶ YouTube</button>
+                <button type="button" class="social-pill" onclick="showToast('Abrindo perfil @Estradas no Instagram')">📷 Instagram</button>
+                <button type="button" class="social-pill" onclick="showToast('Abrindo perfil oficial no X')">𝕏 Twitter / X</button>
+                <button type="button" class="social-pill" onclick="showToast('Abrindo página oficial no Facebook')">f Facebook</button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé Oficial em #0f172a -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>© Todos os direitos reservados | <strong>Estradas.com.br</strong> 2026</span>
+          <span>O portal de rodovias do Brasil • Fale Conosco</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS DE TRIAGEM POR ASSUNTO
+    // -----------------------------------------------------------------------
+    const subjects = [
+      {
+        id: 'redacao',
+        title: '📰 Redação / Pauta',
+        desc: 'Sugestões, correções e relatos de rodovias',
+        dept: 'Redação Estradas (redacao@estradas.com.br)',
+        sla: 'em até 24h úteis',
+        bannerType: 'info',
+        bannerHtml: '<strong>Destino: Redação Estradas</strong> • Prazo médio de resposta: <strong>até 24h úteis</strong>. Se for relato de obra ou interdição, informe a rodovia e o km abaixo.'
+      },
+      {
+        id: 'sipe',
+        title: '💰 Pedágios / SIPE',
+        desc: 'Assinatura corporativa de planilhas',
+        dept: 'Comercial SIPE (pedagios@estradas.com.br)',
+        sla: 'em até 1 dia útil',
+        bannerType: 'warn',
+        bannerHtml: '<strong>⚠️ Atendimento Exclusivo Corporativo (SIPE):</strong> Para consultas sobre assinatura de planilhas de pedágio, utilize obrigatoriamente um <strong>e-mail corporativo</strong> (não respondemos @gmail, @hotmail, @yahoo ou @outlook).'
+      },
+      {
+        id: 'marketing',
+        title: '📢 Marketing / Anuncie',
+        desc: 'Publicidade e parcerias comerciais',
+        dept: 'Comercial & Mídia (comercial@estradas.com.br)',
+        sla: 'em até 1 dia útil',
+        bannerType: 'info',
+        bannerHtml: '<strong>Destino: Comercial &amp; Mídia</strong> • Prazo médio de resposta: <strong>até 1 dia útil</strong>. Envie sua demanda para receber o Mídia Kit e formatos disponíveis.'
+      },
+      {
+        id: 'duvida',
+        title: '❓ Dúvida de Trânsito',
+        desc: 'Pergunte a Quem Entende',
+        dept: 'Equipe Técnica — Pergunte a Quem Entende',
+        sla: 'conforme curadoria editorial',
+        bannerType: 'info',
+        bannerHtml: `<strong>Destino: Especialistas do Portal</strong> • Sua dúvida pode virar pauta respondida por nossos especialistas.
+          <div class="tip-link-card">
+            <span>💡 Já conferiu se sua dúvida foi respondida?</span>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="showToast('Abrindo seção Pergunte a Quem Entende...')">Ver Pergunte a Quem Entende →</button>
+          </div>`
+      },
+      {
+        id: 'sos',
+        title: '❤️ SOS Estradas',
+        desc: 'Campanhas e entidades de vítimas',
+        dept: 'Coordenação SOS Estradas',
+        sla: 'em até 24h úteis',
+        bannerType: 'info',
+        bannerHtml: '<strong>Destino: Coordenação SOS Estradas</strong> • Prazo médio de resposta: <strong>até 24h úteis</strong>. Canal dedicado a campanhas gratuitas, estudos e apoio a entidades de vítimas.',
+        spanFull: true
+      }
+    ];
+
+    const blockedFreeDomains = [
+      'gmail.com', 'hotmail.com', 'outlook.com', 'live.com',
+      'yahoo.com', 'yahoo.com.br', 'uol.com.br', 'bol.com.br',
+      'terra.com.br', 'icloud.com', 'globo.com'
+    ];
+
+    let activeSubjectId = 'redacao';
+    let turnstileState = 'idle'; // 'idle' | 'loading' | 'verified'
+
+    // -----------------------------------------------------------------------
+    // 2. BARRA SUPERIOR (DESKTOP / CELULAR 390PX E NOTAS DE UX)
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        document.body.classList.add('mobile-preview-bg');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        document.body.classList.remove('mobile-preview-bg');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX ativadas na página' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. SELETOR DE ASSUNTO E ADAPTAÇÃO DINÂMICA DO FORMULÁRIO
+    // -----------------------------------------------------------------------
+    function renderSubjects() {
+      const grid = document.getElementById('subject-grid');
+      grid.innerHTML = subjects.map((s) => `
+        <button
+          type="button"
+          class="subject-card ${activeSubjectId === s.id ? 'active' : ''} ${s.spanFull ? 'span-2' : ''}"
+          onclick="selectSubject('${s.id}')"
+        >
+          <span class="subj-title">
+            <span>${s.title}</span>
+            <span class="subj-check">✓</span>
+          </span>
+          <span class="subj-desc">${s.desc}</span>
+        </button>
+      `).join('');
+
+      updateContextualUI();
+    }
+
+    function selectSubject(id) {
+      activeSubjectId = id;
+      renderSubjects();
+      validateEmailField();
+    }
+
+    function updateContextualUI() {
+      const s = subjects.find((x) => x.id === activeSubjectId);
+      const banner = document.getElementById('context-banner');
+      banner.className = `context-banner ${s.bannerType === 'warn' ? 'warn' : ''}`;
+      banner.innerHTML = s.bannerHtml;
+
+      const extraRedacao = document.getElementById('redacao-extra-fields');
+      extraRedacao.classList.toggle('visible', activeSubjectId === 'redacao');
+
+      const emailInput = document.getElementById('f-email');
+      emailInput.placeholder = activeSubjectId === 'sipe'
+        ? 'nome@suaempresa.com.br (e-mail corporativo)'
+        : 'seuemail@exemplo.com.br';
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. VALIDAÇÃO DE E-MAIL (INCLUINDO REGRA CORPORATIVA DO SIPE)
+    // -----------------------------------------------------------------------
+    function validateEmailField() {
+      const input = document.getElementById('f-email');
+      const fb = document.getElementById('email-feedback');
+      const val = input.value.trim().toLowerCase();
+
+      if (!val) {
+        input.classList.remove('invalid', 'valid');
+        fb.className = 'field-feedback';
+        fb.textContent = '';
+        return false;
+      }
+
+      const parts = val.split('@');
+      if (parts.length !== 2 || !parts[1].includes('.')) {
+        input.classList.add('invalid');
+        input.classList.remove('valid');
+        fb.className = 'field-feedback error';
+        fb.textContent = 'Digite um endereço de e-mail válido.';
+        return false;
+      }
+
+      const domain = parts[1];
+      if (activeSubjectId === 'sipe' && blockedFreeDomains.includes(domain)) {
+        input.classList.add('invalid');
+        input.classList.remove('valid');
+        fb.className = 'field-feedback error';
+        fb.textContent = `O domínio "@${domain}" é pessoal/gratuito. Para Pedágios / SIPE, informe um e-mail corporativo (ex: comercial@transportadora.com.br).`;
+        return false;
+      }
+
+      input.classList.remove('invalid');
+      input.classList.add('valid');
+      if (activeSubjectId === 'sipe') {
+        fb.className = 'field-feedback ok';
+        fb.textContent = `✓ Domínio corporativo "@${domain}" validado para atendimento SIPE.`;
+      } else {
+        fb.className = 'field-feedback';
+        fb.textContent = '';
+      }
+      return true;
+    }
+
+    function updateCharCount(val) {
+      document.getElementById('char-counter').textContent = `${val.length}/1000`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. WIDGET SIMULADO CLOUDFLARE TURNSTILE & ENVIO COM PROTOCOLO
+    // -----------------------------------------------------------------------
+    function verifyTurnstile() {
+      if (turnstileState !== 'idle') return;
+      turnstileState = 'loading';
+      const box = document.getElementById('turnstile-box');
+      const cb = document.getElementById('ts-checkbox');
+      const lbl = document.getElementById('ts-label');
+
+      cb.innerHTML = '<div class="ts-spinner"></div>';
+      lbl.textContent = 'Verificando...';
+
+      setTimeout(() => {
+        turnstileState = 'verified';
+        box.classList.add('verified');
+        box.setAttribute('aria-checked', 'true');
+        cb.innerHTML = '✓';
+        lbl.textContent = '✅ Verificado — Cloudflare';
+      }, 650);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const emailOk = validateEmailField();
+      const msg = document.getElementById('f-message').value.trim();
+
+      if (!name) {
+        showToast('Por favor, informe seu nome completo.');
+        document.getElementById('f-name').focus();
+        return;
+      }
+
+      if (!emailOk) {
+        showToast('Verifique o campo de e-mail antes de enviar.');
+        document.getElementById('f-email').focus();
+        return;
+      }
+
+      if (!msg) {
+        showToast('Escreva sua mensagem antes de enviar.');
+        document.getElementById('f-message').focus();
+        return;
+      }
+
+      if (turnstileState !== 'verified') {
+        showToast('Clique na caixa "Verificar que você é humano" antes de enviar.');
+        return;
+      }
+
+      const subj = subjects.find((x) => x.id === activeSubjectId);
+      const protocol = `#EST-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('form-wrapper').style.display = 'none';
+      document.getElementById('protocol-code').textContent = protocol;
+      document.getElementById('success-summary').innerHTML =
+        `Obrigado, <strong>${escapeHtml(name)}</strong>! Sua mensagem foi encaminhada para <strong>${subj.dept}</strong> (previsão de retorno: ${subj.sla}).`;
+      document.getElementById('success-panel').classList.add('visible');
+      showToast(`Mensagem enviada! Protocolo ${protocol}`);
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      updateCharCount('');
+      document.getElementById('f-email').classList.remove('valid', 'invalid');
+      document.getElementById('email-feedback').className = 'field-feedback';
+
+      // Reset Turnstile
+      turnstileState = 'idle';
+      const box = document.getElementById('turnstile-box');
+      box.classList.remove('verified');
+      box.setAttribute('aria-checked', 'false');
+      document.getElementById('ts-checkbox').innerHTML = '';
+      document.getElementById('ts-label').textContent = 'Verificar que você é humano';
+
+      document.getElementById('success-panel').classList.remove('visible');
+      document.getElementById('form-wrapper').style.display = 'block';
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CANAIS DIRETOS, EMERGÊNCIA, FAQ E TOAST
+    // -----------------------------------------------------------------------
+    function callEmergency(num, label) {
+      copyToClipboard(num);
+      showToast(`Emergência ${label} (${num}) copiado! Ligue imediatamente do seu celular.`);
+    }
+
+    function copyEmail(email, btnEl) {
+      copyToClipboard(email);
+      const original = btnEl.textContent;
+      btnEl.textContent = '✓ Copiado';
+      showToast(`E-mail ${email} copiado!`);
+      setTimeout(() => { btnEl.textContent = original; }, 2000);
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {}
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubjects();
+    });
+  </script>
+</body>
+</html>

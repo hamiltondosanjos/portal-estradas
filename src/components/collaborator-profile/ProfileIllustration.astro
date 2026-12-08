@@ -1,0 +1,6 @@
+---
+interface Props { theme?: string; book?: boolean; title?: string }
+const { theme = 'prf', book = false, title = '' } = Astro.props;
+const tones: Record<string,string> = {prf:'#001f60',victims:'#334155',toll:'#0c4a6e',bus:'#1e1b4b',safety:'#064e3b'};
+---
+{book ? <svg class="book-cover-svg" viewBox="0 0 80 110" aria-hidden="true"><rect width="80" height="110" rx="5" fill="#002e8c"/><rect width="9" height="110" fill="#00184d"/><path d="M16 16H64" stroke="#ffcc00" stroke-width="4"/><text x="16" y="35" fill="white" font-size="7">{title.slice(0,13)}</text><text x="16" y="46" fill="white" font-size="7">{title.slice(13,26)}</text><path d="M22 96L38 66H50L66 96Z" fill="#ffffff" opacity=".14"/><path d="M44 68V96" stroke="#ffcc00" stroke-dasharray="5 4"/></svg> : <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="220" fill={tones[theme] ?? tones.prf}/><circle cx="340" cy="48" r="70" fill="#ffcc00" opacity=".12"/><path d="M150 115H250L370 220H30Z" fill="#0f172a" opacity=".72"/><path d="M200 120V220" stroke="#ffcc00" stroke-width="5" stroke-dasharray="14 12"/><rect x="24" y="182" width="230" height="22" rx="4" fill="#001440"/><text x="34" y="197" fill="#ffcc00" font-size="10" font-weight="800">ESTRADAS · ANÁLISE EDITORIAL</text></svg>}

@@ -1,0 +1,12 @@
+---
+import type { ProfileArticle } from '../../lib/collaborator-profile';
+import Illustration from './ProfileIllustration.astro';
+import Icon from '../Icon.astro';
+interface Props { article: ProfileArticle; extra?: boolean }
+const {article:a,extra=false}=Astro.props;
+---
+<article class="article-card" data-profile-article={a.id} data-extra={extra ? '' : undefined} hidden={extra}>
+ <button class="card-thumb" data-article={a.id} aria-label={`Ler prévia: ${a.title}`} disabled><Illustration theme={a.theme}/><span class="card-cat">{a.category}</span></button>
+ <div class="card-body"><div><h3 class="card-title"><button data-article={a.id} disabled>{a.title}</button></h3><p class="card-meta">{a.date}{a.audio && ` · ${a.audio} de leitura estimada`}</p></div><div class="card-footer"><button class="audio-mini-btn" data-audio disabled><Icon name="play"/>Ouvir</button><button class="comment-mini-btn" data-comments={a.id} aria-label={`${a.comments} comentários de exemplo em ${a.title}`} disabled><Icon name="message"/>{a.comments}</button></div></div>
+</article>
+

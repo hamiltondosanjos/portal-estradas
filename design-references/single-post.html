@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estradas.com.br — Protótipo Interativo de Engajamento e Comentários</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#002e8c',
+              blueHover: '#001f60',
+              blueSoft: '#eef3fc',
+              yellow: '#ffcc00',
+              yellowHover: '#e6b800',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+    }
+
+    /* Transição suave para o modo Celular (Google Discover) */
+    #viewport-shell {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Moldura realista de Smartphone (390px) */
+    .mobile-frame {
+      width: 390px !important;
+      max-width: 100%;
+      margin: 24px auto 48px auto;
+      border: 12px solid #0b1630;
+      border-radius: 42px;
+      box-shadow: 0 25px 60px -15px rgba(0, 46, 140, 0.35), 0 0 0 2px #1e3a8a;
+      background-color: #f4f7fb;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Barra de status simulada do celular */
+    .mobile-status-bar {
+      display: none;
+    }
+    .mobile-frame .mobile-status-bar {
+      display: flex;
+    }
+
+    /* Ajustes internos quando simulando 390px em telas desktop */
+    .mobile-frame .desktop-nav {
+      display: none !important;
+    }
+    .mobile-frame .mobile-menu-btn {
+      display: inline-flex !important;
+    }
+    .mobile-frame .article-container {
+      padding-left: 14px !important;
+      padding-right: 14px !important;
+      padding-top: 18px !important;
+      padding-bottom: 24px !important;
+    }
+    .mobile-frame .article-card {
+      padding: 20px 16px !important;
+      border-radius: 16px !important;
+    }
+    .mobile-frame .article-title {
+      font-size: 1.45rem !important;
+      line-height: 1.25 !important;
+    }
+    .mobile-frame .article-subtitle {
+      font-size: 0.95rem !important;
+    }
+    .mobile-frame .meta-row {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+    }
+    .mobile-frame .sort-tabs {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+    .mobile-frame .header-logo-svg {
+      height: 36px !important;
+    }
+
+    /* Notas de UX (Modo Apresentação) */
+    .ux-note {
+      display: none;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    body.show-ux-notes .ux-note {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animação das barras da enquete */
+    .poll-bar-fill {
+      transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Destaque suave ao rolar para comentários */
+    .highlight-pulse {
+      animation: pulseRing 1.2s ease-out;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.65); }
+      70% { box-shadow: 0 0 0 12px rgba(255, 204, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+    }
+  </style>
+</head>
+<body class="bg-[#f4f7fb] text-slate-800 antialiased selection:bg-[#ffcc00] selection:text-[#002e8c]">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA SUPERIOR FIXA DE APRESENTAÇÃO (PARA ENVIO AO RODOLFO)        -->
+  <!-- ===================================================================== -->
+  <div class="sticky top-0 z-50 bg-[#001f60]/95 backdrop-blur-md border-b border-white/15 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-[#ffcc00] text-[#002e8c] shadow-sm">
+          Protótipo UX
+        </span>
+        <span class="text-xs sm:text-sm font-semibold text-white/95 hidden sm:inline">
+          Protótipo UX — Engajamento e Comentários | Estradas.com.br
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Alternador Desktop / Celular (Google Discover) -->
+        <div class="inline-flex items-center bg-[#002e8c] p-1 rounded-lg border border-white/20" role="group" aria-label="Modo de visualização">
+          <button
+            id="btn-view-desktop"
+            type="button"
+            onclick="setViewport('desktop')"
+            class="px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all bg-[#ffcc00] text-[#002e8c] shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+            Desktop
+          </button>
+          <button
+            id="btn-view-mobile"
+            type="button"
+            onclick="setViewport('mobile')"
+            class="px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all text-white/80 hover:text-white"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+            Celular (Google Discover)
+          </button>
+        </div>
+
+        <!-- Botão Toggle Notas de UX -->
+        <button
+          id="btn-toggle-ux"
+          type="button"
+          onclick="toggleUxNotes()"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold border border-white/25 bg-[#002e8c] text-white hover:border-[#ffcc00] hover:text-[#ffcc00] transition-all flex items-center gap-1.5"
+        >
+          <span id="ux-dot" class="w-2 h-2 rounded-full bg-white/50 transition-colors"></span>
+          <span>Mostrar Notas de UX</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback (Substitui alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA DE SMARTPHONE 390PX)              -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell" class="w-full min-h-screen">
+
+    <!-- Barra de Status Simulada do Celular (Google Discover) -->
+    <div class="mobile-status-bar bg-[#001f60] text-white px-5 pt-2.5 pb-2 items-center justify-between text-[11px] font-semibold">
+      <span>13:41</span>
+      <div class="w-24 h-4 bg-black/35 rounded-full flex items-center justify-center">
+        <span class="text-[9px] text-[#ffcc00] font-bold tracking-tight">Discover • 5G</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21L15.6 16.2C14.6 15.45 13.35 15 12 15C10.65 15 9.4 15.45 8.4 16.2L12 21ZM12 3C7.95 3 4.21 4.34 1.2 6.6L3 9C5.5 7.12 8.62 6 12 6C15.38 6 18.5 7.12 21 9L22.8 6.6C19.79 4.34 16.05 3 12 3ZM12 9C9.3 9 6.81 9.89 4.8 11.4L6.6 13.8C8.1 12.67 9.97 12 12 12C14.03 12 15.9 12.67 17.4 13.8L19.2 11.4C17.19 9.89 14.7 9 12 9Z"/></svg>
+        <div class="w-5 h-2.5 border border-white/70 rounded-sm p-0.5 flex items-center">
+          <div class="w-3.5 h-full bg-[#ffcc00] rounded-[1px]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CABEÇALHO DO PORTAL ESTRADAS.COM.BR COM LOGOTIPO OFICIAL EM SVG     -->
+    <!-- =================================================================== -->
+    <header class="bg-[#002e8c] text-white border-b-4 border-[#ffcc00] shadow-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+        <!-- Logotipo Fiel em SVG inspirado na logomarca oficial do Estradas.com.br -->
+        <a href="#" onclick="event.preventDefault(); showToast('Portal Estradas.com.br — Identidade Oficial #002e8c / #ffcc00');" class="flex items-center shrink-0 group focus:outline-none" aria-label="Estradas.com.br">
+          <svg class="header-logo-svg h-10 sm:h-11 w-auto transition-transform group-hover:scale-[1.02]" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logomarca Estradas.com.br">
+            <!-- Retângulo azul #002e8c inclinado (skewX) com borda fina amarela #ffcc00 -->
+            <g transform="skewX(-12) translate(16, 0)">
+              <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+            </g>
+
+            <!-- Letra "E" em branco itálico bold -->
+            <text x="27" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+
+            <!-- Letra "S" estilizada em amarelo #ffcc00 lembrando pista/rodovia com faixa dividida -->
+            <g transform="translate(56, 7)">
+              <!-- Parte superior da curva da pista (S) -->
+              <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+              <!-- Parte inferior da curva da pista (S) com vão diagonal -->
+              <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+            </g>
+
+            <!-- Texto "TRADAS" em branco itálico bold -->
+            <text x="98" y="54" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+
+            <!-- Texto ".com.br" em amarelo #ffcc00 itálico bold -->
+            <text x="256" y="54" fill="#ffcc00" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+          </svg>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="desktop-nav hidden md:flex items-center gap-6 text-sm font-semibold text-white/90">
+          <a href="#" onclick="event.preventDefault()" class="hover:text-[#ffcc00] transition-colors">Rodovias</a>
+          <a href="#" onclick="event.preventDefault()" class="text-[#ffcc00]">Legislação</a>
+          <a href="#" onclick="event.preventDefault()" class="hover:text-[#ffcc00] transition-colors">Caminhoneiros</a>
+          <a href="#" onclick="event.preventDefault()" class="hover:text-[#ffcc00] transition-colors">Pedágios</a>
+          <a href="#" onclick="event.preventDefault()" class="hover:text-[#ffcc00] transition-colors">Segurança</a>
+        </nav>
+
+        <!-- Botão Menu Mobile -->
+        <button
+          type="button"
+          onclick="showToast('Menu: Rodovias • Legislação • Caminhoneiros • Pedágios • Segurança')"
+          class="mobile-menu-btn md:hidden inline-flex items-center justify-center p-2 rounded-lg text-white hover:text-[#ffcc00] hover:bg-[#001f60] transition-colors"
+          aria-label="Abrir menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 2. PÁGINA DE MATÉRIA REALISTA DO ESTRADAS.COM.BR                    -->
+    <!-- =================================================================== -->
+    <main class="article-container max-w-4xl mx-auto px-4 sm:px-6 py-8">
+      <article class="article-card bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-10">
+
+        <!-- Topo da Matéria -->
+        <div class="mb-6">
+          <!-- Breadcrumb / Editoria -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef3fc] border border-[#002e8c]/15 text-[#002e8c] text-xs font-extrabold uppercase tracking-wider mb-4">
+            <span class="w-2 h-2 rounded-full bg-[#ffcc00] ring-1 ring-[#002e8c]/20"></span>
+            LEGISLAÇÃO &amp; RODOVIAS
+          </div>
+
+          <!-- Título Jornalístico de Alto Impacto -->
+          <h1 class="article-title text-2xl sm:text-4xl font-extrabold text-[#002e8c] tracking-tight leading-tight mb-3">
+            Pedágio Free Flow avança em novas rodovias em 2026: veja como evitar multas por evasão
+          </h1>
+
+          <!-- Subtítulo -->
+          <p class="article-subtitle text-base sm:text-lg text-slate-600 leading-relaxed mb-5">
+            Com a ampliação dos pórticos sem cancela em corredores rodoviários do país, prazo de pagamento avulso e sinalização dos trechos geram dúvidas entre motoristas e caminhoneiros.
+          </p>
+
+          <!-- Linha de Assinatura + [Nota UX 1] Contador Clicável de Comentários -->
+          <div class="meta-row flex flex-wrap items-center justify-between gap-4 py-4 border-y border-slate-100">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold text-sm flex items-center justify-center shadow-sm">
+                RE
+              </div>
+              <div class="text-xs sm:text-sm">
+                <p class="font-bold text-[#002e8c]">Por Redação Estradas</p>
+                <p class="text-slate-500">Atualizado hoje às 10h15 • 3 min de leitura</p>
+              </div>
+            </div>
+
+            <!-- Contador Clicável no Topo -->
+            <div class="flex flex-col items-start sm:items-end gap-1.5">
+              <button
+                type="button"
+                onclick="scrollToComments()"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#eef3fc] hover:bg-[#002e8c] text-[#002e8c] hover:text-white border border-[#002e8c]/20 hover:border-[#002e8c] text-xs sm:text-sm font-bold transition-all shadow-sm active:scale-95"
+              >
+                <span>💬</span>
+                <span><strong id="top-comment-count">47</strong> comentários</span>
+                <span class="opacity-80">— Participe</span>
+              </button>
+
+              <!-- [Nota UX 1] -->
+              <div class="ux-note items-start gap-2 max-w-xs bg-[#ffcc00] border border-[#002e8c]/25 text-[#002e8c] text-[11px] leading-snug px-2.5 py-1.5 rounded-lg shadow-sm">
+                <span class="shrink-0 w-4 h-4 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold flex items-center justify-center text-[10px]">1</span>
+                <span><strong>Contador no Topo:</strong> Gera prova social imediata (estilo UOL/G1) e cria um atalho de 1 toque direto para o debate lá embaixo.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagem Ilustrativa em SVG Estilizada de Rodovia com Pórtico Free Flow -->
+        <figure class="mb-7">
+          <div class="w-full rounded-xl overflow-hidden border border-[#002e8c]/15 shadow-sm bg-[#001f60]">
+            <svg viewBox="0 0 800 390" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de pórtico de pedágio eletrônico Free Flow em rodovia brasileira">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#001f60" />
+                  <stop offset="55%" stop-color="#002e8c" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+                <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#ffcc00" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- Céu -->
+              <rect width="800" height="225" fill="url(#skyGrad)" />
+              <!-- Silhueta de montanhas -->
+              <path d="M0 225 L130 172 L270 205 L420 158 L585 202 L725 168 L800 192 L800 225 Z" fill="#001f60" opacity="0.6" />
+              <!-- Acostamento / Vegetação -->
+              <rect y="225" width="800" height="165" fill="#14532d" opacity="0.4" />
+              <!-- Pista da Rodovia -->
+              <polygon points="310,225 490,225 745,390 55,390" fill="url(#roadGrad)" />
+              <!-- Faixas laterais brancas -->
+              <line x1="315" y1="225" x2="80" y2="390" stroke="#ffffff" stroke-width="4" opacity="0.9" />
+              <line x1="485" y1="225" x2="720" y2="390" stroke="#ffffff" stroke-width="4" opacity="0.9" />
+              <!-- Faixa central pontilhada amarela #ffcc00 -->
+              <line x1="400" y1="230" x2="400" y2="390" stroke="#ffcc00" stroke-width="5" stroke-dasharray="18,15" />
+
+              <!-- Feixe de leitura do pórtico -->
+              <polygon points="260,152 540,152 620,305 180,305" fill="url(#beamGrad)" />
+
+              <!-- Estrutura do Pórtico Free Flow -->
+              <rect x="200" y="106" width="18" height="204" rx="3" fill="#cbd5e1" />
+              <rect x="582" y="106" width="18" height="204" rx="3" fill="#cbd5e1" />
+              <rect x="185" y="102" width="430" height="52" rx="6" fill="#001f60" stroke="#ffcc00" stroke-width="2.5" />
+              <rect x="210" y="112" width="380" height="32" rx="4" fill="#002e8c" />
+              <text x="400" y="133" text-anchor="middle" fill="#ffcc00" font-family="Inter, sans-serif" font-size="15.5" font-weight="800" letter-spacing="1.8">
+                FREE FLOW • PEDÁGIO SEM CANCELA
+              </text>
+
+              <!-- Câmeras / Sensores -->
+              <rect x="285" y="154" width="26" height="12" rx="2" fill="#e2e8f0" />
+              <circle cx="298" cy="160" r="3" fill="#22c55e" />
+              <rect x="387" y="154" width="26" height="12" rx="2" fill="#e2e8f0" />
+              <circle cx="400" cy="160" r="3" fill="#22c55e" />
+              <rect x="489" y="154" width="26" height="12" rx="2" fill="#e2e8f0" />
+              <circle cx="502" cy="160" r="3" fill="#22c55e" />
+
+              <!-- Veículos estilizados -->
+              <g transform="translate(308, 288)">
+                <rect x="0" y="12" width="78" height="36" rx="8" fill="#f8fafc" />
+                <rect x="11" y="4" width="56" height="18" rx="5" fill="#94a3b8" />
+                <rect x="6" y="34" width="14" height="7" rx="2" fill="#ef4444" />
+                <rect x="58" y="34" width="14" height="7" rx="2" fill="#ef4444" />
+                <rect x="29" y="34" width="20" height="8" rx="1" fill="#002e8c" />
+              </g>
+              <g transform="translate(465, 258) scale(0.8)">
+                <rect x="0" y="12" width="78" height="36" rx="8" fill="#cbd5e1" />
+                <rect x="11" y="4" width="56" height="18" rx="5" fill="#64748b" />
+                <rect x="6" y="34" width="14" height="7" rx="2" fill="#ef4444" />
+                <rect x="58" y="34" width="14" height="7" rx="2" fill="#ef4444" />
+              </g>
+            </svg>
+          </div>
+          <figcaption class="text-xs text-slate-500 mt-2 flex flex-wrap items-center justify-between gap-2">
+            <span>Pórticos de pedágio eletrônico registram a passagem pela tag ou pela leitura automática da placa.</span>
+            <span class="font-semibold text-[#002e8c]">Arte: Redação Estradas</span>
+          </figcaption>
+        </figure>
+
+        <!-- 3 Parágrafos Objetivos de Matéria Jornalística -->
+        <div class="space-y-4 text-slate-700 text-base sm:text-[17px] leading-relaxed mb-8">
+          <p>
+            A expansão do pedágio eletrônico sem cancelas (<strong>Free Flow</strong>) em rodovias federais e estaduais em 2026 mudou a rotina de quem viaja pelo país. O sistema elimina as filas nas praças tradicionais e permite a cobrança proporcional ao trecho rodado, mas ainda gera confusão entre motoristas que trafegam sem tag automática no para-brisa.
+          </p>
+          <p>
+            Pelas regras vigentes do <strong>Contran</strong> e das agências reguladoras, quem passa por um pórtico sem tag precisa quitar a tarifa avulsa nos canais digitais da concessionária em até 30 dias corridos. Se o prazo vencer sem o pagamento, o registro é convertido automaticamente em infração grave por evasão de pedágio — com multa de <strong>R$ 195,23</strong> e <strong>5 pontos na CNH</strong>.
+          </p>
+          <p>
+            Para evitar surpresas, a recomendação é ativar alertas na Carteira Digital de Trânsito (CDT) e anotar a rodovia percorrida sempre que cruzar um pórtico sinalizado. Caminhoneiros e motoristas de outros estados, porém, seguem cobrando a unificação definitiva de um portal único de consulta por placa para reduzir o risco de esquecimentos.
+          </p>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- [Nota UX 2] CAIXA DE GATILHO EDITORIAL (CTA DE DEBATE)            -->
+        <!-- ================================================================= -->
+        <section class="mb-8">
+          <!-- Nota de UX 2 -->
+          <div class="ux-note items-start gap-2 bg-[#ffcc00] border border-[#002e8c]/25 text-[#002e8c] text-xs leading-snug px-3 py-2 rounded-lg mb-2.5 shadow-sm">
+            <span class="shrink-0 w-5 h-5 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold flex items-center justify-center text-[11px]">2</span>
+            <span><strong>Gatilho Editorial (CTA de Debate):</strong> Fechar a matéria com uma pergunta direta ao motorista aumenta a taxa de resposta nos comentários.</span>
+          </div>
+
+          <div class="bg-[#eef3fc] border-l-4 border-[#ffcc00] rounded-r-xl p-5 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-[#002e8c] text-[#ffcc00] flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#002e8c] mb-1">
+                  Opinião do Motorista • Participe do debate
+                </p>
+                <p class="text-slate-800 font-semibold text-sm sm:text-base leading-snug">
+                  Você já passou por um pórtico Free Flow? O sistema facilitou sua viagem ou gerou dor de cabeça com multas? Conte sua experiência abaixo.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. [Nota UX 3] MICRO-INTERAÇÃO — ENQUETE DE 1 CLIQUE              -->
+        <!-- ================================================================= -->
+        <section id="poll-section" class="mb-10">
+          <!-- Nota de UX 3 -->
+          <div class="ux-note items-start gap-2 bg-[#ffcc00] border border-[#002e8c]/25 text-[#002e8c] text-xs leading-snug px-3 py-2 rounded-lg mb-2.5 shadow-sm">
+            <span class="shrink-0 w-5 h-5 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold flex items-center justify-center text-[11px]">3</span>
+            <span><strong>Enquete de 1 Clique (Micro-interação):</strong> Quebra a inércia no celular. Quem clica para votar fica muito mais propenso a justificar o voto logo abaixo.</span>
+          </div>
+
+          <div class="bg-[#eef3fc]/70 border border-[#002e8c]/15 rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#002e8c]">
+                <span class="w-2 h-2 rounded-full bg-[#ffcc00] ring-1 ring-[#002e8c]/20"></span>
+                Enquete Rápida
+              </span>
+              <span id="poll-total-votes" class="text-xs font-bold text-[#002e8c]/80">1.284 votos</span>
+            </div>
+
+            <h2 class="text-base sm:text-lg font-extrabold text-[#002e8c] mb-4">
+              Você aprova a substituição das praças tradicionais pelo pedágio Free Flow?
+            </h2>
+
+            <!-- Opções da Enquete -->
+            <div id="poll-options" class="space-y-2.5">
+              <!-- Renderizado via JS -->
+            </div>
+
+            <!-- Mensagem pós-voto -->
+            <div id="poll-feedback" class="hidden mt-4 pt-3.5 border-t border-[#002e8c]/15 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-xs sm:text-sm font-bold text-[#002e8c] flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Obrigado pelo voto! Quer justificar sua opinião nos comentários abaixo?
+              </p>
+              <button
+                type="button"
+                onclick="focusCommentArea()"
+                class="px-3.5 py-1.5 rounded-lg bg-[#ffcc00] hover:bg-[#e6b800] text-[#002e8c] text-xs font-extrabold transition-colors shadow-sm"
+              >
+                Justificar nos comentários ↓
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4 e 5. [Nota UX 4, 5 e 6] SEÇÃO DE COMENTÁRIOS MODERNA (wpDiscuz) -->
+        <!-- ================================================================= -->
+        <section id="comments-section" class="pt-6 border-t-2 border-slate-100 rounded-xl transition-all">
+
+          <!-- Cabeçalho + Abas de Ordenação -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#002e8c] flex items-center gap-2">
+                <span>Comentários</span>
+                <span id="section-comment-count" class="px-2.5 py-0.5 rounded-full bg-[#002e8c] text-[#ffcc00] text-xs font-extrabold">47</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Espaço aberto para motoristas, caminhoneiros e viajantes.</p>
+            </div>
+
+            <!-- Abas Funcionais de Ordenação -->
+            <div class="sort-tabs inline-flex items-center bg-[#eef3fc] p-1 rounded-xl border border-[#002e8c]/15 self-start sm:self-auto">
+              <button
+                type="button"
+                data-sort="likes"
+                onclick="setSort('likes')"
+                class="sort-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#002e8c] text-white shadow-sm"
+              >
+                Mais curtidos
+              </button>
+              <button
+                type="button"
+                data-sort="recent"
+                onclick="setSort('recent')"
+                class="sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-[#002e8c] hover:bg-white/70"
+              >
+                Mais recentes
+              </button>
+              <button
+                type="button"
+                data-sort="editorial"
+                onclick="setSort('editorial')"
+                class="sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-[#002e8c] hover:bg-white/70"
+              >
+                Com resposta da Redação
+              </button>
+            </div>
+          </div>
+
+          <!-- [Nota UX 4] Login em 1 Clique com Google -->
+          <div class="ux-note items-start gap-2 bg-[#ffcc00] border border-[#002e8c]/25 text-[#002e8c] text-xs leading-snug px-3 py-2 rounded-lg mb-3 shadow-sm">
+            <span class="shrink-0 w-5 h-5 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold flex items-center justify-center text-[11px]">4</span>
+            <span><strong>Login em 1 Clique (estilo wpDiscuz):</strong> Remove o formulário burocrático do WordPress (Nome, E-mail e Site). No celular (Discover), o leitor já está logado no Google e publica na hora.</span>
+          </div>
+
+          <!-- CAIXA DE COMENTÁRIO COM LOGIN GOOGLE 1 CLIQUE -->
+          <div id="comment-composer-box" class="bg-[#eef3fc]/60 border border-[#002e8c]/20 rounded-2xl p-4 sm:p-5 mb-7">
+            <!-- Barra de status do usuário (Deslogado vs Logado) -->
+            <div id="auth-header-unlogged" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 pb-3 border-b border-[#002e8c]/10">
+              <div>
+                <p class="text-sm font-bold text-[#002e8c]">Participe do debate sem preencher formulários</p>
+                <p class="text-xs text-slate-600">Entre com sua conta Google em 1 clique para publicar imediatamente.</p>
+              </div>
+              <button
+                type="button"
+                onclick="simulateGoogleLogin()"
+                class="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#eef3fc] text-[#002e8c] border-2 border-[#002e8c]/20 hover:border-[#002e8c] shadow-sm font-bold text-xs sm:text-sm transition-all active:scale-95 shrink-0"
+              >
+                <!-- Ícone oficial SVG do Google -->
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                  <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                  <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+                  <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+                <span>Entrar com Google em 1 clique para comentar</span>
+              </button>
+            </div>
+
+            <!-- Barra de usuário logado -->
+            <div id="auth-header-logged" class="hidden flex items-center justify-between gap-2 mb-3 pb-3 border-b border-[#002e8c]/10">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold text-xs flex items-center justify-center shadow-sm">
+                  CE
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-[#002e8c]">
+                    Carlos Eduardo
+                    <span class="text-[11px] font-bold text-[#002e8c] bg-[#ffcc00] px-2 py-0.5 rounded-full ml-1">Motorista / Leitor</span>
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="simulateLogout()"
+                class="text-xs font-semibold text-slate-500 hover:text-[#002e8c] underline"
+              >
+                Sair
+              </button>
+            </div>
+
+            <!-- Campo de digitação sempre visível para reduzir fricção -->
+            <textarea
+              id="new-comment-input"
+              rows="3"
+              placeholder="Escreva aqui sua experiência com o pedágio Free Flow ou deixe uma dica para outros motoristas..."
+              class="w-full rounded-xl border border-[#002e8c]/20 bg-white p-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#002e8c] focus:border-[#002e8c] resize-none"
+            ></textarea>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Publicação imediata • Filtro anti-spam automático
+              </span>
+              <button
+                type="button"
+                onclick="handleCommentSubmit()"
+                class="px-5 py-2.5 rounded-xl bg-[#002e8c] hover:bg-[#001f60] text-white font-bold text-sm transition-all shadow-sm active:scale-95"
+              >
+                Publicar comentário
+              </button>
+            </div>
+          </div>
+
+          <!-- [Nota UX 5 e 6] Explicando Comentário Fixado e Resposta Oficial -->
+          <div class="ux-note flex-col sm:flex-row gap-2 mb-4">
+            <div class="flex-1 flex items-start gap-2 bg-[#ffcc00] border border-[#002e8c]/25 text-[#002e8c] text-xs leading-snug px-3 py-2 rounded-lg shadow-sm">
+              <span class="shrink-0 w-5 h-5 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold flex items-center justify-center text-[11px]">5</span>
+              <span><strong>Fixado • Escolha da Redação:</strong> Destacar relatos úteis de motoristas no topo eleva a qualidade do debate e premia quem ajuda a comunidade.</span>
+            </div>
+            <div class="flex-1 flex items-start gap-2 bg-[#ffcc00] border border-[#002e8c]/25 text-[#002e8c] text-xs leading-snug px-3 py-2 rounded-lg shadow-sm">
+              <span class="shrink-0 w-5 h-5 rounded-full bg-[#002e8c] text-[#ffcc00] font-extrabold flex items-center justify-center text-[11px]">6</span>
+              <span><strong>Resposta Oficial da Redação:</strong> Responder a 2 ou 3 leitores por matéria mostra presença editorial e estimula outros leitores a comentar.</span>
+            </div>
+          </div>
+
+          <!-- LISTA DE COMENTÁRIOS INTERATIVA -->
+          <div id="comments-list" class="space-y-4">
+            <!-- Renderizado dinamicamente via JS -->
+          </div>
+
+        </section>
+      </article>
+
+      <!-- Rodapé discreto -->
+      <footer class="mt-8 text-center text-xs text-slate-500 pb-6">
+        <p>© 2026 <strong class="text-[#002e8c]">Estradas.com.br</strong> — Protótipo interativo de UX para aumento de comentários e engajamento.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA INTERATIVA EM JAVASCRIPT PURO                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. ESTADO DA APLICAÇÃO
+    // -----------------------------------------------------------------------
+    let isLoggedIn = false;
+    let currentSort = 'likes'; // 'likes' | 'recent' | 'editorial'
+    let totalCommentsCount = 47;
+    let openReplyBoxId = null;
+
+    // Estado da Enquete de 1 Clique
+    const pollState = {
+      votedOptionId: null,
+      totalVotes: 1284,
+      options: [
+        { id: 'opt1', label: 'Sim, agiliza a viagem', votes: 295 },
+        { id: 'opt2', label: 'Não, gera muita multa indevida', votes: 565 },
+        { id: 'opt3', label: 'Só se o aviso de cobrança melhorar', votes: 424 }
+      ]
+    };
+
+    // Estado dos Comentários (1 fixado com resposta oficial + 3 realistas)
+    let commentsData = [
+      {
+        id: 'c1',
+        author: 'João Marcos',
+        role: 'Caminhoneiro • Rota SP/PR',
+        initials: 'JM',
+        avatarBg: 'bg-[#002e8c] text-[#ffcc00]',
+        timeLabel: 'há 2 horas',
+        timestamp: Date.now() - 1000 * 60 * 120,
+        text: 'Dica prática para quem roda sem tag: toda sexta-feira eu consulto a placa no site da concessionária e na Carteira Digital. Passei no trecho novo semana passada, anotei no painel e paguei em 2 minutos no Pix. O segredo é não deixar vencer os 30 dias para não levar os 5 pontos na CNH.',
+        likes: 68,
+        dislikes: 2,
+        userVote: null,
+        pinned: true,
+        replies: [
+          {
+            id: 'r1',
+            author: 'Redação Estradas',
+            isOfficial: true,
+            initials: 'RE',
+            timeLabel: 'há 1 hora',
+            text: 'Excelente relato, João! Fixamos seu comentário no topo para ajudar outros motoristas. Vale lembrar também que quem ativa as notificações na Carteira Digital de Trânsito (CDT) passa a receber alertas de cobrança vinculados à placa.'
+          }
+        ]
+      },
+      {
+        id: 'c2',
+        author: 'Fernanda Alves',
+        role: 'Motorista • Campinas/SP',
+        initials: 'FA',
+        avatarBg: 'bg-slate-700 text-white',
+        timeLabel: 'há 42 min',
+        timestamp: Date.now() - 1000 * 60 * 42,
+        text: 'A ideia de tirar a cancela é ótima para acabar com as filas nos feriados, mas cada concessionária ter um site ou aplicativo diferente atrapalha demais quem viaja de outro estado. Precisamos de um portal único nacional urgente!',
+        likes: 34,
+        dislikes: 1,
+        userVote: null,
+        pinned: false,
+        replies: []
+      },
+      {
+        id: 'c3',
+        author: 'Roberto Silveira',
+        role: 'Viajante frequente',
+        initials: 'RS',
+        avatarBg: 'bg-[#001f60] text-white',
+        timeLabel: 'há 1 hora',
+        timestamp: Date.now() - 1000 * 60 * 60,
+        text: 'Uso tag automática há anos e para mim o Free Flow melhorou muito o fluxo na serra. O único problema é que falta placa maior avisando com antecedência como quem não tem tag deve fazer o pagamento avulso.',
+        likes: 21,
+        dislikes: 3,
+        userVote: null,
+        pinned: false,
+        replies: []
+      },
+      {
+        id: 'c4',
+        author: 'Marcos Tadeu',
+        role: 'Motorista de aplicativo',
+        initials: 'MT',
+        avatarBg: 'bg-blue-700 text-white',
+        timeLabel: 'há 15 min',
+        timestamp: Date.now() - 1000 * 60 * 15,
+        text: 'Passei hoje cedo e foi super rápido, mas acho que o boleto ou Pix deveria chegar automaticamente por SMS ou WhatsApp no mesmo dia da passagem.',
+        likes: 9,
+        dislikes: 0,
+        userVote: null,
+        pinned: false,
+        replies: []
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. CONTROLES DA BARRA SUPERIOR (DESKTOP / MOBILE E NOTAS DE UX)
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnDesktop = document.getElementById('btn-view-desktop');
+      const btnMobile = document.getElementById('btn-view-mobile');
+
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        btnMobile.className = 'px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all bg-[#ffcc00] text-[#002e8c] shadow-sm';
+        btnDesktop.className = 'px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all text-white/80 hover:text-white';
+        showToast('Modo Celular (390px) ativado — simulando Google Discover');
+      } else {
+        shell.classList.remove('mobile-frame');
+        btnDesktop.className = 'px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all bg-[#ffcc00] text-[#002e8c] shadow-sm';
+        btnMobile.className = 'px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-all text-white/80 hover:text-white';
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const isShowing = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-toggle-ux');
+      const dot = document.getElementById('ux-dot');
+
+      if (isShowing) {
+        btn.classList.add('bg-[#ffcc00]', 'text-[#002e8c]', 'border-[#ffcc00]');
+        btn.classList.remove('bg-[#002e8c]', 'text-white', 'border-white/25');
+        dot.classList.remove('bg-white/50');
+        dot.classList.add('bg-[#002e8c]');
+        showToast('Notas de UX ativadas (6 pontos estratégicos visíveis)');
+      } else {
+        btn.classList.remove('bg-[#ffcc00]', 'text-[#002e8c]', 'border-[#ffcc00]');
+        btn.classList.add('bg-[#002e8c]', 'text-white', 'border-white/25');
+        dot.classList.add('bg-white/50');
+        dot.classList.remove('bg-[#002e8c]');
+      }
+    }
+
+    function scrollToComments() {
+      const section = document.getElementById('comments-section');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      section.classList.remove('highlight-pulse');
+      void section.offsetWidth;
+      section.classList.add('highlight-pulse');
+    }
+
+    function focusCommentArea() {
+      scrollToComments();
+      setTimeout(() => {
+        document.getElementById('new-comment-input').focus();
+      }, 450);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. ENQUETE DE 1 CLIQUE (BARRAS EM #002e8c E #ffcc00)
+    // -----------------------------------------------------------------------
+    function renderPoll() {
+      const container = document.getElementById('poll-options');
+      const totalLabel = document.getElementById('poll-total-votes');
+      const feedback = document.getElementById('poll-feedback');
+
+      totalLabel.textContent = `${pollState.totalVotes.toLocaleString('pt-BR')} votos`;
+      container.innerHTML = '';
+
+      pollState.options.forEach((opt) => {
+        const hasVoted = pollState.votedOptionId !== null;
+        const isSelected = pollState.votedOptionId === opt.id;
+        const pct = hasVoted ? Math.round((opt.votes / pollState.totalVotes) * 100) : 0;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = hasVoted;
+        btn.onclick = () => votePoll(opt.id);
+
+        btn.className = `relative w-full text-left rounded-xl border p-3.5 overflow-hidden transition-all ${
+          hasVoted
+            ? isSelected
+              ? 'border-[#002e8c] bg-white ring-2 ring-[#ffcc00] cursor-default'
+              : 'border-[#002e8c]/15 bg-white cursor-default'
+            : 'border-[#002e8c]/20 bg-white hover:border-[#002e8c] hover:bg-[#eef3fc]/60 cursor-pointer active:scale-[0.99]'
+        }`;
+
+        btn.innerHTML = `
+          ${hasVoted ? `
+            <div
+              class="poll-bar-fill absolute inset-y-0 left-0 ${isSelected ? 'bg-[#ffcc00]/45' : 'bg-[#002e8c]/12'}"
+              style="width: 0%"
+              data-target-width="${pct}%"
+            ></div>
+          ` : ''}
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                isSelected ? 'border-[#002e8c] bg-[#002e8c]' : 'border-[#002e8c]/40'
+              }">
+                ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-[#ffcc00]"></span>' : ''}
+              </span>
+              <span class="text-sm font-bold ${isSelected ? 'text-[#002e8c]' : 'text-slate-700'}">
+                ${opt.label}
+              </span>
+            </div>
+            ${hasVoted ? `
+              <span class="text-sm font-extrabold ${isSelected ? 'text-[#002e8c]' : 'text-slate-600'} shrink-0">
+                ${pct}%
+              </span>
+            ` : ''}
+          </div>
+        `;
+
+        container.appendChild(btn);
+      });
+
+      if (pollState.votedOptionId !== null) {
+        feedback.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          container.querySelectorAll('.poll-bar-fill').forEach((bar) => {
+            bar.style.width = bar.getAttribute('data-target-width');
+          });
+        });
+      }
+    }
+
+    function votePoll(optionId) {
+      if (pollState.votedOptionId !== null) return;
+      const opt = pollState.options.find((o) => o.id === optionId);
+      if (!opt) return;
+
+      opt.votes += 1;
+      pollState.totalVotes += 1;
+      pollState.votedOptionId = optionId;
+      renderPoll();
+      showToast('Voto registrado na enquete!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. LOGIN EM 1 CLIQUE COM GOOGLE E PUBLICAÇÃO INSTANTÂNEA
+    // -----------------------------------------------------------------------
+    function simulateGoogleLogin() {
+      isLoggedIn = true;
+      document.getElementById('auth-header-unlogged').classList.add('hidden');
+      document.getElementById('auth-header-logged').classList.remove('hidden');
+      document.getElementById('new-comment-input').focus();
+      showToast('Conectado como Carlos Eduardo (Google 1 clique)');
+    }
+
+    function simulateLogout() {
+      isLoggedIn = false;
+      document.getElementById('auth-header-logged').classList.add('hidden');
+      document.getElementById('auth-header-unlogged').classList.remove('hidden');
+      showToast('Você saiu da conta.');
+    }
+
+    function handleCommentSubmit() {
+      const input = document.getElementById('new-comment-input');
+      const text = input.value.trim();
+
+      if (!text) {
+        showToast('Digite seu comentário antes de publicar.', 'warn');
+        input.focus();
+        return;
+      }
+
+      // Se ainda não clicou em entrar com Google, simula o login instantâneo em 1 clique
+      if (!isLoggedIn) {
+        simulateGoogleLogin();
+      }
+
+      const newComment = {
+        id: 'c_' + Date.now(),
+        author: 'Carlos Eduardo',
+        role: 'Motorista / Leitor',
+        initials: 'CE',
+        avatarBg: 'bg-[#002e8c] text-[#ffcc00]',
+        timeLabel: 'agora mesmo',
+        timestamp: Date.now(),
+        text: text,
+        likes: 1,
+        dislikes: 0,
+        userVote: 'like',
+        pinned: false,
+        replies: []
+      };
+
+      commentsData.unshift(newComment);
+      totalCommentsCount += 1;
+      input.value = '';
+
+      updateCommentCounters();
+      setSort('recent');
+      showToast('Comentário publicado instantaneamente!');
+    }
+
+    function updateCommentCounters() {
+      document.getElementById('top-comment-count').textContent = totalCommentsCount;
+      document.getElementById('section-comment-count').textContent = totalCommentsCount;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. ORDENAÇÃO, CURTIDAS E RESPOSTAS
+    // -----------------------------------------------------------------------
+    function setSort(sortType) {
+      currentSort = sortType;
+      document.querySelectorAll('.sort-btn').forEach((btn) => {
+        if (btn.getAttribute('data-sort') === sortType) {
+          btn.className = 'sort-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-[#002e8c] text-white shadow-sm';
+        } else {
+          btn.className = 'sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-[#002e8c] hover:bg-white/70';
+        }
+      });
+      renderComments();
+    }
+
+    function toggleVote(commentId, type) {
+      const comment = commentsData.find((c) => c.id === commentId);
+      if (!comment) return;
+
+      if (comment.userVote === type) {
+        if (type === 'like') comment.likes -= 1;
+        if (type === 'dislike') comment.dislikes -= 1;
+        comment.userVote = null;
+      } else {
+        if (comment.userVote === 'like') comment.likes -= 1;
+        if (comment.userVote === 'dislike') comment.dislikes -= 1;
+        if (type === 'like') comment.likes += 1;
+        if (type === 'dislike') comment.dislikes += 1;
+        comment.userVote = type;
+      }
+
+      renderComments();
+    }
+
+    function toggleReplyBox(commentId) {
+      openReplyBoxId = openReplyBoxId === commentId ? null : commentId;
+      renderComments();
+      if (openReplyBoxId) {
+        setTimeout(() => {
+          const el = document.getElementById(`reply-input-${commentId}`);
+          if (el) el.focus();
+        }, 50);
+      }
+    }
+
+    function submitReply(commentId) {
+      const input = document.getElementById(`reply-input-${commentId}`);
+      if (!input) return;
+      const text = input.value.trim();
+
+      if (!text) {
+        showToast('Digite sua resposta antes de enviar.', 'warn');
+        input.focus();
+        return;
+      }
+
+      const comment = commentsData.find((c) => c.id === commentId);
+      if (!comment) return;
+
+      if (!isLoggedIn) {
+        simulateGoogleLogin();
+      }
+
+      comment.replies.push({
+        id: 'r_' + Date.now(),
+        author: 'Carlos Eduardo',
+        isOfficial: false,
+        initials: 'CE',
+        timeLabel: 'agora mesmo',
+        text: text
+      });
+
+      totalCommentsCount += 1;
+      openReplyBoxId = null;
+      updateCommentCounters();
+      renderComments();
+      showToast('Resposta publicada instantaneamente!');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderComments() {
+      const list = document.getElementById('comments-list');
+      list.innerHTML = '';
+
+      let items = [...commentsData];
+
+      if (currentSort === 'editorial') {
+        items = items.filter((c) => c.replies.some((r) => r.isOfficial));
+      }
+
+      items.sort((a, b) => {
+        if (a.pinned && !b.pinned) return -1;
+        if (!a.pinned && b.pinned) return 1;
+
+        if (currentSort === 'recent') {
+          return b.timestamp - a.timestamp;
+        }
+        return b.likes - a.likes;
+      });
+
+      items.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = c.pinned
+          ? 'rounded-2xl border-2 border-[#ffcc00] bg-[#eef3fc]/45 p-4 sm:p-5 shadow-sm'
+          : 'rounded-2xl border border-slate-200 bg-white p-4 sm:p-5';
+
+        const pinnedBadge = c.pinned
+          ? `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffcc00] text-[#002e8c] text-[11px] font-extrabold uppercase tracking-wide mb-3 shadow-sm">
+               <span>📌</span> Fixado • Escolha da Redação
+             </div>`
+          : '';
+
+        const repliesHtml = c.replies.map((r) => `
+          <div class="mt-3.5 ml-4 sm:ml-10 pl-4 border-l-4 ${
+            r.isOfficial
+              ? 'border-[#002e8c] bg-[#eef3fc]'
+              : 'border-slate-300 bg-slate-50'
+          } rounded-r-xl p-3.5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <div class="w-7 h-7 rounded-full ${
+                r.isOfficial
+                  ? 'bg-[#002e8c] text-[#ffcc00]'
+                  : 'bg-[#002e8c]/85 text-white'
+              } font-extrabold text-[11px] flex items-center justify-center shrink-0">
+                ${r.initials}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-bold text-[#002e8c]">${escapeHtml(r.author)}</span>
+                ${r.isOfficial ? `
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#002e8c] text-[#ffcc00] text-[10px] font-extrabold">
+                    Redação Estradas ✓
+                  </span>
+                ` : ''}
+                <span class="text-[11px] text-slate-500">• ${r.timeLabel}</span>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(r.text)}</p>
+          </div>
+        `).join('');
+
+        const replyBoxHtml = openReplyBoxId === c.id
+          ? `<div class="mt-3 ml-4 sm:ml-10 p-3 bg-[#eef3fc]/70 border border-[#002e8c]/20 rounded-xl">
+               <textarea
+                 id="reply-input-${c.id}"
+                 rows="2"
+                 placeholder="Escreva uma resposta para ${escapeHtml(c.author)}..."
+                 class="w-full rounded-lg border border-[#002e8c]/20 bg-white p-2.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#002e8c] resize-none"
+               ></textarea>
+               <div class="mt-2 flex items-center justify-end gap-2">
+                 <button type="button" onclick="toggleReplyBox('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-[#002e8c]">
+                   Cancelar
+                 </button>
+                 <button type="button" onclick="submitReply('${c.id}')" class="px-3.5 py-1.5 rounded-lg bg-[#002e8c] hover:bg-[#001f60] text-white text-xs font-bold transition-colors">
+                   Enviar resposta
+                 </button>
+               </div>
+             </div>`
+          : '';
+
+        card.innerHTML = `
+          ${pinnedBadge}
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full ${c.avatarBg} font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              ${c.initials}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-1">
+                <span class="text-sm font-bold text-[#002e8c]">${escapeHtml(c.author)}</span>
+                <span class="text-xs font-medium text-slate-500">• ${escapeHtml(c.role)}</span>
+                <span class="text-xs text-slate-400">• ${c.timeLabel}</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(c.text)}</p>
+
+              <!-- Ações do comentário -->
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="toggleVote('${c.id}', 'like')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
+                    c.userVote === 'like'
+                      ? 'bg-[#eef3fc] border-[#002e8c] text-[#002e8c]'
+                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-[#eef3fc] hover:text-[#002e8c]'
+                  }"
+                >
+                  <span>👍</span>
+                  <span>${c.likes}</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleVote('${c.id}', 'dislike')"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
+                    c.userVote === 'dislike'
+                      ? 'bg-rose-50 border-rose-300 text-rose-700'
+                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                  }"
+                >
+                  <span>👎</span>
+                  <span>${c.dislikes}</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleReplyBox('${c.id}')"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[#002e8c] hover:bg-[#eef3fc] transition-colors"
+                >
+                  Responder
+                </button>
+              </div>
+            </div>
+          </div>
+          ${repliesHtml}
+          ${replyBoxHtml}
+        `;
+
+        list.appendChild(card);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. TOAST DISCRETO DE FEEDBACK
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 border transition-all duration-300 ${
+        type === 'warn'
+          ? 'bg-[#ffcc00] border-[#002e8c]/25 text-[#002e8c]'
+          : 'bg-[#002e8c] border-[#ffcc00]/50 text-white'
+      }`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'warn' ? 'bg-[#002e8c]' : 'bg-[#ffcc00]'}"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPoll();
+      renderComments();
+    });
+  </script>
+</body>
+</html>

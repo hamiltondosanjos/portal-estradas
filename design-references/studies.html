@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudos, Pesquisas e Dados Internacionais — SOS Estradas | Estradas.com.br</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (IDENTIDADE OFICIAL ESTRADAS.COM.BR)             */
+    /* ===================================================================== */
+    :root {
+      --blue: #002e8c;
+      --blue-hover: #001f60;
+      --blue-dark: #00184d;
+      --blue-soft: #eef3fc;
+      --blue-border: #d6e2f8;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 46, 140, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.mobile-preview-bg {
+      background-color: #0b1120;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR FIXA DE APRESENTAÇÃO (MODO RODOLFO)                 */
+    /* ===================================================================== */
+    .pres-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .pres-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vp-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .vp-btn:hover { color: #ffffff; }
+
+    .vp-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. VIEWPORT SHELL (DESKTOP vs MOLDURA SMARTPHONE 390PX)               */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 52px);
+      background: var(--bg-page);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar { display: none; }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 790px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #020617;
+      border-radius: 42px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .notch-pill {
+      background: #020617;
+      color: var(--yellow);
+      padding: 2px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (7 BADGES NUMERADOS EXPLICATIVOS)                      */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 4px solid var(--yellow);
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .ux-note.highlight-ux {
+      background: #172554;
+      border-left: 5px solid var(--yellow);
+      box-shadow: 0 10px 24px rgba(0, 46, 140, 0.25);
+    }
+
+    body.show-ux-notes .ux-note { display: flex; }
+
+    .ux-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. BOTÕES LIMPOS (AMARELO SEM BORDA AZUL)                             */
+    /* ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* REGRA OBRIGATÓRIA: Botão amarelo limpo, texto #002e8c, SEM borda azul */
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 46, 140, 0.14);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 6. CABEÇALHO OFICIAL ESTRADAS.COM.BR                                  */
+    /* ===================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header-top {
+      background: var(--blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 13px 0;
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .site-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text-sec);
+      padding: 14px 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 7. HERO DA CENTRAL DE ESTUDOS                                         */
+    /* ===================================================================== */
+    .main-body {
+      padding: 20px 0 56px 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a:hover { color: var(--blue); text-decoration: underline; }
+    .breadcrumb .current { color: var(--blue); font-weight: 700; }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 30px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hero-h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--text-sec);
+      max-width: 840px;
+      margin-bottom: 22px;
+    }
+
+    /* Atalhos rápidos em abas/âncoras no topo do Hero */
+    .hero-anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .anchor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .anchor-pill:hover {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .anchor-pill.intl-anchor {
+      background: var(--yellow);
+      color: var(--blue);
+      border: none;
+    }
+
+    .anchor-pill.intl-anchor:hover {
+      background: var(--yellow-hover);
+      color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 8. PAINEL DE DADOS EM DESTAQUE (PRF / SOS ESTRADAS)                   */
+    /* ===================================================================== */
+    .section-block {
+      margin-bottom: 38px;
+      scroll-margin-top: 76px;
+    }
+
+    .featured-data-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .fd-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+    }
+
+    .fd-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .fd-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .fd-sub {
+      font-size: 13.5px;
+      color: #dbeafe;
+    }
+
+    .fd-body {
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chart-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .chart-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ct-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ct-btn.active {
+      background: #ffffff;
+      color: var(--blue);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 46, 140, 0.12);
+    }
+
+    .bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar-fill.blue { background: var(--blue); }
+    .bar-fill.red { background: #dc2626; }
+    .bar-fill.amber { background: #d97706; }
+
+    .chart-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .table-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 460px;
+      font-size: 13px;
+    }
+
+    .data-table th {
+      background: var(--blue);
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .data-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--blue-soft);
+    }
+
+    .data-table tr.row-alert td {
+      background: #fef2f2;
+      font-weight: 700;
+    }
+
+    .data-table tr.row-alert td.num-red {
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .table-source {
+      padding: 10px 14px;
+      background: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fd-footer-actions {
+      padding: 18px 28px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fd-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fd-dl-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fd-dl-counter strong { color: var(--blue); }
+
+    /* ===================================================================== */
+    /* 9. BIBLIOTECA DE ESTUDOS NACIONAIS                                    */
+    /* ===================================================================== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+    }
+
+    .count-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .filter-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: var(--text-sec);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible { display: inline-flex; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sec);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .pill-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .studies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .study-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .study-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .study-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .study-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .study-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .study-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.32;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .study-summary {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .study-kpi {
+      background: #f8fafc;
+      border-left: 3px solid var(--yellow);
+      border-radius: 0 8px 8px 0;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .study-foot {
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .study-dl-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .study-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .study-actions .btn-read { flex: 1; }
+
+    /* ===================================================================== */
+    /* 10. NOVA SEÇÃO UNIFICADA: ESTATÍSTICAS E ESTUDOS INTERNACIONAIS       */
+    /* ===================================================================== */
+    .intl-section {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-top: 5px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intl-header {
+      margin-bottom: 22px;
+    }
+
+    .intl-kicker {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .intl-desc {
+      font-size: 14.5px;
+      color: var(--text-sec);
+      max-width: 820px;
+      margin-top: 6px;
+    }
+
+    /* Faixa de Contexto: Por que comparar o Brasil com o Mundo? */
+    .world-context-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .wc-card {
+      background: #ffffff;
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wc-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .wc-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .wc-val.alert { color: var(--red); }
+
+    .wc-text {
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.4;
+    }
+
+    /* Grid de Relatórios Internacionais */
+    .intl-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .intl-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.2s;
+    }
+
+    .intl-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .intl-card.suggestion-card {
+      border: 1.5px dashed rgba(0, 46, 140, 0.35);
+      background: #fcfdff;
+    }
+
+    .intl-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ibadge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sec);
+    }
+
+    .ibadge.org {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .ibadge.suggest {
+      background: var(--yellow);
+      color: var(--blue);
+    }
+
+    .intl-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.32;
+      margin-bottom: 8px;
+    }
+
+    .intl-summary {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.5;
+    }
+
+    .intl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .intl-actions .btn {
+      flex: 1 1 120px;
+    }
+
+    /* ===================================================================== */
+    /* 11. BLOCO PARA IMPRENSA + ENQUETE INTERATIVA                          */
+    /* ===================================================================== */
+    .press-card {
+      background: var(--blue);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+    }
+
+    .press-copy {
+      max-width: 680px;
+    }
+
+    .press-h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .press-p {
+      font-size: 14.5px;
+      color: #dbeafe;
+    }
+
+    /* Enquete */
+    .poll-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .poll-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .poll-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poll-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .poll-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .poll-btn.selected {
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .poll-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: rgba(0, 46, 140, 0.1);
+      width: 0%;
+      transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .poll-btn.selected .poll-fill {
+      background: rgba(255, 204, 0, 0.42);
+    }
+
+    .poll-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .suggest-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .form-group { margin-bottom: 11px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-control:focus { border-color: var(--blue); }
+
+    /* ===================================================================== */
+    /* 12. RODAPÉ, MODAIS E TOAST                                            */
+    /* ===================================================================== */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 4px solid var(--yellow);
+      padding: 24px 0;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-sec);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0 18px 0;
+      background: var(--blue-soft);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 360px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--blue);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    /* ===================================================================== */
+    /* 13. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 960px) {
+      .fd-body, .poll-grid { grid-template-columns: 1fr; }
+      .studies-grid, .intl-cards-grid, .world-context-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .studies-grid, .intl-cards-grid, .world-context-grid { grid-template-columns: 1fr; }
+      .hero-card, .fd-header, .fd-body, .fd-footer-actions, .intl-section, .press-card, .poll-card { padding: 20px 16px; }
+      .hero-h1 { font-size: 24px; }
+    }
+
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-card { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .hero-h1 { font-size: 23px; }
+    #viewport-shell.mobile-frame .fd-header { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .fd-body { grid-template-columns: 1fr; padding: 18px 14px; }
+    #viewport-shell.mobile-frame .fd-footer-actions { padding: 16px 14px; }
+    #viewport-shell.mobile-frame .fd-action-btns .btn { width: 100%; }
+    #viewport-shell.mobile-frame .studies-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .intl-section { padding: 20px 14px; }
+    #viewport-shell.mobile-frame .world-context-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .intl-cards-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .press-card { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .press-card .btn { width: 100%; }
+    #viewport-shell.mobile-frame .poll-card { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .poll-grid { grid-template-columns: 1fr; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR DE APRESENTAÇÃO (MODO RODOLFO)                         -->
+  <!-- ===================================================================== -->
+  <div class="pres-bar">
+    <div class="pres-inner">
+      <div class="pres-left">
+        <span class="pres-pill">Protótipo UX</span>
+        <span class="pres-title">Protótipo UX • Estudos + Referências Internacionais (Unificado)</span>
+      </div>
+      <div class="pres-controls">
+        <div class="vp-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX (7)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA SMARTPHONE 390PX)                 -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <div class="mobile-status-bar">
+      <span>17:22</span>
+      <span class="notch-pill">SOS Estradas</span>
+      <span>🔋 97%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CABEÇALHO OFICIAL ESTRADAS.COM.BR                                   -->
+    <!-- =================================================================== -->
+    <header>
+      <div class="site-header-top">
+        <div class="container">
+          <div class="header-top-inner">
+            <a href="#" class="logo-wrap" onclick="event.preventDefault(); showToast('Estradas.com.br — O portal de rodovias do Brasil');">
+              <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+                <g transform="skewX(-12) translate(16, 0)">
+                  <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+                </g>
+                <text x="27" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+                <g transform="translate(56, 7)">
+                  <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                  <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+                </g>
+                <text x="98" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+                <text x="256" y="54" fill="#ffcc00" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+              </svg>
+              <span class="logo-slogan">O portal de rodovias do Brasil</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav-bar" aria-label="Menu principal">
+        <div class="container">
+          <div class="nav-links">
+            <a href="#" onclick="event.preventDefault()">HOME</a>
+            <a href="#" onclick="event.preventDefault()">NOTÍCIAS</a>
+            <a href="#" onclick="event.preventDefault()">INFORMAÇÕES DAS ESTRADAS</a>
+            <a href="#" onclick="event.preventDefault()">PEDÁGIOS</a>
+            <a href="#" class="active" onclick="event.preventDefault()">SOS ESTRADAS</a>
+            <a href="#" onclick="event.preventDefault()">FALE CONOSCO</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CORPO PRINCIPAL                                                     -->
+    <!-- =================================================================== -->
+    <main class="main-body">
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+          <a href="#" onclick="event.preventDefault()">Início</a>
+          <span>›</span>
+          <a href="#" onclick="event.preventDefault()">SOS Estradas</a>
+          <span>›</span>
+          <span class="current">Estudos e Pesquisas</span>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 1. HERO DA CENTRAL DE ESTUDOS (NOTA UX #1)                        -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 1</span>
+          <div><strong>Central Unificada com Atalhos de 1 Toque:</strong> Reúne em uma única página robusta os levantamentos próprios do SOS Estradas e os relatórios globais (ONU/OMS e ITF/OCDE), com âncoras rápidas para o leitor ir direto ao que precisa.</div>
+        </div>
+
+        <section class="hero-card">
+          <span class="hero-kicker">CENTRAL DE DADOS • SOS ESTRADAS</span>
+          <h1 class="hero-h1">Estudos, Pesquisas e Dados Internacionais</h1>
+          <p class="hero-sub">
+            Central de inteligência em segurança viária do Estradas.com.br: reúne levantamentos exclusivos do SOS Estradas com base em dados da PRF e os principais relatórios globais de referência da ONU/OMS e ITF/OCDE.
+          </p>
+
+          <div class="hero-anchors">
+            <a href="#painel-prf" class="anchor-pill">📊 Painel PRF (2017–2019)</a>
+            <a href="#estudos-nacionais" class="anchor-pill">📚 Estudos Nacionais (6)</a>
+            <a href="#internacionais" class="anchor-pill intl-anchor">🌐 Estudos Internacionais (ONU / ITF)</a>
+            <a href="#imprensa" class="anchor-pill">🎙️ Imprensa</a>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. PAINEL DE DADOS EM DESTAQUE (PRF / SOS ESTRADAS - NOTA UX #2)  -->
+        <!-- ================================================================= -->
+        <section id="painel-prf" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 2</span>
+            <div><strong>Fim da Tabela em Imagem (Ganho de SEO e Acessibilidade):</strong> Substitui o print estático antigo por um gráfico interativo em HTML/CSS e tabela nativa indexável pelo Google, perfeitamente legível no celular.</div>
+          </div>
+
+          <div class="featured-data-card">
+            <div class="fd-header">
+              <span class="fd-badge">ESTUDO EM DESTAQUE • DADOS OFICIAIS PRF</span>
+              <h2 class="fd-title">Impacto do Recolhimento de Radares nas Rodovias Federais (2017–2019)</h2>
+              <p class="fd-sub">Comparativo de mortos e feridos antes e depois da retirada de radares portáteis da PRF.</p>
+            </div>
+
+            <div class="fd-body">
+              <!-- Esquerda: Gráfico Animado -->
+              <div class="chart-box">
+                <div class="chart-toggle" role="tablist">
+                  <button id="ct-mortos" type="button" class="ct-btn active" onclick="setChartMetric('mortos')">Média Mensal de Mortos</button>
+                  <button id="ct-feridos" type="button" class="ct-btn" onclick="setChartMetric('feridos')">Média Mensal de Feridos</button>
+                </div>
+
+                <div id="bars-stack" class="bars-stack"></div>
+
+                <p class="chart-note">
+                  *Após cair para 398 mortos/mês em Jan–Mar 2019, a média mensal saltou para 451 em Abr–Jul 2019 (+11% após a retirada dos radares).
+                </p>
+              </div>
+
+              <!-- Direita: Tabela HTML Nativa Responsiva -->
+              <div class="table-box">
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Rodovias Federais</th>
+                        <th>Mortos</th>
+                        <th>Mensal</th>
+                        <th>Feridos</th>
+                        <th>Mensal</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Ano de 2017</strong></td>
+                        <td>6.244</td>
+                        <td>520</td>
+                        <td>83.978</td>
+                        <td>6.998</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Ano de 2018</strong></td>
+                        <td>5.259</td>
+                        <td>438</td>
+                        <td>76.431</td>
+                        <td>6.369</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Jan–Mar 2019</strong></td>
+                        <td>1.195</td>
+                        <td>398</td>
+                        <td>18.608</td>
+                        <td>6.202</td>
+                      </tr>
+                      <tr class="row-alert">
+                        <td><strong>Abr–Jul 2019</strong></td>
+                        <td class="num-red">1.805</td>
+                        <td class="num-red">451</td>
+                        <td>25.873</td>
+                        <td>6.468</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Ago–Out 2019</strong></td>
+                        <td>1.340</td>
+                        <td>446</td>
+                        <td>20.182</td>
+                        <td>6.727</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-source">
+                  <span>Fonte: SOS Estradas e PRF</span>
+                  <span>Tabela HTML Nativa (Responsiva)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fd-footer-actions">
+              <div class="fd-action-btns">
+                <button type="button" class="btn btn-yellow btn-sm" onclick="downloadFeaturedPdf()">
+                  ⬇️ Baixar Estudo em PDF
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="copyCitation('SOS Estradas / Estradas.com.br. Impacto do Recolhimento de Radares nas Rodovias Federais (Dados PRF 2017–2019). Disponível em: https://estradas.com.br/estudos/')">
+                  📋 Copiar Citação (Imprensa)
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openPressModal()">
+                  🎙️ Solicitar Dados / Entrevista
+                </button>
+              </div>
+              <span class="fd-dl-counter">⬇️ <strong id="featured-dl-count">2.315</strong> downloads</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. BIBLIOTECA DE ESTUDOS NACIONAIS DO SOS ESTRADAS (NOTA UX #3)   -->
+        <!-- ================================================================= -->
+        <section id="estudos-nacionais" class="section-block">
+          <div class="ux-note">
+            <span class="ux-badge">UX 3</span>
+            <div><strong>Cards Escaneáveis + Busca Instantânea:</strong> Substitui blocos intermináveis de texto por 6 cards claros com KPI em destaque, filtros por tema e modal de resumo executivo com citação pronta.</div>
+          </div>
+
+          <div class="section-head">
+            <h2 class="section-title">📚 Biblioteca de Estudos Nacionais do SOS Estradas</h2>
+            <span id="studies-count-badge" class="count-badge">6 estudos disponíveis</span>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input
+                id="study-search"
+                type="text"
+                class="search-input"
+                placeholder="Buscar estudo nacional por título ou tema... Ex: radares, caminhões, ônibus, motorista"
+                oninput="handleSearch(this.value)"
+              />
+              <button id="clear-search-btn" type="button" class="clear-btn" onclick="clearSearch()" aria-label="Limpar busca">✕</button>
+            </div>
+            <div id="filter-pills" class="filter-pills"></div>
+          </div>
+
+          <div id="studies-grid" class="studies-grid"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. NOVA SEÇÃO UNIFICADA: ESTATÍSTICAS E ESTUDOS INTERNACIONAIS    -->
+        <!-- ================================================================= -->
+        <section id="internacionais" class="section-block">
+          <!-- Nota UX #4 (Destaque Especial) -->
+          <div class="ux-note highlight-ux">
+            <span class="ux-badge">UX 4 • DESTAQUE</span>
+            <div><strong>Unificação + Redirect 301:</strong> A antiga página isolada "Estatísticas e estudos internacionais" tinha apenas 2 links azuis (<em>thin content</em>). Unificá-la aqui com curadoria em português elimina páginas rasas, concentra autoridade de SEO e mantém o leitor no portal.</div>
+          </div>
+
+          <div class="intl-section">
+            <div class="intl-header">
+              <span class="intl-kicker">CURADORIA GLOBAL INTEGRADA • ONU / OMS &amp; ITF / OCDE</span>
+              <h2 class="section-title">🌐 Estatísticas e Estudos Internacionais (ONU &amp; ITF)</h2>
+              <p class="intl-desc">
+                Relatórios mundiais de referência selecionados e resumidos em português pelo SOS Estradas para comparar o desempenho do Brasil com as melhores práticas globais de segurança viária.
+              </p>
+            </div>
+
+            <!-- Faixa de Contexto: Por que comparar o Brasil com o Mundo? -->
+            <div class="world-context-grid">
+              <div class="wc-card">
+                <div class="wc-label">Meta ONU 2030</div>
+                <div class="wc-val">-50% de mortes</div>
+                <p class="wc-text">Compromisso da Década de Ação pela Segurança no Trânsito para reduzir fatalidades pela metade.</p>
+              </div>
+              <div class="wc-card">
+                <div class="wc-label">Cenário Brasil</div>
+                <div class="wc-val alert">~37 mil a 42 mil/ano</div>
+                <p class="wc-text">Volume anual de vítimas fatais no trânsito brasileiro, muito acima da meta internacional.</p>
+              </div>
+              <div class="wc-card">
+                <div class="wc-label">Referência Global</div>
+                <div class="wc-val">Até -40% de mortes</div>
+                <p class="wc-text">Países que aplicam fiscalização eletrônica rigorosa e gestão de velocidade reduziram mortes drasticamente.</p>
+              </div>
+            </div>
+
+            <!-- Nota UX #5 -->
+            <div class="ux-note">
+              <span class="ux-badge">UX 5</span>
+              <div><strong>Curadoria em Português antes do Link Externo:</strong> Informar órgão, ano, idioma (🌐 Inglês), formato e um resumo em português gera confiança, evita rejeição imediata e permite expandir novos relatórios (como o da OMS 2023) sem virar lista bagunçada.</div>
+            </div>
+
+            <!-- 3 Cards Ricos dos Relatórios Internacionais -->
+            <div id="intl-cards-grid" class="intl-cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. BLOCO PARA IMPRENSA, PESQUISADORES E ENGAJAMENTO               -->
+        <!-- ================================================================= -->
+        <section id="imprensa" class="section-block" style="margin-bottom: 10px;">
+          <!-- Nota UX #6 -->
+          <div class="ux-note">
+            <span class="ux-badge">UX 6</span>
+            <div><strong>Canal Direto para Imprensa &amp; E-E-A-T:</strong> Posiciona o SOS Estradas como fonte oficial de dados para jornalistas e pesquisadores, gerando citações, backlinks orgânicos e autoridade de domínio.</div>
+          </div>
+
+          <div class="press-card">
+            <div class="press-copy">
+              <h2 class="press-h2">É jornalista, pesquisador ou gestor público?</h2>
+              <p class="press-p">
+                Precisa de dados atualizados sobre rodovias federais, bases estatísticas do SOS Estradas ou agendar uma entrevista com nossos especialistas?
+              </p>
+            </div>
+            <button type="button" class="btn btn-yellow" onclick="openPressModal()">
+              🎙️ Solicitar Entrevista / Dados
+            </button>
+          </div>
+
+          <!-- Nota UX #7 -->
+          <div class="ux-note">
+            <span class="ux-badge">UX 7</span>
+            <div><strong>Micro-interação e Engajamento:</strong> A enquete em 1 clique + campo de sugestão transforma leitores passivos em colaboradores de pauta, aumentando o tempo na página e revelando quais estudos têm maior interesse real.</div>
+          </div>
+
+          <!-- Enquete Interativa em 1 Clique -->
+          <div class="poll-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="hero-kicker" style="margin-bottom:0;">ENQUETE RÁPIDA • PARTICIPE DA PAUTA</span>
+              <span id="poll-total" style="font-size:12.5px; font-weight:700; color:var(--text-muted);">718 votos</span>
+            </div>
+            <h2 class="section-title" style="margin-top: 6px; font-size: 21px;">Qual tema deve ser o próximo grande estudo do SOS Estradas?</h2>
+
+            <div class="poll-grid">
+              <div id="poll-options" class="poll-options"></div>
+
+              <div class="suggest-box">
+                <h3 style="font-size:15px; font-weight:800; color:var(--blue); margin-bottom:6px;">Sugira uma pauta ou pesquisa</h3>
+                <p style="font-size:12.5px; color:var(--text-sec); margin-bottom:12px;">Qual tema das rodovias você gostaria de ver investigado com dados oficiais?</p>
+                <form id="suggest-form" onsubmit="submitSuggestion(event)">
+                  <div class="form-group">
+                    <input id="sug-input" type="text" class="form-control" placeholder="Ex.: Sinalização em trechos de obras..." required />
+                  </div>
+                  <button type="submit" class="btn btn-yellow btn-sm" style="width:100%;">
+                    💡 Enviar Sugestão de Pesquisa
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Rodapé Limpo -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>© Todos os direitos reservados | <strong>Estradas.com.br</strong> 2026</span>
+          <span>O portal de rodovias do Brasil • Central Unificada de Estudos SOS Estradas</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: RESUMO EXECUTIVO (ESTUDO NACIONAL OU RELATÓRIO GLOBAL)       -->
+  <!-- ===================================================================== -->
+  <div id="study-modal" class="modal-overlay" onclick="if(event.target.id==='study-modal') closeModals()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeModals()" aria-label="Fechar">✕</button>
+      <div id="study-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SOLICITAÇÃO DE ENTREVISTA / DADOS (IMPRENSA)                 -->
+  <!-- ===================================================================== -->
+  <div id="press-modal" class="modal-overlay" onclick="if(event.target.id==='press-modal') closeModals()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeModals()" aria-label="Fechar">✕</button>
+      <span class="hero-kicker">Imprensa, Pesquisadores &amp; Gestores</span>
+      <h3 style="font-size:19px; font-weight:800; color:var(--blue); margin-bottom:4px;">🎙️ Solicitar Entrevista ou Base de Dados</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Envie sua solicitação para a equipe editorial do SOS Estradas.</p>
+
+      <form id="press-form" onsubmit="submitPress(event)">
+        <div class="form-group">
+          <label for="p-name" class="form-label">Seu nome *</label>
+          <input id="p-name" type="text" class="form-control" placeholder="Ex.: Fernanda Lima" required />
+        </div>
+        <div class="form-group">
+          <label for="p-org" class="form-label">Veículo / Instituição / Universidade *</label>
+          <input id="p-org" type="text" class="form-control" placeholder="Ex.: TV / Portal / Universidade" required />
+        </div>
+        <div class="form-group">
+          <label for="p-email" class="form-label">E-mail de contato *</label>
+          <input id="p-email" type="email" class="form-control" placeholder="contato@veiculo.com.br" required />
+        </div>
+        <div class="form-group">
+          <label for="p-msg" class="form-label">Pauta ou dados desejados *</label>
+          <textarea id="p-msg" rows="3" class="form-control" placeholder="Descreva o tema da entrevista ou quais dados/estudos precisa..." required style="resize:none;"></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm">Enviar Solicitação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS DO PAINEL PRF (2017–2019)
+    // -----------------------------------------------------------------------
+    let featuredDownloads = 2315;
+    let activeChartMetric = 'mortos';
+
+    const radarChartData = {
+      mortos: {
+        max: 550,
+        unit: 'mortos/mês',
+        items: [
+          { label: 'Ano de 2017', val: 520, cls: 'blue' },
+          { label: 'Ano de 2018', val: 438, cls: 'blue' },
+          { label: 'Jan–Mar 2019 (Antes)', val: 398, cls: 'blue' },
+          { label: 'Abr–Jul 2019 (Pós-retirada)', val: 451, cls: 'red' },
+          { label: 'Ago–Out 2019', val: 446, cls: 'amber' }
+        ]
+      },
+      feridos: {
+        max: 7400,
+        unit: 'feridos/mês',
+        items: [
+          { label: 'Ano de 2017', val: 6998, cls: 'blue' },
+          { label: 'Ano de 2018', val: 6369, cls: 'blue' },
+          { label: 'Jan–Mar 2019 (Antes)', val: 6202, cls: 'blue' },
+          { label: 'Abr–Jul 2019 (Pós-retirada)', val: 6468, cls: 'amber' },
+          { label: 'Ago–Out 2019', val: 6727, cls: 'red' }
+        ]
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. DADOS DOS 6 ESTUDOS NACIONAIS
+    // -----------------------------------------------------------------------
+    const nationalStudies = [
+      {
+        id: 'n1',
+        title: 'Brasil está na contramão no controle de excesso de velocidade',
+        category: 'Velocidade & Radares',
+        icon: 'speed',
+        kpi: '0,3% de motoristas multados vs. Europa',
+        summary: 'Comparativo entre a fiscalização eletrônica brasileira e o modelo europeu, revelando por que o Brasil se afasta da meta global da ONU.',
+        downloads: 1840,
+        pdfName: 'estudo_brasil_contramao_velocidade.pdf',
+        bullets: [
+          'Na Europa, a fiscalização eletrônica rigorosa derrubou drasticamente o índice de mortes em rodovias.',
+          'No Brasil, apenas 0,3% dos motoristas são alcançados por controle efetivo de excesso de velocidade.',
+          'O estudo detalha como a falta de continuidade na fiscalização estimula a impunidade.'
+        ],
+        citation: 'SOS Estradas / Estradas.com.br. Brasil está na contramão no controle de excesso de velocidade. Disponível em: https://estradas.com.br/estudos/'
+      },
+      {
+        id: 'n2',
+        title: 'Política antirradar do governo federal aumenta média de mortes em 11%',
+        category: 'Velocidade & Radares',
+        icon: 'radar',
+        kpi: '+11% na média mensal após retirada',
+        summary: 'Levantamento com base nos boletins oficiais da PRF demonstrando o salto imediato na mortalidade após a retirada dos radares.',
+        downloads: 2315,
+        pdfName: 'estudo_politica_antirradar_11_porcento.pdf',
+        bullets: [
+          'A média mensal caiu de 520 (2017) para 398 mortos/mês no 1º trimestre de 2019.',
+          'Com o desligamento dos radares em abril de 2019, a média saltou para 451 mortos/mês (+11%).',
+          'Dados comprovam a correlação direta entre fiscalização eletrônica ativa e preservação de vidas.'
+        ],
+        citation: 'SOS Estradas / Estradas.com.br. Política antirradar do governo federal aumenta média de mortes em 11%. Disponível em: https://estradas.com.br/estudos/'
+      },
+      {
+        id: 'n3',
+        title: 'Mortes e feridos após recolhimento dos radares portáteis da PRF',
+        category: 'Velocidade & Radares',
+        icon: 'chart',
+        kpi: 'Análise de 3 períodos em 2019',
+        summary: 'Série histórica comparando Jan–Mar, Abr–Jul e Ago–Out de 2019 nas rodovias federais, com foco em mortos e feridos graves.',
+        downloads: 1490,
+        pdfName: 'estudo_recolhimento_radares_portateis_2019.pdf',
+        bullets: [
+          'Jan–Mar 2019: 1.195 mortos (398/mês) e 18.608 feridos (6.202/mês).',
+          'Abr–Jul 2019: 1.805 mortos (451/mês) e 25.873 feridos (6.468/mês).',
+          'Ago–Out 2019: 1.340 mortos (446/mês) e 20.182 feridos (6.727/mês).'
+        ],
+        citation: 'SOS Estradas / Estradas.com.br. Mortes e feridos após recolhimento dos radares portáteis da PRF (2019). Disponível em: https://estradas.com.br/estudos/'
+      },
+      {
+        id: 'n4',
+        title: 'Condições de trabalho do motorista profissional brasileiro',
+        category: 'Caminhoneiros',
+        icon: 'work',
+        kpi: 'Jornada, fadiga e saúde na rodovia',
+        summary: 'Compilado técnico sobre jornadas excessivas, carência de pontos de parada e impactos na saúde e segurança dos caminhoneiros.',
+        downloads: 1320,
+        pdfName: 'estudo_condicoes_trabalho_motorista_profissional.pdf',
+        bullets: [
+          'Reúne levantamentos do SOS Estradas, Ministério Público do Trabalho (MPT) e entidades do setor.',
+          'Aponta a relação direta entre fadiga acumulada, pressão por prazos e sinistros na madrugada.',
+          'Apresenta propostas práticas para ampliação de Pontos de Parada e Descanso (PPDs).'
+        ],
+        citation: 'SOS Estradas / Estradas.com.br. Condições de trabalho do motorista profissional brasileiro. Disponível em: https://estradas.com.br/estudos/'
+      },
+      {
+        id: 'n5',
+        title: 'A impunidade mantém o morticínio das paradas de ônibus no Brasil',
+        category: 'Ônibus & Passageiros',
+        icon: 'bus',
+        kpi: 'Falhas de fiscalização e infraestrutura',
+        summary: 'Investigação sobre sinistros graves envolvendo transporte rodoviário de passageiros, transporte clandestino e pontos de parada inseguros.',
+        downloads: 1105,
+        pdfName: 'estudo_paradas_onibus_brasil.pdf',
+        bullets: [
+          'Mapeia falhas recorrentes de fiscalização em viagens interestaduais e fretamento irregular.',
+          'Destaca a ausência de infraestrutura segura de embarque e desembarque às margens das rodovias.',
+          'Propõe medidas urgentes de transparência para passageiros consultarem a regularidade das empresas.'
+        ],
+        citation: 'SOS Estradas / Estradas.com.br. A impunidade mantém o morticínio das paradas de ônibus no Brasil. Disponível em: https://estradas.com.br/estudos/'
+      },
+      {
+        id: 'n6',
+        title: 'Tragédias com caminhões e colisões frontais nas rodovias federais',
+        category: 'Caminhoneiros',
+        icon: 'truck',
+        kpi: 'Dados PRF e propostas de prevenção',
+        summary: 'Análise das principais causas de colisões frontais e sinistros fatais com veículos pesados em rodovias de pista simples.',
+        downloads: 1680,
+        pdfName: 'estudo_tragedias_caminhoes_colisoes_frontais.pdf',
+        bullets: [
+          'Colisões frontais em pista simples lideram a letalidade nas rodovias federais brasileiras.',
+          'Exame toxicológico e controle de jornada são apontados como pilares decisivos de prevenção.',
+          'Traz recomendações de engenharia viária, terceiras faixas e fiscalização direcionada.'
+        ],
+        citation: 'SOS Estradas / Estradas.com.br. Tragédias com caminhões e colisões frontais nas rodovias federais. Disponível em: https://estradas.com.br/estudos/'
+      }
+    ];
+
+    const filterCategories = [
+      { id: 'Todos', label: 'Todos (6)' },
+      { id: 'Velocidade & Radares', label: 'Velocidade & Radares' },
+      { id: 'Caminhoneiros', label: 'Caminhoneiros' },
+      { id: 'Ônibus & Passageiros', label: 'Ônibus & Passageiros' },
+      { id: 'Pedestres & Vítimas', label: 'Pedestres & Vítimas' }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. DADOS DOS 3 RELATÓRIOS INTERNACIONAIS (ONU / OMS & ITF / OCDE)
+    // -----------------------------------------------------------------------
+    const intlReports = [
+      {
+        id: 'i1',
+        org: 'ITF / OCDE',
+        year: '2021',
+        lang: '🌐 Inglês',
+        type: '📄 Relatório Externo',
+        isSuggestion: false,
+        title: 'International Transport Forum — Road Safety Global Report 2021',
+        summary: 'Panorama global de sinistros de trânsito em mais de 40 países, trazendo dados comparativos sobre gestão de velocidade, fiscalização eletrônica e redução de fatalidades.',
+        url: 'https://www.itf-oecd.org/',
+        bullets: [
+          'Analisa tendências de mortalidade viária em mais de 40 países membros e observadores.',
+          'Demonstra que limites de velocidade adequados e radares contínuos são o fator de maior impacto rápido.',
+          'Contexto Brasil: evidencia o atraso brasileiro na redução sustentada de mortes em rodovias.'
+        ],
+        citation: 'International Transport Forum (ITF / OCDE). Road Safety Global Report 2021. Referência curada pelo SOS Estradas.'
+      },
+      {
+        id: 'i2',
+        org: 'ONU / OMS',
+        year: '2018',
+        lang: '🌐 Inglês',
+        type: '📄 Relatório Externo',
+        isSuggestion: false,
+        title: 'United Nations — Global Status Report on Road Safety 2018',
+        summary: 'Levantamento mundial da Organização Mundial da Saúde sobre legislação de trânsito, infraestrutura segura e metas da Década de Ação pela Segurança no Trânsito.',
+        url: 'https://www.who.int/',
+        bullets: [
+          'Avalia leis nacionais sobre velocidade, álcool ao volante, capacete, cinto e cadeirinhas.',
+          'Estabelece a base estatística global usada pela ONU para acompanhar a meta de reduzir mortes em 50%.',
+          'Contexto Brasil: destaca a necessidade de integrar dados de saúde (SUS) e segurança viária (PRF).'
+        ],
+        citation: 'World Health Organization (ONU / OMS). Global Status Report on Road Safety 2018. Referência curada pelo SOS Estradas.'
+      },
+      {
+        id: 'i3',
+        org: 'Sugestão Editorial',
+        year: '2023',
+        lang: '🌐 Inglês',
+        type: '✨ Slot de Expansão',
+        isSuggestion: true,
+        title: 'OMS: Global Status Report on Road Safety 2023',
+        summary: 'Exemplo pronto de como o SOS Estradas pode incorporar relatórios globais mais recentes no mesmo padrão visual, mantendo a curadoria sempre atualizada sem virar uma lista bagunçada.',
+        url: 'https://www.who.int/',
+        bullets: [
+          'Edição mais recente da OMS mostrando a evolução global das mortes no trânsito pós-2020.',
+          'Permite atualizar a página de estudos com apenas 1 novo card, sem criar páginas isoladas de thin content.',
+          'Reforça a autoridade (E-E-A-T) do Estradas.com.br como referência atualizada em segurança viária.'
+        ],
+        citation: 'World Health Organization (OMS). Global Status Report on Road Safety 2023. Referência curada pelo SOS Estradas.'
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 4. ENQUETE INTERATIVA
+    // -----------------------------------------------------------------------
+    const pollData = {
+      votedId: null,
+      total: 718,
+      options: [
+        { id: 'p1', label: 'Impacto do pedágio Free Flow no bolso do motorista', votes: 258 },
+        { id: 'p2', label: 'Efetividade do exame toxicológico na redução de sinistros', votes: 179 },
+        { id: 'p3', label: 'Pontos críticos de acidentes com ônibus e caminhões', votes: 165 },
+        { id: 'p4', label: 'Comparativo Brasil × Europa na fiscalização de velocidade', votes: 116 }
+      ]
+    };
+
+    let activeCategory = 'Todos';
+    let searchTerm = '';
+
+    // -----------------------------------------------------------------------
+    // 5. ÍCONES SVG TEMÁTICOS
+    // -----------------------------------------------------------------------
+    function getIconSVG(type) {
+      const icons = {
+        speed: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>`,
+        radar: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="3"/></svg>`,
+        chart: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>`,
+        work: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
+        bus: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M7 18v2M17 18v2"/></svg>`,
+        truck: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`
+      };
+      return icons[type] || icons.speed;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. BARRA SUPERIOR (DESKTOP / CELULAR 390PX E NOTAS DE UX)
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        document.body.classList.add('mobile-preview-bg');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        document.body.classList.remove('mobile-preview-bg');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '7 Notas de UX ativadas na página unificada' : 'Notas de UX ocultadas');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. GRÁFICO INTERATIVO PRF
+    // -----------------------------------------------------------------------
+    function setChartMetric(metric) {
+      activeChartMetric = metric;
+      document.getElementById('ct-mortos').classList.toggle('active', metric === 'mortos');
+      document.getElementById('ct-feridos').classList.toggle('active', metric === 'feridos');
+      renderChart();
+    }
+
+    function renderChart() {
+      const cfg = radarChartData[activeChartMetric];
+      const container = document.getElementById('bars-stack');
+      container.innerHTML = cfg.items.map((item) => {
+        const pct = Math.round((item.val / cfg.max) * 100);
+        return `
+          <div>
+            <div class="bar-head">
+              <span>${item.label}</span>
+              <strong style="color:${item.cls === 'red' ? 'var(--red)' : 'var(--blue)'};">${item.val.toLocaleString('pt-BR')} ${cfg.unit}</strong>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${item.cls}" style="width:0%" data-w="${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      requestAnimationFrame(() => {
+        container.querySelectorAll('.bar-fill').forEach((bar) => {
+          bar.style.width = bar.getAttribute('data-w');
+        });
+      });
+    }
+
+    function downloadFeaturedPdf() {
+      featuredDownloads += 1;
+      document.getElementById('featured-dl-count').textContent = featuredDownloads.toLocaleString('pt-BR');
+      showToast('Download iniciado: estudo_radares_prf_2017_2019_sos_estradas.pdf');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. BIBLIOTECA DE ESTUDOS NACIONAIS (BUSCA + FILTROS)
+    // -----------------------------------------------------------------------
+    function renderFilters() {
+      document.getElementById('filter-pills').innerHTML = filterCategories.map((c) => `
+        <button type="button" class="pill-btn ${activeCategory === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderStudies();
+    }
+
+    function handleSearch(val) {
+      searchTerm = val.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('visible', searchTerm.length > 0);
+      renderStudies();
+    }
+
+    function clearSearch() {
+      searchTerm = '';
+      activeCategory = 'Todos';
+      document.getElementById('study-search').value = '';
+      document.getElementById('clear-search-btn').classList.remove('visible');
+      renderFilters();
+      renderStudies();
+    }
+
+    function renderStudies() {
+      const grid = document.getElementById('studies-grid');
+      const filtered = nationalStudies.filter((s) => {
+        const matchCat = activeCategory === 'Todos' || s.category === activeCategory;
+        const matchQ = !searchTerm || `${s.title} ${s.summary} ${s.category} ${s.kpi}`.toLowerCase().includes(searchTerm);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('studies-count-badge').textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'estudo encontrado' : 'estudos encontrados'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:12px; padding:34px 20px; text-align:center;">
+            <h3 style="color:var(--blue); font-size:16px; margin-bottom:6px;">Nenhum estudo encontrado nesta categoria</h3>
+            <p style="color:var(--text-muted); font-size:13px; margin-bottom:14px;">Limpe os filtros para visualizar todos os levantamentos nacionais do SOS Estradas.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="clearSearch()">Mostrar todos os 6 estudos</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((s) => `
+        <article class="study-card">
+          <div>
+            <div class="study-top">
+              <div class="study-icon">${getIconSVG(s.icon)}</div>
+              <span class="study-tag">${s.category}</span>
+            </div>
+            <h3 class="study-title" onclick="openNationalModal('${s.id}')">${s.title}</h3>
+            <p class="study-summary">${s.summary}</p>
+            <div class="study-kpi">${s.kpi}</div>
+          </div>
+          <div class="study-foot">
+            <div class="study-dl-meta">⬇️ <strong>${s.downloads.toLocaleString('pt-BR')}</strong> downloads em PDF</div>
+            <div class="study-actions">
+              <button type="button" class="btn btn-primary btn-sm btn-read" onclick="openNationalModal('${s.id}')">Ler Resumo</button>
+              <button type="button" class="btn btn-yellow btn-sm" onclick="downloadStudyPdf('${s.id}')">⬇️ PDF</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function downloadStudyPdf(id) {
+      const s = nationalStudies.find((x) => x.id === id);
+      if (!s) return;
+      s.downloads += 1;
+      renderStudies();
+      showToast(`Download iniciado: ${s.pdfName}`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. SEÇÃO INTERNACIONAL (ONU / OMS & ITF / OCDE)
+    // -----------------------------------------------------------------------
+    function renderIntlReports() {
+      const grid = document.getElementById('intl-cards-grid');
+      grid.innerHTML = intlReports.map((r) => `
+        <article class="intl-card ${r.isSuggestion ? 'suggestion-card' : ''}">
+          <div>
+            <div class="intl-badges">
+              <span class="ibadge ${r.isSuggestion ? 'suggest' : 'org'}">${r.org}</span>
+              <span class="ibadge">${r.year}</span>
+              <span class="ibadge">${r.lang}</span>
+              <span class="ibadge">${r.type}</span>
+            </div>
+            <h3 class="intl-title">${r.title}</h3>
+            <p class="intl-summary">${r.summary}</p>
+          </div>
+          <div class="intl-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openIntlModal('${r.id}')">Ver Resumo em PT</button>
+            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" onclick="showToast('Abrindo relatório oficial externo (${r.org}) em nova aba...')">
+              Acessar Relatório Oficial ↗
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. MODAIS (RESUMO NACIONAL, RESUMO INTERNACIONAL, IMPRENSA)
+    // -----------------------------------------------------------------------
+    function openNationalModal(id) {
+      const s = nationalStudies.find((x) => x.id === id);
+      if (!s) return;
+      document.getElementById('study-modal-content').innerHTML = `
+        <span class="study-tag" style="display:inline-block; margin-bottom:8px;">${s.category}</span>
+        <h3 style="font-size:20px; font-weight:800; color:var(--blue); line-height:1.28; margin-bottom:10px; padding-right:26px;">${s.title}</h3>
+        <p style="font-size:14px; color:var(--text-sec); line-height:1.6;">${s.summary}</p>
+        <ul class="modal-bullets">
+          ${s.bullets.map((b) => `<li>• ${b}</li>`).join('')}
+        </ul>
+        <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyCitation('${s.citation.replace(/'/g, '')}')">📋 Copiar Citação</button>
+          <button type="button" class="btn btn-yellow btn-sm" onclick="downloadStudyPdf('${s.id}'); closeModals();">⬇️ Baixar PDF (${s.downloads.toLocaleString('pt-BR')})</button>
+        </div>
+      `;
+      document.getElementById('study-modal').classList.add('open');
+    }
+
+    function openIntlModal(id) {
+      const r = intlReports.find((x) => x.id === id);
+      if (!r) return;
+      document.getElementById('study-modal-content').innerHTML = `
+        <div class="intl-badges" style="margin-bottom:8px;">
+          <span class="ibadge ${r.isSuggestion ? 'suggest' : 'org'}">${r.org}</span>
+          <span class="ibadge">${r.year}</span>
+          <span class="ibadge">${r.lang}</span>
+        </div>
+        <h3 style="font-size:19px; font-weight:800; color:var(--blue); line-height:1.3; margin-bottom:10px; padding-right:26px;">${r.title}</h3>
+        <p style="font-size:14px; color:var(--text-sec); line-height:1.6;">${r.summary}</p>
+        <ul class="modal-bullets">
+          ${r.bullets.map((b) => `<li>• ${b}</li>`).join('')}
+        </ul>
+        <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="copyCitation('${r.citation.replace(/'/g, '')}')">📋 Copiar Citação</button>
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="showToast('Abrindo documento oficial em nova aba...')">Acessar Relatório Oficial ↗</a>
+        </div>
+      `;
+      document.getElementById('study-modal').classList.add('open');
+    }
+
+    function openPressModal() {
+      document.getElementById('press-modal').classList.add('open');
+    }
+
+    function submitPress(e) {
+      e.preventDefault();
+      const name = document.getElementById('p-name').value.trim();
+      const org = document.getElementById('p-org').value.trim();
+      if (!name || !org) return;
+      document.getElementById('press-form').reset();
+      closeModals();
+      showToast(`Solicitação enviada! Retornaremos em breve para ${name} (${org}).`);
+    }
+
+    function closeModals() {
+      document.getElementById('study-modal').classList.remove('open');
+      document.getElementById('press-modal').classList.remove('open');
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. ENQUETE E SUGESTÃO DE PESQUISA
+    // -----------------------------------------------------------------------
+    function renderPoll() {
+      document.getElementById('poll-total').textContent = `${pollData.total.toLocaleString('pt-BR')} votos`;
+      const container = document.getElementById('poll-options');
+      container.innerHTML = pollData.options.map((o) => {
+        const voted = pollData.votedId !== null;
+        const selected = pollData.votedId === o.id;
+        const pct = voted ? Math.round((o.votes / pollData.total) * 100) : 0;
+        return `
+          <button type="button" class="poll-btn ${selected ? 'selected' : ''}" ${voted ? 'disabled' : ''} onclick="votePoll('${o.id}')">
+            <div class="poll-fill" style="width:${voted ? pct : 0}%"></div>
+            <div class="poll-inner">
+              <span>${o.label}</span>
+              ${voted ? `<span style="color:var(--blue); font-weight:900;">${pct}%</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function votePoll(id) {
+      if (pollData.votedId !== null) return;
+      const opt = pollData.options.find((o) => o.id === id);
+      if (!opt) return;
+      opt.votes += 1;
+      pollData.total += 1;
+      pollData.votedId = id;
+      renderPoll();
+      showToast('Voto registrado! Obrigado por participar.');
+    }
+
+    function submitSuggestion(e) {
+      e.preventDefault();
+      const input = document.getElementById('sug-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      showToast(`Sugestão "${val.slice(0, 42)}" enviada para a equipe do SOS Estradas!`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. UTILITÁRIOS (COPIAR CITAÇÃO + TOAST)
+    // -----------------------------------------------------------------------
+    function copyCitation(text) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {}
+      showToast('Citação formatada copiada para a área de transferência!');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModals();
+    });
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChart();
+      renderFilters();
+      renderStudies();
+      renderIntlReports();
+      renderPoll();
+    });
+  </script>
+</body>
+</html>

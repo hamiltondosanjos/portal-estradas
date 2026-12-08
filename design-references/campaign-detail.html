@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Você tem 8 mil vezes mais chances de morrer no trânsito que ganhar na Mega-Sena — SOS Estradas</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. VARIÁVEIS E RESET (IDENTIDADE OFICIAL ESTRADAS.COM.BR)             */
+    /* ===================================================================== */
+    :root {
+      --blue: #002e8c;
+      --blue-hover: #001f60;
+      --blue-dark: #00184d;
+      --blue-soft: #eef3fc;
+      --blue-border: #d6e2f8;
+      --yellow: #ffcc00;
+      --yellow-hover: #e6b800;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-sec: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 46, 140, 0.09);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRA SUPERIOR FIXA DE APRESENTAÇÃO (MODO RODOLFO)                 */
+    /* ===================================================================== */
+    .pres-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .pres-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pres-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pres-pill {
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pres-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .pres-back-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 204, 0, 0.12);
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .pres-back-link:hover {
+      background: rgba(255, 204, 0, 0.22);
+    }
+
+    .pres-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vp-switch {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .vp-btn:hover { color: #ffffff; }
+
+    .vp-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .ux-toggle-btn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .ux-toggle-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .ux-toggle-btn.active {
+      background: var(--yellow);
+      color: var(--blue);
+      border-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 3. SHELL DE VIEWPORT (DESKTOP vs MOLDURA SMARTPHONE 390PX)            */
+    /* ===================================================================== */
+    #viewport-shell {
+      width: 100%;
+      min-height: calc(100vh - 52px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-status-bar { display: none; }
+
+    #viewport-shell.mobile-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 790px;
+      min-height: 0;
+      margin: 24px auto 48px auto;
+      border: 12px solid #0f172a;
+      border-radius: 42px;
+      box-shadow: 0 28px 65px -12px rgba(0, 46, 140, 0.35), 0 0 0 2px #334155;
+      background: var(--bg-page);
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #viewport-shell.mobile-frame .mobile-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--blue-dark);
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .notch-pill {
+      background: #020617;
+      color: var(--yellow);
+      padding: 2px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 4. NOTAS DE UX (6 BADGES NUMERADOS EXPLICATIVOS)                      */
+    /* ===================================================================== */
+    .ux-note {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    body.show-ux-notes .ux-note { display: flex; }
+
+    .ux-badge {
+      flex-shrink: 0;
+      background: var(--yellow);
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      margin-top: 1px;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================================== */
+    /* 5. BOTÕES LIMPOS (AMARELO SEM BORDA AZUL)                             */
+    /* ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    /* REGRA OBRIGATÓRIA: Botão amarelo limpo, SEM borda azul */
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--blue);
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 4px 14px rgba(0, 46, 140, 0.16);
+    }
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+    }
+    .btn-whatsapp:hover {
+      background: var(--green-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 6. CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                               */
+    /* ===================================================================== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header-top {
+      background: var(--blue);
+      color: #ffffff;
+      border-bottom: 4px solid var(--yellow);
+      padding: 13px 0;
+    }
+
+    .header-top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-slogan {
+      font-size: 11px;
+      font-weight: 600;
+      font-style: italic;
+      color: #dbeafe;
+      padding-left: 8px;
+      margin-top: -2px;
+    }
+
+    .site-nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sec);
+      padding: 14px 0;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-links a.active {
+      color: var(--blue);
+      border-bottom-color: var(--yellow);
+      font-weight: 800;
+    }
+
+    /* ===================================================================== */
+    /* 7. BREADCRUMB E HERO DA CAMPANHA                                      */
+    /* ===================================================================== */
+    .main-body {
+      padding: 20px 0 56px 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb a:hover { color: var(--blue); text-decoration: underline; }
+    .breadcrumb .current { color: var(--blue); font-weight: 700; }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.15fr 360px;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .hero-h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--text-sec);
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-live-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .hero-live-stats strong {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .poster-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      background: #090d16;
+    }
+
+    .poster-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ===================================================================== */
+    /* 8. FAIXA DE DADOS DE IMPACTO (3 CARDS)                                */
+    /* ===================================================================== */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .impact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .impact-card.alert {
+      border-top-color: var(--red);
+      background: #fffafa;
+    }
+
+    .impact-val {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .impact-card.alert .impact-val {
+      color: var(--red);
+    }
+
+    .impact-desc {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.45;
+    }
+
+    /* ===================================================================== */
+    /* 9. TEXTO EDITORIAL DA CAMPANHA                                        */
+    /* ===================================================================== */
+    .editorial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+    }
+
+    .editorial-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .editorial-h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    .editorial-inner p {
+      font-size: 16px;
+      color: var(--text-sec);
+      line-height: 1.72;
+      margin-bottom: 16px;
+    }
+
+    .editorial-quote {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin: 22px 0;
+      font-size: 16px;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--blue);
+      line-height: 1.62;
+    }
+
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 20px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .share-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .share-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .share-btn:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 10. CENTRAL DE DOWNLOADS INTEGRADA                                    */
+    /* ===================================================================== */
+    .downloads-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+    }
+
+    .dl-top-banner {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .dl-top-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .dl-top-sub {
+      font-size: 13.5px;
+      color: #dbeafe;
+    }
+
+    .dl-body {
+      padding: 24px 28px 28px 28px;
+      background: #f8faff;
+    }
+
+    .zip-progress-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .zip-progress-box.visible { display: block; }
+
+    .zip-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .zip-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.22s linear;
+    }
+
+    /* Toggle Versão Pronta vs Empresas */
+    .version-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .ver-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ver-btn.active {
+      background: #ffffff;
+      color: var(--blue);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 46, 140, 0.12);
+    }
+
+    /* Grid 2x2 de Peças */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .format-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    .format-card:hover {
+      border-color: rgba(0, 46, 140, 0.35);
+      box-shadow: var(--shadow-md);
+    }
+
+    .fmt-thumb {
+      width: 112px;
+      height: 112px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .fmt-thumb svg {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .fmt-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fmt-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+
+    .fmt-specs {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .fmt-desc {
+      font-size: 12.5px;
+      color: var(--text-sec);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .fmt-file {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 10px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .fmt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ===================================================================== */
+    /* 11. BLOCO "EMPRESAS E ENTIDADES APOIADORAS"                           */
+    /* ===================================================================== */
+    .supporters-section {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sup-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .sup-desc {
+      font-size: 14px;
+      color: var(--text-sec);
+      margin-bottom: 18px;
+    }
+
+    .sup-list-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .sup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sup-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sup-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sup-form-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .form-control:focus { border-color: var(--blue); }
+
+    /* ===================================================================== */
+    /* 12. ENGAJAMENTO: ENQUETE + COMENTÁRIOS                                */
+    /* ===================================================================== */
+    .engagement-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      margin-bottom: 36px;
+      align-items: start;
+    }
+
+    .eng-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eng-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .poll-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .poll-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #f8fafc;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .poll-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .poll-btn.selected {
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .poll-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: rgba(0, 46, 140, 0.1);
+      width: 0%;
+      transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .poll-btn.selected .poll-fill {
+      background: rgba(255, 204, 0, 0.4);
+    }
+
+    .poll-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Comentários */
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0 18px 0;
+    }
+
+    .comment-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .comment-author {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .comment-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .comment-text {
+      font-size: 13px;
+      color: var(--text-sec);
+      margin-bottom: 8px;
+    }
+
+    .like-btn {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sec);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .like-btn.liked {
+      background: var(--blue);
+      color: var(--yellow);
+      border-color: var(--blue);
+    }
+
+    /* ===================================================================== */
+    /* 13. RODAPÉ + MODAL + TOAST                                            */
+    /* ===================================================================== */
+    .footer-cta-bar {
+      background: var(--blue);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      border-top: 4px solid var(--yellow);
+      padding: 24px 0;
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-sec);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-stage {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      min-height: 240px;
+    }
+
+    .modal-stage svg {
+      max-width: 100%;
+      max-height: 340px;
+      border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 350px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--blue);
+      color: #ffffff;
+      border-left: 4px solid var(--yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.24);
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    /* ===================================================================== */
+    /* 14. RESPONSIVIDADE (REAL + FORÇADA NA MOLDURA DE 390PX)               */
+    /* ===================================================================== */
+    @media (max-width: 920px) {
+      .hero-card, .supporters-section, .engagement-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .formats-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .version-toggle, .form-row-2 { grid-template-columns: 1fr; }
+      .format-card { flex-direction: column; align-items: flex-start; }
+      .fmt-thumb { width: 100%; height: 150px; }
+      .hero-card, .editorial-card, .dl-body, .supporters-section { padding: 20px 16px; }
+      .hero-h1 { font-size: 24px; }
+    }
+
+    /* Regras forçadas para a moldura Mobile (390px) */
+    #viewport-shell.mobile-frame .container { padding: 0 14px; }
+    #viewport-shell.mobile-frame .logo-svg { height: 34px; }
+    #viewport-shell.mobile-frame .hero-card { grid-template-columns: 1fr; padding: 18px 16px; gap: 20px; }
+    #viewport-shell.mobile-frame .hero-h1 { font-size: 23px; }
+    #viewport-shell.mobile-frame .hero-actions .btn { width: 100%; }
+    #viewport-shell.mobile-frame .impact-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .editorial-card { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .dl-top-banner { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .dl-top-banner .btn { width: 100%; }
+    #viewport-shell.mobile-frame .dl-body { padding: 18px 14px; }
+    #viewport-shell.mobile-frame .version-toggle { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .formats-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .format-card { flex-direction: column; align-items: flex-start; }
+    #viewport-shell.mobile-frame .fmt-thumb { width: 100%; height: 145px; }
+    #viewport-shell.mobile-frame .supporters-section { grid-template-columns: 1fr; padding: 20px 16px; }
+    #viewport-shell.mobile-frame .form-row-2 { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .engagement-grid { grid-template-columns: 1fr; }
+    #viewport-shell.mobile-frame .footer-cta-bar { padding: 20px 16px; }
+    #viewport-shell.mobile-frame .footer-cta-bar .btn { width: 100%; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA DE APRESENTAÇÃO FIXA NO TOPO (PARA O RODOLFO)                -->
+  <!-- ===================================================================== -->
+  <div class="pres-bar">
+    <div class="pres-inner">
+      <div class="pres-left">
+        <span class="pres-pill">Protótipo UX</span>
+        <span class="pres-title">Protótipo UX • Página de Campanha Unificada (2 de 2)</span>
+        <a
+          href="estradas_vitrine_campanhas.html"
+          class="pres-back-link"
+          onclick="handleHubLink(event)"
+        >
+          ← Voltar para Vitrine
+        </a>
+      </div>
+
+      <div class="pres-controls">
+        <div class="vp-switch" role="group" aria-label="Alternar visualização">
+          <button id="btn-desktop" type="button" class="vp-btn active" onclick="setViewport('desktop')">🖥️ Desktop</button>
+          <button id="btn-mobile" type="button" class="vp-btn" onclick="setViewport('mobile')">📱 Celular (390px)</button>
+        </div>
+        <button id="btn-ux-notes" type="button" class="ux-toggle-btn" onclick="toggleUxNotes()">
+          💡 Mostrar Notas de UX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SHELL PRINCIPAL (DESKTOP OU MOLDURA SMARTPHONE 390PX)                 -->
+  <!-- ===================================================================== -->
+  <div id="viewport-shell">
+
+    <div class="mobile-status-bar">
+      <span>16:12</span>
+      <span class="notch-pill">SOS Estradas</span>
+      <span>🔋 94%</span>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 2. CABEÇALHO OFICIAL DO ESTRADAS.COM.BR                             -->
+    <!-- =================================================================== -->
+    <header>
+      <div class="site-header-top">
+        <div class="container">
+          <div class="header-top-inner">
+            <a href="estradas_vitrine_campanhas.html" class="logo-wrap" onclick="handleHubLink(event)">
+              <svg class="logo-svg" viewBox="0 0 340 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Estradas.com.br">
+                <g transform="skewX(-12) translate(16, 0)">
+                  <rect x="4" y="6" width="312" height="64" rx="11" fill="#002e8c" stroke="#ffcc00" stroke-width="2.8" />
+                </g>
+                <text x="27" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" font-style="italic" letter-spacing="-1">E</text>
+                <g transform="translate(56, 7)">
+                  <path d="M27 1 L44 1 L26 24 C20 31 15 34 6 38 L2 28 C10 24 14 20 19 13 Z" fill="#ffcc00" />
+                  <path d="M36 22 L41 31 C34 36 29 41 22 50 L12 62 L-4 62 L13 40 C20 32 26 26 36 22 Z" fill="#ffcc00" />
+                </g>
+                <text x="98" y="54" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="900" font-style="italic" letter-spacing="-1.2">TRADAS</text>
+                <text x="256" y="54" fill="#ffcc00" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" font-style="italic">.com.br</text>
+              </svg>
+              <span class="logo-slogan">O portal de rodovias do Brasil</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="site-nav-bar" aria-label="Menu principal">
+        <div class="container">
+          <div class="nav-links">
+            <a href="#" onclick="event.preventDefault()">Home</a>
+            <a href="#" onclick="event.preventDefault()">Notícias</a>
+            <a href="#" onclick="event.preventDefault()">Informações das Estradas</a>
+            <a href="#" onclick="event.preventDefault()">Pedágios</a>
+            <a href="estradas_vitrine_campanhas.html" class="active" onclick="handleHubLink(event)">SOS Estradas</a>
+            <a href="#" onclick="event.preventDefault()">Fale Conosco</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- CORPO PRINCIPAL (PÁGINA UNIFICADA SEM SIDEBAR POLUÍDA)              -->
+    <!-- =================================================================== -->
+    <main class="main-body">
+      <div class="container">
+
+        <!-- 1. Breadcrumb -->
+        <div class="breadcrumb">
+          <a href="#" onclick="event.preventDefault()">Início</a>
+          <span>›</span>
+          <a href="estradas_vitrine_campanhas.html" onclick="handleHubLink(event)">SOS Estradas</a>
+          <span>›</span>
+          <a href="estradas_vitrine_campanhas.html" onclick="handleHubLink(event)">Campanhas</a>
+          <span>›</span>
+          <span class="current">Mega-Sena no Trânsito</span>
+        </div>
+
+        <!-- Nota UX 1 -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 1</span>
+          <div><strong>Unificação de 2 páginas em 1:</strong> elimina a antiga página separada de download e a sidebar poluída. O leitor entende a campanha no Hero e já tem atalho direto para baixar o kit gratuito sem sair da página.</div>
+        </div>
+
+        <!-- 2. Hero da Campanha -->
+        <section class="hero-card">
+          <div>
+            <span class="hero-kicker">CAMPANHA SOS ESTRADAS • PREVENÇÃO</span>
+            <h1 class="hero-h1">Você tem 8 mil vezes mais chances de morrer no trânsito que ganhar na Mega-Sena</h1>
+            <p class="hero-sub">
+              Não aposte sua vida nas rodovias. Baixe gratuitamente as artes oficiais — prontas para redes sociais ou com espaço reservado para aplicar a logomarca da sua empresa.
+            </p>
+            <p class="hero-meta">Por Redação SOS Estradas • Campanha Gratuita e Livre para Divulgação</p>
+
+            <div class="hero-actions">
+              <a href="#central-downloads" class="btn btn-yellow">
+                ⬇️ Baixar Material Gratuito
+              </a>
+              <button type="button" class="btn btn-whatsapp" onclick="showToast('Mensagem da campanha pronta para compartilhar no WhatsApp!')">
+                💬 Compartilhar no WhatsApp
+              </button>
+            </div>
+
+            <div class="hero-live-stats">
+              <span>⬇️ <strong id="hero-dl-count">1.428</strong> downloads realizados</span>
+              <span>🏢 <strong id="hero-sup-count">3</strong> empresas apoiadoras</span>
+            </div>
+          </div>
+
+          <div class="poster-frame" id="hero-poster-svg"></div>
+        </section>
+
+        <!-- Nota UX 2 -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 2</span>
+          <div><strong>Cards de Dados de Impacto:</strong> transformam os números mais fortes da matéria em blocos visuais escaneáveis, aumentando a retenção de leitura no celular e o compartilhamento da campanha.</div>
+        </div>
+
+        <!-- 3. Faixa de Dados de Impacto -->
+        <section class="impact-grid" aria-label="Dados de impacto da campanha">
+          <div class="impact-card">
+            <div class="impact-val">35 mil+</div>
+            <p class="impact-desc">Mortes por ano no trânsito brasileiro devido a sinistros evitáveis.</p>
+          </div>
+          <div class="impact-card alert">
+            <div class="impact-val">8.000x</div>
+            <p class="impact-desc">Mais chances de morrer no trânsito do que ganhar na Mega da Virada (0,016% vs 0,000002%).</p>
+          </div>
+          <div class="impact-card alert">
+            <div class="impact-val">48.000x</div>
+            <p class="impact-desc">Mais chances de sofrer invalidez permanente no trânsito (dados DPVAT).</p>
+          </div>
+        </section>
+
+        <!-- 4. Texto Editorial da Campanha -->
+        <article class="editorial-card">
+          <div class="editorial-inner">
+            <h2 class="editorial-h2">Não aposte sua vida no trânsito!</h2>
+            <p>
+              Este mês, a campanha do <strong>SOS Estradas</strong>, <strong>Estradas.com.br</strong> e entidades de vítimas tem como foco mostrar o grande risco que todos corremos diariamente no trânsito.
+            </p>
+            <p>
+              No Brasil, morrem pelo menos <strong>35 mil pessoas por ano</strong> devido a sinistros de trânsito. A probabilidade de ganhar no maior prêmio de loteria do Brasil (Mega da Virada) é de uma em cada 50 milhões de apostas, o que equivale a 0,000002%. No trânsito, levando em consideração as 35 mil vítimas fatais anuais e uma população estimada em 215 milhões de habitantes, essa probabilidade sobe para 0,016% — exatamente <strong>8.000 vezes mais chances de morrer no trânsito</strong>.
+            </p>
+            <p>
+              No caso da <strong>invalidez permanente</strong>, considerando os dados do número de indenizações pagas somente pelo DPVAT para este fim — em torno de 210 mil por ano —, você pode multiplicar suas chances por mais 6 vezes. Portanto, são <strong>48 mil vezes mais chances de morrer ou ficar inválido</strong> nos sinistros de trânsito.
+            </p>
+
+            <blockquote class="editorial-quote">
+              “Olhe para o lado e pense: essa é a mesma probabilidade que seus familiares, amigos e colegas de trabalho têm de morrer devido à violência no trânsito. Não é preciso ir à casa lotérica — basta estar no trânsito.”
+            </blockquote>
+
+            <p style="margin-bottom: 0;">
+              Então, trate de entender o tamanho do risco e respeite as leis de trânsito. Afinal, você pode perder esta aposta e pagar com a própria vida. Quanto mais pessoas tiverem acesso a esta mensagem, mais chances teremos de estimular que apostem na vida.
+            </p>
+
+            <div class="share-bar">
+              <span class="share-label">Compartilhar:</span>
+              <button type="button" class="share-btn" onclick="showToast('Compartilhando no WhatsApp...')">WhatsApp</button>
+              <button type="button" class="share-btn" onclick="showToast('Compartilhando no X...')">X</button>
+              <button type="button" class="share-btn" onclick="showToast('Compartilhando no Facebook...')">Facebook</button>
+              <button type="button" class="share-btn" onclick="showToast('Compartilhando no LinkedIn...')">LinkedIn</button>
+              <button type="button" class="share-btn" onclick="copyCampaignLink()">🔗 Copiar Link</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ================================================================= -->
+        <!-- 5. CENTRAL DE DOWNLOADS INTEGRADA                                 -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 3</span>
+          <div><strong>Download em .ZIP de 1 clique:</strong> em vez de obrigar o usuário a salvar 4 ou 8 arquivos manualmente em outra página, um único botão entrega o kit inteiro com feedback visual imediato.</div>
+        </div>
+
+        <section id="central-downloads" class="downloads-wrapper" aria-label="Central de Downloads da Campanha">
+          <div class="dl-top-banner">
+            <div>
+              <h2 class="dl-top-title">📦 Central de Downloads da Campanha (100% Gratuito)</h2>
+              <p class="dl-top-sub">Escolha a versão abaixo e baixe peças individuais ou o pacote completo em alta resolução.</p>
+            </div>
+            <button type="button" class="btn btn-yellow" onclick="downloadZip()">
+              ⬇️ Baixar Kit Completo (.ZIP • 4 peças)
+            </button>
+          </div>
+
+          <div class="dl-body">
+            <!-- Barra de Progresso do ZIP -->
+            <div id="zip-progress" class="zip-progress-box">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--blue);">
+                <span id="zip-label">Preparando pacote .ZIP em alta resolução...</span>
+                <span id="zip-pct">0%</span>
+              </div>
+              <div class="zip-track">
+                <div id="zip-fill" class="zip-fill"></div>
+              </div>
+            </div>
+
+            <!-- Nota UX 4 -->
+            <div class="ux-note">
+              <span class="ux-badge">UX 4</span>
+              <div><strong>Alternador Versão Pronta vs Empresas:</strong> elimina a poluição de exibir 8 imagens repetidas. Ao clicar em "Versão para Empresas", todas as 4 miniaturas atualizam ao vivo exibindo o espaço [ SUA LOGO AQUI ].</div>
+            </div>
+
+            <!-- Seletor Interativo -->
+            <div class="version-toggle" role="tablist">
+              <button id="tab-ready" type="button" class="ver-btn active" onclick="setVersion('ready')">
+                ✅ Versão Pronta (Redes e Uso Pessoal)
+              </button>
+              <button id="tab-brand" type="button" class="ver-btn" onclick="setVersion('brand')">
+                🏢 Versão para Empresas (Com espaço para sua logo)
+              </button>
+            </div>
+
+            <!-- Grid 2x2 de Formatos -->
+            <div id="formats-grid" class="formats-grid">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. BLOCO "EMPRESAS E ENTIDADES APOIADORAS"                        -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 5</span>
+          <div><strong>Cadastro rápido de Empresas Apoiadoras:</strong> substitui o pedido passivo de "envie um e-mail avisando" por um formulário de 10 segundos que já exibe a organização na lista de apoiadores ao vivo.</div>
+        </div>
+
+        <section class="supporters-section" aria-label="Empresas e Entidades Apoiadoras">
+          <div>
+            <h2 class="sup-title">🤝 Empresas e Entidades Apoiadoras</h2>
+            <p class="sup-desc">
+              Vai aplicar a logomarca da sua empresa ou divulgar na sua transportadora, prefeitura ou escola? Registre sua adesão gratuita em 10 segundos e fortaleça o movimento pela segurança viária.
+            </p>
+
+            <div class="sup-list-title">Organizações que já apoiam esta campanha</div>
+            <div id="supporters-list" class="sup-list">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+
+          <div class="sup-form-card">
+            <h3 style="font-size:16px; font-weight:800; color:var(--blue); margin-bottom:12px;">Registrar apoio gratuito</h3>
+            <form id="supporter-form" onsubmit="addSupporter(event)">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="sup-name" class="form-label">Nome da Empresa / Entidade *</label>
+                  <input id="sup-name" type="text" class="form-control" placeholder="Ex.: Transportadora Via Segura" required />
+                </div>
+                <div class="form-group">
+                  <label for="sup-city" class="form-label">Cidade / UF *</label>
+                  <input id="sup-city" type="text" class="form-control" placeholder="Ex.: São Paulo/SP" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="sup-email" class="form-label">E-mail Corporativo *</label>
+                <input id="sup-email" type="email" class="form-control" placeholder="comunicacao@empresa.com.br" required />
+              </div>
+              <div class="form-group">
+                <label for="sup-where" class="form-label">Onde vai divulgar?</label>
+                <select id="sup-where" class="form-control">
+                  <option>Redes Sociais e WhatsApp da Frota</option>
+                  <option>Mural Interno / SIPAT</option>
+                  <option>Intranet e E-mail Corporativo</option>
+                  <option>Todos os canais</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                🤝 Registrar Apoio Gratuito
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 7. SEÇÃO DE ENGAJAMENTO (ENQUETE + COMENTÁRIOS)                   -->
+        <!-- ================================================================= -->
+        <div class="ux-note">
+          <span class="ux-badge">UX 6</span>
+          <div><strong>Enquete + Comentários para Engajamento:</strong> transforma o leitor passivo em participante ativo, aumentando o tempo na página e gerando relatos reais de motoristas sobre a campanha.</div>
+        </div>
+
+        <section class="engagement-grid" aria-label="Enquete e Comentários">
+          <!-- Enquete de 1 Clique -->
+          <div class="eng-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="hero-kicker" style="margin-bottom:0;">ENQUETE RÁPIDA</span>
+              <span id="poll-total" style="font-size:12px; font-weight:700; color:var(--text-muted);">1.124 votos</span>
+            </div>
+            <h2 class="eng-title">O que mais coloca vidas em risco nas rodovias hoje?</h2>
+            <div id="poll-options" class="poll-options">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+
+          <!-- Comentários / Relatos -->
+          <div class="eng-card">
+            <h2 class="eng-title">💬 Comentários dos Leitores</h2>
+            <p style="font-size:13px; color:var(--text-muted);">Compartilhe sua opinião ou relato sobre a campanha.</p>
+
+            <div id="comments-list" class="comments-list">
+              <!-- Renderizado via JS -->
+            </div>
+
+            <form id="comment-form" onsubmit="addComment(event)">
+              <div class="form-group">
+                <input id="c-author" type="text" class="form-control" placeholder="Seu nome (ex.: Carlos • Caminhoneiro)" required />
+              </div>
+              <div class="form-group">
+                <textarea id="c-text" rows="2" class="form-control" placeholder="Escreva seu comentário..." required style="resize:none;"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Publicar comentário</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 8. Chamada para Outras Campanhas -->
+        <section class="footer-cta-bar">
+          <div>
+            <h2 style="font-size:20px; font-weight:800; margin-bottom:4px;">Veja outras campanhas do SOS Estradas</h2>
+            <p style="font-size:13.5px; color:#dbeafe;">Acesse a vitrine completa com 15 campanhas gratuitas sobre neblina, cinto, cansaço, capacete e ponto cego.</p>
+          </div>
+          <a
+            href="estradas_vitrine_campanhas.html"
+            class="btn btn-yellow"
+            onclick="handleHubLink(event)"
+          >
+            📂 Abrir Vitrine de Campanhas →
+          </a>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Rodapé Oficial -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>© Todos os direitos reservados | <strong>Estradas.com.br</strong> 2026</span>
+          <span>O portal de rodovias do Brasil • SOS Estradas</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE AMPLIAÇÃO DE ARTE                                            -->
+  <!-- ===================================================================== -->
+  <div id="art-modal" class="modal-overlay" onclick="if(event.target.id==='art-modal') closeArtModal()">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" onclick="closeArtModal()" aria-label="Fechar">✕</button>
+      <h3 id="modal-art-title" style="font-size:18px; font-weight:800; color:var(--blue); padding-right:28px;"></h3>
+      <p id="modal-art-specs" style="font-size:12px; font-weight:600; color:var(--text-muted); margin-top:2px;"></p>
+
+      <div id="modal-art-stage" class="modal-stage"></div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--blue); cursor:pointer;">
+          <input id="modal-brand-check" type="checkbox" onchange="updateModalPreview()" />
+          Exibir espaço [ SUA LOGO AQUI ]
+        </label>
+        <button id="modal-dl-btn" type="button" class="btn btn-primary btn-sm">⬇️ Baixar peça</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT PURO                                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DADOS E ESTADO DA APLICAÇÃO
+    // -----------------------------------------------------------------------
+    let downloadCount = 1428;
+    let currentVersion = 'ready'; // 'ready' | 'brand'
+    let currentModalFormatId = null;
+
+    const formats = [
+      {
+        id: 'feed',
+        title: 'Arte para Feed / WhatsApp',
+        specs: '1080 × 1080 px • PNG Alta Resolução',
+        desc: 'Ideal para Instagram, Facebook e envio rápido em grupos de WhatsApp.',
+        fileReady: 'sos_estradas_mega_feed_1080x1080.png',
+        fileBrand: 'sos_estradas_mega_feed_SUA_LOGO.png',
+        w: 220, h: 220
+      },
+      {
+        id: 'stories',
+        title: 'Arte para Stories / Status',
+        specs: '1080 × 1920 px • PNG Vertical',
+        desc: 'Formato em tela cheia para Stories do Instagram e Status do WhatsApp.',
+        fileReady: 'sos_estradas_mega_stories_1080x1920.png',
+        fileBrand: 'sos_estradas_mega_stories_SUA_LOGO.png',
+        w: 150, h: 266
+      },
+      {
+        id: 'cartaz',
+        title: 'Cartaz para Impressão (A3 / Mural)',
+        specs: 'PDF CMYK • 300 DPI',
+        desc: 'Ideal para SIPAT, murais de transportadoras, garagens e postos.',
+        fileReady: 'sos_estradas_mega_cartaz_A3.pdf',
+        fileBrand: 'sos_estradas_mega_cartaz_A3_SUA_LOGO.pdf',
+        w: 185, h: 260
+      },
+      {
+        id: 'banner',
+        title: 'Banner Horizontal / LinkedIn',
+        specs: '1200 × 628 px • PNG',
+        desc: 'Ideal para LinkedIn, portais de notícias, intranet e TV corporativa.',
+        fileReady: 'sos_estradas_mega_banner_1200x628.png',
+        fileBrand: 'sos_estradas_mega_banner_SUA_LOGO.png',
+        w: 280, h: 150
+      }
+    ];
+
+    const supporters = [
+      { name: 'Transportadora Rota Sul', city: 'Curitiba/PR', where: 'Frota e SIPAT' },
+      { name: 'Sindicato dos Motoristas de Campinas', city: 'Campinas/SP', where: 'Redes e Mural' },
+      { name: 'Auto Viação Serra Azul', city: 'Belo Horizonte/MG', where: 'Garagens e Intranet' }
+    ];
+
+    const poll = {
+      votedId: null,
+      total: 1124,
+      options: [
+        { id: 'p1', label: 'Excesso de velocidade', votes: 315 },
+        { id: 'p2', label: 'Celular ao volante', votes: 382 },
+        { id: 'p3', label: 'Ultrapassagem proibida', votes: 214 },
+        { id: 'p4', label: 'Cansaço e direção sob efeito de álcool/drogas', votes: 213 }
+      ]
+    };
+
+    const comments = [
+      {
+        id: 'cm1',
+        author: 'Roberto Mendes • Motorista carreteiro',
+        time: 'Há 2 horas',
+        text: 'Campanha necessária! Já baixei a versão para WhatsApp e mandei no grupo da transportadora. Os números da Mega-Sena fazem qualquer um parar para pensar.',
+        likes: 19,
+        liked: false
+      },
+      {
+        id: 'cm2',
+        author: 'Juliana Costa • RH / Segurança do Trabalho',
+        time: 'Há 5 horas',
+        text: 'Excelente ter o cartaz A3 com espaço para nossa logomarca. Vamos imprimir e colocar em todos os quadros da nossa SIPAT este mês.',
+        likes: 12,
+        liked: false
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. GERADOR DE ARTE VETORIAL SVG ("QUER APOSTAR SUA VIDA?")
+    // -----------------------------------------------------------------------
+    function buildPosterSVG(w, h, withLogoSpace) {
+      const isHorizontal = w > h;
+      const footerH = isHorizontal ? 34 : Math.round(h * 0.16);
+      const cx = isHorizontal ? w * 0.27 : w * 0.5;
+      const cy = isHorizontal ? (h - footerH) * 0.52 : (h - footerH) * 0.6;
+      const r = isHorizontal ? Math.min(w, h) * 0.27 : Math.min(w, h) * 0.24;
+
+      const footerSVG = withLogoSpace
+        ? `
+          <rect x="0" y="${h - footerH}" width="${w}" height="${footerH}" fill="#ffffff" />
+          <rect x="8" y="${h - footerH + 6}" width="${w * 0.42}" height="${footerH - 12}" rx="4" fill="#eef3fc" stroke="#002e8c" stroke-width="1.4" stroke-dasharray="4 3" />
+          <text x="${8 + (w * 0.21)}" y="${h - footerH / 2 + 3}" text-anchor="middle" fill="#002e8c" font-family="system-ui, sans-serif" font-size="${isHorizontal ? 7.8 : 7.2}" font-weight="800">[ SUA LOGO AQUI ]</text>
+          <text x="${w - 10}" y="${h - footerH / 2 + 3}" text-anchor="end" fill="#002e8c" font-family="system-ui, sans-serif" font-size="${isHorizontal ? 8.5 : 7.8}" font-weight="900" font-style="italic">SOS • ESTRADAS.com.br</text>
+        `
+        : `
+          <rect x="0" y="${h - footerH}" width="${w}" height="${footerH}" fill="#ffcc00" />
+          <text x="${w * 0.5}" y="${h - footerH / 2 + 4}" text-anchor="middle" fill="#002e8c" font-family="system-ui, sans-serif" font-size="${isHorizontal ? 9.5 : 8.5}" font-weight="900" font-style="italic">SOS  •  ESTRADAS.com.br  •  O TRÂNSITO AMIGO</text>
+        `;
+
+      const textSVG = isHorizontal
+        ? `
+          <text x="${w * 0.52}" y="${h * 0.28}" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="900">QUER APOSTAR</text>
+          <text x="${w * 0.52}" y="${h * 0.43}" fill="#ffcc00" font-family="system-ui, sans-serif" font-size="15" font-weight="900">SUA VIDA?</text>
+          <text x="${w * 0.52}" y="${h * 0.58}" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700">8 MIL VEZES MAIS CHANCES DE</text>
+          <text x="${w * 0.52}" y="${h * 0.68}" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="7.5" font-weight="700">MORRER NO TRÂNSITO QUE NA MEGA</text>
+        `
+        : `
+          <text x="${w * 0.5}" y="${h * 0.14}" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="${w < 170 ? 11 : 15.5}" font-weight="900">QUER APOSTAR SUA VIDA?</text>
+          <text x="${w * 0.5}" y="${h * 0.21}" text-anchor="middle" fill="#ffcc00" font-family="system-ui, sans-serif" font-size="${w < 170 ? 6.2 : 8}" font-weight="800">8 MIL VEZES MAIS CHANCES DE MORRER NO TRÂNSITO</text>
+          <text x="${w * 0.5}" y="${h * 0.26}" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="${w < 170 ? 5.8 : 7.2}" font-weight="700">DO QUE GANHAR NA MEGA DA VIRADA</text>
+        `;
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pôster Campanha Quer Apostar Sua Vida">
+          <defs>
+            <linearGradient id="bg_${w}_${h}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#090d16" />
+              <stop offset="60%" stop-color="#171923" />
+              <stop offset="100%" stop-color="#431407" />
+            </linearGradient>
+          </defs>
+          <rect width="${w}" height="${h}" fill="url(#bg_${w}_${h})" />
+          <!-- Faixas dramáticas laranja e amarelo -->
+          <line x1="-15" y1="${cy + r * 0.65}" x2="${w + 15}" y2="${cy - r * 0.5}" stroke="#f97316" stroke-width="${Math.max(5, h * 0.035)}" opacity="0.7" />
+          <line x1="-15" y1="${cy + r * 0.95}" x2="${w + 15}" y2="${cy - r * 0.2}" stroke="#ffcc00" stroke-width="2" stroke-dasharray="10 8" opacity="0.9" />
+          <!-- Pneu estilizado em formato de roleta -->
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#111827" stroke="#374151" stroke-width="${Math.max(5, r * 0.2)}" />
+          <circle cx="${cx}" cy="${cy}" r="${r * 0.68}" fill="#7f1d1d" stroke="#ffcc00" stroke-width="2.5" stroke-dasharray="6 4" />
+          <circle cx="${cx}" cy="${cy}" r="${r * 0.23}" fill="#ffcc00" />
+          <line x1="${cx - r * 0.56}" y1="${cy}" x2="${cx + r * 0.56}" y2="${cy}" stroke="#ffcc00" stroke-width="2" />
+          <line x1="${cx}" y1="${cy - r * 0.56}" x2="${cx}" y2="${cy + r * 0.56}" stroke="#ffcc00" stroke-width="2" />
+          <!-- Dados brancos -->
+          <rect x="${cx - r * 1.15}" y="${cy + r * 0.35}" width="${r * 0.42}" height="${r * 0.42}" rx="3" fill="#ffffff" transform="rotate(-14 ${cx - r} ${cy + r * 0.5})" />
+          <rect x="${cx + r * 0.72}" y="${cy - r * 0.85}" width="${r * 0.38}" height="${r * 0.38}" rx="3" fill="#ffffff" transform="rotate(18 ${cx + r * 0.9} ${cy - r * 0.65})" />
+          ${textSVG}
+          ${footerSVG}
+        </svg>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. CONTROLES DA BARRA DE APRESENTAÇÃO
+    // -----------------------------------------------------------------------
+    function setViewport(mode) {
+      const shell = document.getElementById('viewport-shell');
+      const btnD = document.getElementById('btn-desktop');
+      const btnM = document.getElementById('btn-mobile');
+      if (mode === 'mobile') {
+        shell.classList.add('mobile-frame');
+        btnM.classList.add('active');
+        btnD.classList.remove('active');
+        showToast('Modo Celular (390px) ativado');
+      } else {
+        shell.classList.remove('mobile-frame');
+        btnD.classList.add('active');
+        btnM.classList.remove('active');
+        showToast('Modo Desktop ativado');
+      }
+    }
+
+    function toggleUxNotes() {
+      const active = document.body.classList.toggle('show-ux-notes');
+      const btn = document.getElementById('btn-ux-notes');
+      btn.classList.toggle('active', active);
+      showToast(active ? '6 Notas de UX ativadas na página' : 'Notas de UX ocultadas');
+    }
+
+    function handleHubLink(e) {
+      const isIsolatedPreview = window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.location.href.includes('srcdoc');
+      if (isIsolatedPreview) {
+        e.preventDefault();
+        showToast('Na pasta local (com os dois arquivos juntos), este link abre: estradas_vitrine_campanhas.html');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CENTRAL DE DOWNLOADS INTEGRADA
+    // -----------------------------------------------------------------------
+    function setVersion(ver) {
+      currentVersion = ver;
+      document.getElementById('tab-ready').classList.toggle('active', ver === 'ready');
+      document.getElementById('tab-brand').classList.toggle('active', ver === 'brand');
+      renderFormats();
+      showToast(ver === 'brand'
+        ? 'Versão para Empresas ativada: espaço [ SUA LOGO AQUI ] visível nas 4 peças!'
+        : 'Versão Pronta para Redes e Uso Pessoal selecionada');
+    }
+
+    function renderFormats() {
+      const grid = document.getElementById('formats-grid');
+      const isBrand = currentVersion === 'brand';
+
+      grid.innerHTML = formats.map((f) => {
+        const fname = isBrand ? f.fileBrand : f.fileReady;
+        return `
+          <div class="format-card">
+            <div class="fmt-thumb" onclick="openArtModal('${f.id}')" title="Ampliar arte">
+              ${buildPosterSVG(f.w, f.h, isBrand)}
+            </div>
+            <div class="fmt-info">
+              <h3 class="fmt-title">${f.title}</h3>
+              <div class="fmt-specs">${f.specs}</div>
+              <p class="fmt-desc">${f.desc}</p>
+              <div class="fmt-file">${fname}</div>
+              <div class="fmt-actions">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openArtModal('${f.id}')">👁️ Ampliar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="downloadSingle('${fname}')">⬇️ Baixar peça</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function incrementDownloads() {
+      downloadCount += 1;
+      document.getElementById('hero-dl-count').textContent = downloadCount.toLocaleString('pt-BR');
+    }
+
+    function downloadSingle(fname) {
+      incrementDownloads();
+      showToast(`Download iniciado: ${fname}`);
+    }
+
+    function downloadZip() {
+      const box = document.getElementById('zip-progress');
+      const fill = document.getElementById('zip-fill');
+      const pctEl = document.getElementById('zip-pct');
+      const labelEl = document.getElementById('zip-label');
+
+      box.classList.add('visible');
+      fill.style.width = '0%';
+      pctEl.textContent = '0%';
+      labelEl.textContent = currentVersion === 'brand'
+        ? 'Compactando Kit Empresas (4 peças c/ espaço p/ logo)...'
+        : 'Compactando Kit Completo (4 peças em alta resolução)...';
+
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += 25;
+        fill.style.width = pct + '%';
+        pctEl.textContent = pct + '%';
+        if (pct >= 100) {
+          clearInterval(timer);
+          incrementDownloads();
+          labelEl.textContent = '✓ Kit_Campanha_MegaSena_SOS_Estradas.zip pronto!';
+          showToast('Pacote .ZIP (4 peças) baixado com sucesso!');
+          setTimeout(() => box.classList.remove('visible'), 2500);
+        }
+      }, 210);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. MODAL DE AMPLIAÇÃO DE ARTE
+    // -----------------------------------------------------------------------
+    function openArtModal(fmtId) {
+      currentModalFormatId = fmtId;
+      const f = formats.find((x) => x.id === fmtId);
+      if (!f) return;
+
+      document.getElementById('modal-art-title').textContent = f.title;
+      document.getElementById('modal-art-specs').textContent = f.specs;
+      document.getElementById('modal-brand-check').checked = (currentVersion === 'brand');
+      updateModalPreview();
+      document.getElementById('art-modal').classList.add('open');
+    }
+
+    function updateModalPreview() {
+      const f = formats.find((x) => x.id === currentModalFormatId);
+      if (!f) return;
+      const isBrand = document.getElementById('modal-brand-check').checked;
+      document.getElementById('modal-art-stage').innerHTML = buildPosterSVG(f.w * 1.4, f.h * 1.4, isBrand);
+      const fname = isBrand ? f.fileBrand : f.fileReady;
+      document.getElementById('modal-dl-btn').onclick = () => {
+        downloadSingle(fname);
+        closeArtModal();
+      };
+    }
+
+    function closeArtModal() {
+      document.getElementById('art-modal').classList.remove('open');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. EMPRESAS APOIADORAS, ENQUETE E COMENTÁRIOS
+    // -----------------------------------------------------------------------
+    function renderSupporters() {
+      document.getElementById('hero-sup-count').textContent = supporters.length;
+      const list = document.getElementById('supporters-list');
+      list.innerHTML = supporters.map((s) => `
+        <div class="sup-item">
+          <span>🏢 ${escapeHtml(s.name)} <span style="color:var(--text-muted); font-weight:600;">(${escapeHtml(s.city)})</span></span>
+          <span class="sup-tag">✓ ${escapeHtml(s.where)}</span>
+        </div>
+      `).join('');
+    }
+
+    function addSupporter(e) {
+      e.preventDefault();
+      const name = document.getElementById('sup-name').value.trim();
+      const city = document.getElementById('sup-city').value.trim();
+      const where = document.getElementById('sup-where').value;
+      if (!name || !city) return;
+
+      supporters.unshift({ name, city, where });
+      document.getElementById('supporter-form').reset();
+      renderSupporters();
+      showToast(`Obrigado! ${name} agora faz parte da lista de apoiadores.`);
+    }
+
+    function renderPoll() {
+      document.getElementById('poll-total').textContent = `${poll.total.toLocaleString('pt-BR')} votos`;
+      const container = document.getElementById('poll-options');
+      container.innerHTML = poll.options.map((o) => {
+        const voted = poll.votedId !== null;
+        const selected = poll.votedId === o.id;
+        const pct = voted ? Math.round((o.votes / poll.total) * 100) : 0;
+        return `
+          <button type="button" class="poll-btn ${selected ? 'selected' : ''}" ${voted ? 'disabled' : ''} onclick="votePoll('${o.id}')">
+            <div class="poll-fill" style="width:${voted ? pct : 0}%"></div>
+            <div class="poll-inner">
+              <span>${o.label}</span>
+              ${voted ? `<span style="color:var(--blue); font-weight:900;">${pct}%</span>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function votePoll(id) {
+      if (poll.votedId !== null) return;
+      const opt = poll.options.find((o) => o.id === id);
+      if (!opt) return;
+      opt.votes += 1;
+      poll.total += 1;
+      poll.votedId = id;
+      renderPoll();
+      showToast('Voto computado na enquete!');
+    }
+
+    function renderComments() {
+      const list = document.getElementById('comments-list');
+      list.innerHTML = comments.map((c) => `
+        <div class="comment-item">
+          <div class="comment-top">
+            <span class="comment-author">${escapeHtml(c.author)}</span>
+            <span class="comment-time">${c.time}</span>
+          </div>
+          <p class="comment-text">${escapeHtml(c.text)}</p>
+          <button type="button" class="like-btn ${c.liked ? 'liked' : ''}" onclick="toggleLike('${c.id}')">
+            👍 Curtir (${c.likes})
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleLike(id) {
+      const c = comments.find((x) => x.id === id);
+      if (!c) return;
+      c.liked = !c.liked;
+      c.likes += c.liked ? 1 : -1;
+      renderComments();
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const author = document.getElementById('c-author').value.trim();
+      const text = document.getElementById('c-text').value.trim();
+      if (!author || !text) return;
+
+      comments.unshift({
+        id: 'cm_' + Date.now(),
+        author,
+        time: 'Agora mesmo',
+        text,
+        likes: 1,
+        liked: true
+      });
+      document.getElementById('comment-form').reset();
+      renderComments();
+      showToast('Comentário publicado com sucesso!');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. UTILITÁRIOS (COPIAR LINK, TOAST, ESCAPE)
+    // -----------------------------------------------------------------------
+    function copyCampaignLink() {
+      const url = 'https://estradas.com.br/campanhas/voce-tem-8-mil-vezes-mais-chances-de-morrer-no-transito/';
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch (err) {}
+      showToast('Link da campanha copiado!');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeArtModal();
+    });
+
+    // Inicialização
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('hero-poster-svg').innerHTML = buildPosterSVG(360, 440, false);
+      renderFormats();
+      renderSupporters();
+      renderPoll();
+      renderComments();
+    });
+  </script>
+</body>
+</html>

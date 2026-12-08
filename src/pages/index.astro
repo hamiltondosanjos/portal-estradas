@@ -1,0 +1,72 @@
+---
+import { getRecentPosts } from '../lib/wordpress';
+import PortalLayout from '../layouts/PortalLayout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Poll from '../components/Poll.astro';
+import FeaturedComment from '../components/FeaturedComment.astro';
+import Icon from '../components/Icon.astro';
+import { getHomeCommunity } from '../lib/community';
+import { isDemoMode } from '../lib/wordpress';
+let posts: Awaited<ReturnType<typeof getRecentPosts>> | undefined;
+try { posts = await getRecentPosts(); } catch (error) { console.error('Erro ao consultar o WordPress local:', error); }
+const discussionPost = posts?.find(post => /pedágio/i.test(post.title.rendered)) ?? posts?.[0];
+let community: Awaited<ReturnType<typeof getHomeCommunity>> = { poll: null, featured: null };
+try { community = await getHomeCommunity(); } catch (error) { console.error('Erro na comunidade local:', error); }
+const featuredPost = posts?.find(p => p.slug === community.featured?.slug);
+---
+<PortalLayout title="Estradas.com.br — O portal de rodovias do Brasil" description="Notícias de rodovias, trânsito, pedágios e segurança. Informação para quem roda pelo Brasil.">
+  <div class="shortcuts"><nav class="wrap shortcut-inner" aria-label="Assuntos em destaque"><strong>Na sua rota</strong>{['BR-116', 'Pedágio', 'Obras', 'Segurança', 'Free Flow'].map(topic => <a href={`/?q=${encodeURIComponent(topic)}#noticias`}>{topic}<Icon name="arrow" /></a>)}</nav></div>
+  <div class="wrap home-content">
+    <h1 class="sr-only">Estradas — Notícias das rodovias do Brasil</h1>
+    {!posts ? <section class="notice" role="status"><h2>O WordPress local está indisponível</h2><p>Inicie o site estradas-headless no LocalWP e recarregue esta página para ver as notícias.</p><a class="button" href="/">Tentar novamente</a></section> : posts.length === 0 ? <section class="notice" role="status"><h2>A capa está pronta para receber notícias</h2><p>Publique uma notícia no WordPress local e recarregue esta página.</p></section> : <>
+      <section class="hero-grid" aria-label="Destaques principais">
+        {posts.slice(0, 4).map((post, index) => <NewsCard post={post} hero lead={index === 0} />)}
+      </section>
+      <section class="voice" id="voz-da-estrada" aria-labelledby="voice-title">
+        <div class="voice-heading"><div class="section-title"><span class="section-icon"><Icon name="message" /></span><div><h2 id="voice-title">Voz da Estrada</h2><p>A opinião de quem roda pelo Brasil todos os dias</p></div></div><span class="status-label">Espaço da comunidade</span></div>
+        <div class="voice-grid">
+          {community.poll ? <Poll compact poll={community.poll} /> : isDemoMode() ? <Poll compact /> : <div class="poll"><h3>Enquete do dia</h3><p>Aguarde a próxima pergunta da redação.</p></div>}
+          <FeaturedComment community={community} discussionPost={discussionPost} featuredPost={featuredPost} />
+        </div>
+      </section>
+      <div class="main-content-grid">
+        <section id="noticias" class="feed" aria-labelledby="feed-title">
+          <div class="feed-heading"><h2 id="feed-title"><span aria-hidden="true"></span>Últimas notícias</h2><p id="search-status" class="small muted" role="status">Informação para seguir em frente.</p></div>
+          <div class="feed-list">{posts.map(post => <NewsCard post={post} />)}</div>
+          <div class="notice" id="empty-search" hidden><h3>Nenhuma notícia encontrada</h3><p>Tente outra rodovia ou palavra.</p><button class="button" type="button" id="clear-search">Limpar busca</button></div>
+          <p class="feed-end small muted">Você está vendo as {posts.length} notícias mais recentes disponíveis neste laboratório.</p>
+          <noscript><p class="notice">A lista completa está disponível acima. Ative o JavaScript para usar a busca.</p></noscript>
+        </section>
+        <Sidebar posts={posts} />
+      </div>
+    </>}
+  </div>
+</PortalLayout>
+<script>
+  import { matchesNews } from '../lib/portal-ui';
+  const search = document.querySelector<HTMLInputElement>('#site-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-news-card]')];
+  function filterNews() {
+    const query = search?.value ?? '';
+    let count = 0;
+    cards.forEach(card => {
+      card.hidden = !matchesNews(card.dataset.search ?? '', card.dataset.category ?? '', query, 'Todas');
+      if (!card.hidden) count++;
+    });
+    const empty = document.querySelector<HTMLElement>('#empty-search');
+    if (empty) empty.hidden = count !== 0;
+    const status = document.querySelector('#search-status');
+    if (status) status.textContent = `${count} ${count === 1 ? 'notícia encontrada' : 'notícias encontradas'}${query ? ` para “${query}”` : ''}.`;
+    const url = new URL(location.href);
+    query ? url.searchParams.set('q', query) : url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  }
+  if (search) search.value = new URLSearchParams(location.search).get('q') ?? '';
+  if (cards.length) {
+    search?.addEventListener('input', filterNews);
+    document.querySelector('.search')?.addEventListener('submit', event => { event.preventDefault(); filterNews(); document.querySelector('#noticias')?.scrollIntoView(); });
+    document.querySelector('#clear-search')?.addEventListener('click', () => { if (search) search.value = ''; filterNews(); search?.focus(); });
+    filterNews();
+  }
+</script>

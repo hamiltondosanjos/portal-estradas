@@ -1,0 +1,38 @@
+---
+import Icon from '../Icon.astro';
+const reports = [
+  { author: 'Ricardo Almeida', road: 'SP-055', text: 'Obra com estreitamento de faixa na altura de Itanhaém, sentido Peruíbe. Trânsito lento por cerca de 2 km, redobrem a atenção.' },
+  { author: 'Cláudio Caminhoneiro', road: 'BR-116 (Régis)', text: 'Serra do Cafezal com neblina moderada no sentido Curitiba, mas pista fluindo bem sem pontos de parada.' },
+];
+---
+<section class="guide-reports" aria-labelledby="guide-reports-title">
+  <div class="guide-reports-heading"><h2 id="guide-reports-title"><Icon name="message" />Situação nas rodovias de SP — Relatos dos motoristas</h2><span>Exemplos do protótipo</span></div>
+  <div class="guide-reports-grid"><div id="guide-reports-list">{reports.map(report => <article class="guide-report"><div><strong>{report.author} <span>· {report.road}</span></strong><small>Relato ilustrativo</small></div><p>{report.text}</p></article>)}</div>
+    <div class="guide-report-form"><h3>Passou por algum bloqueio ou buraco em SP?</h3><p>Teste o envio de um relato. Ele fica só nesta página e é apagado ao recarregar.</p>
+      <form id="guide-report-form"><div class="guide-form-row"><label for="guide-report-name">Seu nome<input id="guide-report-name" type="text" placeholder="Ex.: Marcos" maxlength="80" required disabled /></label><label for="guide-report-road">Rodovia<input id="guide-report-road" type="text" placeholder="Ex.: SP-055" maxlength="60" required disabled /></label></div><label for="guide-report-text">Como está a rodovia?<textarea id="guide-report-text" rows="3" maxlength="2000" placeholder="Conte como está o trânsito, obra ou condição da pista…" required disabled></textarea></label><button type="submit" class="button" disabled><Icon name="message" />Testar publicação de relato</button></form>
+      <p id="guide-report-feedback" class="small" role="status"></p>
+    </div>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#guide-report-form')!;
+  const author = document.querySelector<HTMLInputElement>('#guide-report-name')!;
+  const road = document.querySelector<HTMLInputElement>('#guide-report-road')!;
+  const text = document.querySelector<HTMLTextAreaElement>('#guide-report-text')!;
+  const fields = [author, road, text];
+  fields.forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const field of fields) {
+      if (!field.value.trim()) { field.setCustomValidity('Preencha este campo.'); field.reportValidity(); return; }
+    }
+    const report = document.createElement('article'); report.className = 'guide-report';
+    const meta = document.createElement('div'), name = document.createElement('strong'), time = document.createElement('small'), body = document.createElement('p');
+    name.textContent = `${author.value.trim()} · ${road.value.trim().toUpperCase()}`;
+    time.textContent = 'Agora · teste local'; body.textContent = text.value.trim();
+    meta.append(name, time); report.append(meta, body);
+    document.querySelector('#guide-reports-list')!.prepend(report); form.reset();
+    document.querySelector('#guide-report-feedback')!.textContent = 'Relato incluído nesta prévia. Nenhum dado foi enviado ou publicado no site.';
+  });
+  form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLButtonElement>('input, textarea, button').forEach(control => control.disabled = false);
+</script>

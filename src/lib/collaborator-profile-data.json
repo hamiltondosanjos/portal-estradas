@@ -1,0 +1,392 @@
+{
+  "rodolfo": {
+    "id": "rodolfo",
+    "name": "Rodolfo Alberto Rizzotto",
+    "shortName": "Rodolfo",
+    "initials": "RR",
+    "badge1": "Fundador e Coordenador",
+    "badge2": "Jornalista desde 1987",
+    "bio": "Formado em Direito e Economia, com mestrado em Planificação em Roma, Itália. Desde 1987 atua também como jornalista. Tem centenas de artigos publicados, é autor de diversos estudos sobre segurança nas estradas e dos livros 'Recall – O que as montadoras não contam' e 'Acidentes Não Acontecem'. Criador da Revista das Estradas e Editor do Estradas.com.br, também é Coordenador do SOS Estradas e um dos fundadores da O Trânsito Amigo.",
+    "metrics": [
+      {
+        "val": "39+ anos",
+        "lbl": "Atuação jornalística"
+      },
+      {
+        "val": "120+",
+        "lbl": "Artigos e estudos"
+      },
+      {
+        "val": "2 livros",
+        "lbl": "Obras publicadas"
+      },
+      {
+        "val": "SOS Estradas",
+        "lbl": "Coordenador"
+      }
+    ],
+    "credentials": [
+      {
+        "icon": "edu",
+        "title": "Formação Acadêmica",
+        "text": "Direito, Economia e Mestrado em Planificação em Roma, Itália."
+      },
+      {
+        "icon": "news",
+        "title": "Liderança Editorial",
+        "text": "Criador da Revista das Estradas e Editor do portal Estradas.com.br."
+      },
+      {
+        "icon": "shield",
+        "title": "Segurança Viária",
+        "text": "Coordenador do SOS Estradas e um dos fundadores da O Trânsito Amigo."
+      }
+    ],
+    "specialties": [
+      "Segurança Viária",
+      "Legislação & PRF",
+      "Concessões & Pedágios",
+      "Ônibus & Rodovias",
+      "Vítimas de Trânsito"
+    ],
+    "books": [
+      {
+        "id": "b1",
+        "title": "Recall – O que as montadoras não contam",
+        "tag": "Livro • Segurança Automotiva",
+        "color1": "#002e8c",
+        "color2": "#1e40af",
+        "synopsis": "Uma investigação aprofundada sobre defeitos de fabricação em veículos, bastidores das campanhas de recall no Brasil e como a falta de transparência coloca motoristas em risco nas rodovias."
+      },
+      {
+        "id": "b2",
+        "title": "Acidentes Não Acontecem",
+        "tag": "Livro • Segurança Viária",
+        "color1": "#0f172a",
+        "color2": "#002e8c",
+        "synopsis": "Obra referência em segurança viária que demonstra por que a maioria das tragédias no trânsito são sinistros evitáveis — resultado de falhas de fiscalização, infraestrutura e comportamento."
+      }
+    ],
+    "featured": {
+      "id": "r-art1",
+      "title": "Governo quer acabar com a PRF?",
+      "date": "11/02/2025",
+      "readTime": "5 min de leitura",
+      "audioDuration": "04:30",
+      "comments": 84,
+      "category": "Legislação & PRF",
+      "theme": "prf",
+      "summary": "Essa foi a impressão que ficou ao analisarmos a Proposta de Emenda à Constituição (PEC) capitaneada pelo ministro da Justiça e Segurança Pública, Ricardo Lewandowski, e seus impactos na fiscalização das rodovias federais.",
+      "fullPreview": "A proposta de reformulação das forças de segurança pública reacendeu o alerta entre especialistas em segurança viária. Reduzir a autonomia ou descaracterizar a atuação especializada da Polícia Rodoviária Federal (PRF) nas rodovias federais pode comprometer diretamente a fiscalização de excesso de velocidade, embriaguez ao volante e transporte clandestino de passageiros."
+    },
+    "articles": [
+      {
+        "id": "r-art1",
+        "title": "Governo quer acabar com a PRF?",
+        "date": "11/02/2025",
+        "sortDate": 20250211,
+        "category": "Legislação & PRF",
+        "comments": 84,
+        "audio": "4 min",
+        "theme": "prf",
+        "summary": "Análise sobre a PEC da Segurança Pública e seus impactos na fiscalização das rodovias federais."
+      },
+      {
+        "id": "r-art2",
+        "title": "No país do 'lugar de fala', as vítimas de trânsito são esquecidas",
+        "date": "05/12/2024",
+        "sortDate": 20241205,
+        "category": "Vítimas de Trânsito",
+        "comments": 47,
+        "audio": "5 min",
+        "theme": "victims",
+        "summary": "Reflexão sobre o 3º Seminário Internacional de Segurança do Trânsito da Senatran e a ausência de voz das famílias."
+      },
+      {
+        "id": "r-art3",
+        "title": "Editorial: Onde está a transparência das agências reguladoras e concessionárias de rodovias?",
+        "date": "15/06/2024",
+        "sortDate": 20240615,
+        "category": "Concessões & Pedágios",
+        "comments": 63,
+        "audio": "6 min",
+        "theme": "toll",
+        "summary": "Por que dados essenciais de sinistros, obras e tarifas da ANTT e ARTESP precisam ser abertos à sociedade."
+      },
+      {
+        "id": "r-art4",
+        "title": "O dia em que esqueceram das vítimas de trânsito",
+        "date": "21/11/2023",
+        "sortDate": 20231121,
+        "category": "Vítimas de Trânsito",
+        "comments": 39,
+        "audio": "4 min",
+        "theme": "victims",
+        "summary": "No Dia Mundial em Memória das Vítimas de Trânsito, autoridades voltaram a deixar a preservação da vida em segundo plano."
+      },
+      {
+        "id": "r-art5",
+        "title": "Entenda por que temos tantas tragédias de ônibus nas rodovias brasileiras",
+        "date": "24/01/2021",
+        "sortDate": 20210124,
+        "category": "Ônibus & Rodovias",
+        "comments": 112,
+        "audio": "7 min",
+        "theme": "bus",
+        "summary": "Fadiga de motoristas, transporte clandestino e falta de fiscalização eficaz explicam por que não são acidentes, mas tragédias anunciadas."
+      }
+    ],
+    "extraArticle": {
+      "id": "r-art6",
+      "title": "Por que o exame toxicológico salva vidas nas rodovias federais",
+      "date": "18/09/2023",
+      "sortDate": 20230918,
+      "category": "Segurança Viária",
+      "comments": 58,
+      "audio": "5 min",
+      "theme": "safety",
+      "summary": "Dados oficiais mostram a queda expressiva de sinistros envolvendo caminhões após a obrigatoriedade do exame toxicológico."
+    },
+    "qa": [
+      {
+        "id": "qa-r1",
+        "user": "Marcos Vinícius • Ribeirão Preto/SP",
+        "q": "Se um motorista sofre um acidente por causa de um animal solto em rodovia pedagiada, a concessionária é responsável?",
+        "a": "Sim. A jurisprudência consolidada entende que a concessionária tem o dever objetivo de garantir a segurança e a integridade da pista. É fundamental registrar o boletim de ocorrência, fotografar o local e acionar o socorro da própria rodovia para documentar o fato.",
+        "useful": 42,
+        "voted": false
+      },
+      {
+        "id": "qa-r2",
+        "user": "Luciana Ferreira • Belo Horizonte/MG",
+        "q": "Como o passageiro pode saber antes de embarcar se um ônibus interestadual é regular ou clandestino?",
+        "a": "Antes de comprar a passagem ou embarcar, o passageiro pode consultar a placa do veículo diretamente no aplicativo ou portal da ANTT. Ônibus clandestinos costumam operar sem seguro obrigatório, sem revisão periódica e com motoristas em jornada excessiva.",
+        "useful": 31,
+        "voted": false
+      }
+    ]
+  },
+  "garonce": {
+    "id": "garonce",
+    "name": "Francisco Garonce",
+    "shortName": "Francisco",
+    "initials": "FG",
+    "badge1": "Especialista em Legislação",
+    "badge2": "Professor & Analista de CTB",
+    "bio": "Especialista em Legislação de Trânsito, Código de Trânsito Brasileiro (CTB) e resoluções do Contran. Professor e palestrante dedicado à educação viária e à tradução clara das regras de multas, CNH e pedágio eletrônico para motoristas de todo o país.",
+    "metrics": [
+      {
+        "val": "20+ anos",
+        "lbl": "Educação no trânsito"
+      },
+      {
+        "val": "89+",
+        "lbl": "Artigos publicados"
+      },
+      {
+        "val": "CTB",
+        "lbl": "Especialista"
+      },
+      {
+        "val": "Verificado",
+        "lbl": "Colaborador"
+      }
+    ],
+    "credentials": [
+      {
+        "icon": "edu",
+        "title": "Especialidade Técnica",
+        "text": "Interpretação do Código de Trânsito Brasileiro (CTB) e Resoluções do Contran."
+      },
+      {
+        "icon": "news",
+        "title": "Educação Viária",
+        "text": "Professor e palestrante em formação de condutores e cursos de reciclagem."
+      },
+      {
+        "icon": "shield",
+        "title": "Consultoria ao Motorista",
+        "text": "Colunista do Estradas.com.br sobre CNH, infrações e pedágio Free Flow."
+      }
+    ],
+    "specialties": [
+      "Legislação & PRF",
+      "Segurança Viária",
+      "Concessões & Pedágios"
+    ],
+    "books": [
+      {
+        "id": "bg1",
+        "title": "Guia Prático do CTB para Motoristas",
+        "tag": "Publicação • Legislação",
+        "color1": "#002e8c",
+        "color2": "#0284c7",
+        "synopsis": "Manual descomplicado com as principais mudanças recentes no Código de Trânsito Brasileiro, pontuação na CNH e defesa de autuações."
+      }
+    ],
+    "featured": {
+      "id": "g-art1",
+      "title": "Pedágio Free Flow: quando o atraso no pagamento vira multa grave na CNH?",
+      "date": "18/02/2025",
+      "readTime": "4 min de leitura",
+      "audioDuration": "03:50",
+      "comments": 61,
+      "category": "Concessões & Pedágios",
+      "theme": "toll",
+      "summary": "Entenda o prazo oficial de 30 dias estabelecido pelo Contran, como consultar a placa e em quais casos o motorista pode recorrer de autuações indevidas.",
+      "fullPreview": "Com a expansão dos pórticos sem cancela, muitos motoristas ainda confundem o prazo de quitação da tarifa avulsa. O Artigo 209-A do CTB prevê infração grave e 5 pontos na CNH para evasão, mas exige sinalização clara no trecho."
+    },
+    "articles": [
+      {
+        "id": "g-art1",
+        "title": "Pedágio Free Flow: quando o atraso no pagamento vira multa grave na CNH?",
+        "date": "18/02/2025",
+        "sortDate": 20250218,
+        "category": "Concessões & Pedágios",
+        "comments": 61,
+        "audio": "4 min",
+        "theme": "toll",
+        "summary": "Prazos, regras do Contran e direitos do motorista nos pórticos eletrônicos."
+      },
+      {
+        "id": "g-art2",
+        "title": "Exame toxicológico e novas regras da CNH: tire todas as suas dúvidas",
+        "date": "10/01/2025",
+        "sortDate": 20250110,
+        "category": "Legislação & PRF",
+        "comments": 54,
+        "audio": "5 min",
+        "theme": "prf",
+        "summary": "Quem precisa fazer o exame periódico e como evitar a multa automática de balcão."
+      },
+      {
+        "id": "g-art3",
+        "title": "Farol baixo nas rodovias: onde ainda é obrigatório durante o dia?",
+        "date": "02/11/2024",
+        "sortDate": 20241102,
+        "category": "Segurança Viária",
+        "comments": 37,
+        "audio": "3 min",
+        "theme": "safety",
+        "summary": "A diferença entre pista simples e pista dupla após a atualização do CTB."
+      }
+    ],
+    "extraArticle": null,
+    "qa": [
+      {
+        "id": "qa-g1",
+        "user": "Eduardo Silva • Curitiba/PR",
+        "q": "Recebi uma multa por não pagar Free Flow, mas não havia placa informando o site da concessionária. Posso recorrer?",
+        "a": "Sim. A resolução do Contran exige sinalização clara e visível informando a existência do sistema e os canais de pagamento. Fotos do trecho ajudam muito na defesa prévia.",
+        "useful": 27,
+        "voted": false
+      }
+    ]
+  },
+  "diniz": {
+    "id": "diniz",
+    "name": "Fernando Diniz",
+    "shortName": "Fernando",
+    "initials": "FD",
+    "badge1": "Presidente da Trânsito Amigo",
+    "badge2": "Ativista de Segurança Viária",
+    "bio": "Presidente da Associação Trânsito Amigo e referência nacional na defesa das vítimas de sinistros rodoviários. Atua há décadas em campanhas de conscientização, fortalecimento da Lei Seca e educação para um trânsito mais humano.",
+    "metrics": [
+      {
+        "val": "25+ anos",
+        "lbl": "Defesa da vida"
+      },
+      {
+        "val": "68+",
+        "lbl": "Artigos publicados"
+      },
+      {
+        "val": "Lei Seca",
+        "lbl": "Atuação nacional"
+      },
+      {
+        "val": "Verificado",
+        "lbl": "Colaborador"
+      }
+    ],
+    "credentials": [
+      {
+        "icon": "shield",
+        "title": "Liderança Social",
+        "text": "Presidente da Associação Trânsito Amigo, referência no acolhimento às vítimas."
+      },
+      {
+        "icon": "news",
+        "title": "Campanhas Nacionais",
+        "text": "Articulador de ações do Maio Amarelo e debates no Congresso Nacional."
+      },
+      {
+        "icon": "edu",
+        "title": "Educação Viária",
+        "text": "Palestrante sobre prevenção de sinistros e responsabilidade ao volante."
+      }
+    ],
+    "specialties": [
+      "Vítimas de Trânsito",
+      "Segurança Viária",
+      "Legislação & PRF"
+    ],
+    "books": [
+      {
+        "id": "bd1",
+        "title": "Vidas no Trânsito: Histórias e Prevenção",
+        "tag": "Obra • Conscientização",
+        "color1": "#14532d",
+        "color2": "#002e8c",
+        "synopsis": "Coletânea de relatos reais e propostas práticas para transformar a cultura de segurança nas ruas e rodovias brasileiras."
+      }
+    ],
+    "featured": {
+      "id": "d-art1",
+      "title": "O impacto humano dos sinistros evitáveis nas rodovias federais",
+      "date": "22/01/2025",
+      "readTime": "5 min de leitura",
+      "audioDuration": "04:45",
+      "comments": 44,
+      "category": "Vítimas de Trânsito",
+      "theme": "victims",
+      "summary": "Por trás de cada estatística anual existem famílias inteiras transformadas para sempre. Veja por que a impunidade ainda estimula comportamentos de risco.",
+      "fullPreview": "Quando tratamos mortes nas rodovias apenas como números frios, perdemos a dimensão real da tragédia brasileira. Fiscalização rigorosa e educação contínua são os únicos caminhos comprovados."
+    },
+    "articles": [
+      {
+        "id": "d-art1",
+        "title": "O impacto humano dos sinistros evitáveis nas rodovias federais",
+        "date": "22/01/2025",
+        "sortDate": 20250122,
+        "category": "Vítimas de Trânsito",
+        "comments": 44,
+        "audio": "5 min",
+        "theme": "victims",
+        "summary": "A importância de colocar as famílias e a preservação da vida no centro das políticas públicas."
+      },
+      {
+        "id": "d-art2",
+        "title": "Álcool e direção: por que a fiscalização precisa ser constante o ano todo",
+        "date": "14/10/2024",
+        "sortDate": 20241014,
+        "category": "Segurança Viária",
+        "comments": 33,
+        "audio": "4 min",
+        "theme": "safety",
+        "summary": "Balanço das operações da Lei Seca e o efeito direto da certeza da punição."
+      }
+    ],
+    "extraArticle": null,
+    "qa": [
+      {
+        "id": "qa-d1",
+        "user": "Patrícia Moura • Rio de Janeiro/RJ",
+        "q": "Como empresas podem levar palestras de conscientização da Trânsito Amigo para seus motoristas?",
+        "a": "Basta entrar em contato pelos canais da Trânsito Amigo ou pelo Fale Conosco do Estradas.com.br. Realizamos encontros presenciais e online focados em direção defensiva.",
+        "useful": 19,
+        "voted": false
+      }
+    ]
+  }
+}

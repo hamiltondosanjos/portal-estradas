@@ -1,0 +1,16 @@
+---
+import { experts } from '../../lib/collaborators-data';
+import Icon from '../Icon.astro';
+---
+<dialog class="collab-dialog" id="collab-ask-dialog" aria-labelledby="collab-ask-title" aria-describedby="collab-ask-note">
+  <button class="collab-close" type="button" data-close-dialog aria-label="Fechar pergunta">×</button>
+  <h2 id="collab-ask-title"><Icon name="message" />Pergunte a Quem Entende</h2>
+  <p class="collab-modal-sub" id="collab-ask-note">Teste sua pergunta nesta página. Nenhum dado será enviado à redação ou ao especialista; recarregar apaga o teste.</p>
+  <form id="collab-ask-form">
+    <label for="collab-ask-expert">Escolha o especialista<select id="collab-ask-expert" disabled><option value="">Qualquer especialista disponível</option>{experts.map(expert => <option value={expert.id}>{expert.name} — {expert.category}</option>)}</select></label>
+    <label for="collab-ask-name">Seu nome<input id="collab-ask-name" type="text" maxlength="80" placeholder="Ex.: Carlos Eduardo" required disabled /></label>
+    <label for="collab-ask-email">Seu e-mail <span>(opcional neste teste)</span><input id="collab-ask-email" type="email" maxlength="254" placeholder="seuemail@exemplo.com" disabled /></label>
+    <label for="collab-ask-question">Sua dúvida<textarea id="collab-ask-question" rows="4" maxlength="2000" placeholder="Descreva sua dúvida sobre trânsito, rodovias ou legislação…" required disabled></textarea></label>
+    <div class="collab-dialog-actions"><button type="button" class="collab-secondary" data-close-dialog>Cancelar</button><button type="submit" class="button" disabled>Testar envio de dúvida</button></div>
+  </form>
+</dialog>

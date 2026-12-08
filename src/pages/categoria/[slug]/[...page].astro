@@ -1,0 +1,48 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getAllPosts, getCategories } from '../../../lib/wordpress';
+import { createCategoryPages, categoryUrl } from '../../../lib/category-archive';
+import { mergeMenuCategories } from '../../../lib/navigation';
+import { getHomeCommunity } from '../../../lib/community';
+import PortalLayout from '../../../layouts/PortalLayout.astro';
+import NewsCard from '../../../components/NewsCard.astro';
+import CategorySidebar from '../../../components/CategorySidebar.astro';
+
+export const getStaticPaths = (async () => {
+  const [wpCategories, allPosts] = await Promise.all([getCategories(), getAllPosts()]);
+  const categories = mergeMenuCategories(wpCategories);
+  return createCategoryPages(categories, allPosts).map(page => ({
+    params: { slug: decodeURI(page.category.slug), page: page.currentPage === 1 ? undefined : String(page.currentPage) },
+    props: { ...page, categories, allPosts },
+  }));
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { category, posts, categories, allPosts, total, currentPage, pageCount } = Astro.props;
+let community: Awaited<ReturnType<typeof getHomeCommunity>> = { poll: null, featured: null };
+try { community = await getHomeCommunity(); } catch (error) { console.error('Comunidade local indisponível:', error); }
+const first = total ? (currentPage - 1) * 10 + 1 : 0;
+const last = Math.min(currentPage * 10, total);
+---
+<PortalLayout title={`${category.name}${currentPage > 1 ? ` — Página ${currentPage}` : ''} | Estradas.com.br`} description={category.description || `Notícias de ${category.name} no Estradas.com.br.`} activeCategory={category.slug} categories={categories}>
+  <div class="wrap category-page">
+    <nav class="breadcrumbs" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">{category.name}</span></nav>
+    <header class="category-heading"><h1>{category.name}</h1>{category.description && <p>{category.description}</p>}<p class="small muted">{total} {total === 1 ? 'notícia' : 'notícias'}{currentPage > 1 && ` · Página ${currentPage} de ${pageCount}`}</p></header>
+    <nav class="category-links" aria-label="Categorias">{categories.map(item => <a href={categoryUrl(item.slug)} aria-current={item.id === category.id ? 'page' : undefined}>{item.name}</a>)}</nav>
+    <div class="main-content-grid category-layout">
+      <section class="feed category-feed" aria-labelledby="category-list-title">
+        <h2 id="category-list-title" class="sr-only">Publicações desta categoria</h2>
+        {posts.length ? <>
+          <div class="feed-list">{posts.map(post => <NewsCard post={post} />)}</div>
+          <div class="archive-footer"><p class="small muted">Mostrando {first}–{last} de {total} notícias.</p>
+            {pageCount > 1 && <nav class="pagination" aria-label="Páginas de notícias">
+              {currentPage > 1 && <a href={categoryUrl(category.slug, currentPage - 1)} rel="prev">← Anterior</a>}
+              <span aria-current="page">{currentPage} de {pageCount}</span>
+              {currentPage < pageCount && <a href={categoryUrl(category.slug, currentPage + 1)} rel="next">Próxima →</a>}
+            </nav>}
+          </div>
+        </> : <div class="notice" role="status"><h3>Nenhuma notícia nesta categoria por enquanto</h3><p>As publicações desta editoria aparecerão aqui.</p><a class="button" href="/">Voltar para a capa</a></div>}
+      </section>
+      <CategorySidebar posts={allPosts} community={community} />
+    </div>
+  </div>
+</PortalLayout>
