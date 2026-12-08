@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getAllPosts, getCategories } from '../src/lib/wordpress.ts';
-import { createCategoryPages } from '../src/lib/category-archive.ts';
+import { categoryPath, categoryUrl, createCategoryPages, postUrl } from '../src/lib/category-archive.ts';
 
 const categories = [
   { id: 1, name: 'Notícias', slug: 'noticias', parent: 0, description: '' },
@@ -9,6 +9,15 @@ const categories = [
   { id: 3, name: 'Sem notícias', slug: 'vazia', parent: 0, description: '' },
 ];
 const posts = Array.from({ length: 23 }, (_, i) => ({ id: i, slug: `noticia-${i}`, categories: i % 2 ? [1, 2] : [1] }));
+
+test('URLs de matérias, categorias e paginação espelham o padrão do estradas.com.br', () => {
+  assert.equal(postUrl('obras-na-br-116'), '/obras-na-br-116/');
+  assert.equal(categoryPath(categories[0], categories), 'noticias');
+  assert.equal(categoryPath(categories[1], categories), 'noticias/obras');
+  assert.equal(categoryUrl('noticias'), '/noticias/');
+  assert.equal(categoryUrl('noticias', 2), '/noticias/page/2/');
+  assert.equal(categoryUrl('sosestradas/artigos', 3), '/sosestradas/artigos/page/3/');
+});
 
 test('arquivo inclui subcategorias, evita duplicação e pagina todas as notícias', () => {
   const pages = createCategoryPages(categories, posts);

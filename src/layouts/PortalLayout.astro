@@ -1,6 +1,6 @@
 ---
 import '../styles/portal.css';
-import { isDemoMode, getCategories } from '../lib/wordpress';
+import { isDemoMode, isStagingMode, getCategories } from '../lib/wordpress';
 import type { WordPressCategory } from '../lib/wordpress';
 import { buildNavigation } from '../lib/navigation';
 import Icon from '../components/Icon.astro';
@@ -30,7 +30,7 @@ const navigationLinks = buildNavigation(categories, {
   </head>
   <body class:list={{ 'is-article': article, 'is-guide': guide }}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <div class="environment"><div class="wrap">Projeto local <span aria-hidden="true">·</span> {environmentLabel ?? (tolls ? 'Prévia do SIPE' : guide ? 'Prévia do guia de rodovias' : isDemoMode() ? 'Demonstração com textos fictícios' : 'Conteúdo do WordPress local')}</div></div>
+    <div class="environment"><div class="wrap">{isStagingMode() ? 'Homologação' : 'Projeto local'} <span aria-hidden="true">·</span> {environmentLabel ?? (tolls ? 'Prévia do SIPE' : guide ? 'Prévia do guia de rodovias' : isDemoMode() ? 'Demonstração com textos fictícios' : isStagingMode() ? 'Conteúdo somente leitura de Estradas.com.br' : 'Conteúdo do WordPress local')}</div></div>
     <header class="masthead">
       <div class="wrap masthead-inner">
         <a class="brand" href="/" aria-label="Estradas.com.br — página inicial"><img src="/images/estradas-logo.png" alt="Estradas.com.br — O portal de rodovias do Brasil" width="400" height="100" /></a>
@@ -80,7 +80,7 @@ const navigationLinks = buildNavigation(categories, {
         <div><h2>Editorias</h2><div class="footer-links">{navigationLinks.map(item => <a href={item.href}>{item.label}</a>)}</div></div>
         <div><h2>Juntos na estrada</h2><p>Um espaço para motoristas,<br />caminhoneiros e viajantes.</p><a class="footer-cta" href="/#voz-da-estrada">Conheça a Voz da Estrada <Icon name="arrow" /></a></div>
       </div>
-      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Estradas.com.br</span><span>Ambiente de desenvolvimento local</span></div>
+      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Estradas.com.br</span><span>{isStagingMode() ? 'Ambiente de homologação (noindex)' : 'Ambiente de desenvolvimento local'}</span></div>
     </footer>
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');

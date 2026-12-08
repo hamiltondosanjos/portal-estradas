@@ -9,6 +9,8 @@
     "test": "node --test tests/*.test.mjs",
     "preview:demo": "astro preview --outDir dist-demo --background --host 127.0.0.1 --port 4322",
     "build:demo": "node scripts/demo.mjs build --outDir dist-demo",
+    "build:staging": "node scripts/staging.mjs build --outDir dist-staging",
+    "preview:staging": "astro preview --outDir dist-staging --background --host 127.0.0.1 --port 4323",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

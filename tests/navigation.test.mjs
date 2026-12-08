@@ -17,7 +17,7 @@ test('menu principal traz os 6 itens na ordem definida e conecta páginas existe
 	);
 	assert.equal(nav[0].href, '/');
 	assert.equal(nav[0].active, true);
-	assert.equal(nav[1].href, '/categoria/noticias/');
+	assert.equal(nav[1].href, '/noticias/');
 	assert.equal(nav[2].href, '/informacoes-das-estradas/');
 	assert.equal(nav[3].href, '/pedagios/');
 	assert.equal(nav[4].href, '/sos-estradas/');
@@ -32,20 +32,32 @@ test('submenu SOS Estradas lista os 13 itens na ordem do protótipo com links co
 		sos.children.map(item => [item.label, item.href]),
 		[
 			['Quem Somos', '/sos-estradas/quem-somos/'],
-			['Artigos', '/categoria/artigos/'],
+			['Artigos', '/artigos/'],
 			['Campanhas', '/sos-estradas/campanhas-educativas/'],
 			['Colaboradores', '/colaboradores/'],
-			['Destaques', '/categoria/destaque/'],
-			['Entrevistas', '/categoria/entrevistas/'],
+			['Destaques', '/destaque/'],
+			['Entrevistas', '/entrevistas/'],
 			['Estatísticas e estudos internacionais', '/sos-estradas/estudos-e-pesquisas/#internacionais'],
 			['Estatísticas e estudos brasileiros', '/sos-estradas/estudos-e-pesquisas/#estudos-nacionais'],
-			['Estudos de terceiros', '/categoria/estudos-de-terceiros/'],
+			['Estudos de terceiros', '/estudos-de-terceiros/'],
 			['Estudos', '/sos-estradas/estudos-e-pesquisas/'],
-			['PodCasts', '/categoria/podcasts/'],
-			['S.O.S Notícias', '/categoria/sos-noticias/'],
+			['PodCasts', '/podcasts/'],
+			['S.O.S Notícias', '/s-o-s-noticias/'],
 			['Dia Mundial das Vítimas de Trânsito', '/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/'],
 		],
 	);
+});
+
+test('submenu respeita hierarquia de subcategorias como no estradas.com.br', () => {
+	const hierarchical = [
+		...wpCategories,
+		{ id: 2, name: 'Artigos', slug: 'artigos', description: '', parent: 6 },
+		{ id: 8104, name: 'S.O.S Notícias', slug: 's-o-s-noticias', description: '', parent: 6 },
+	];
+	const nav = buildNavigation(hierarchical, { pathname: '/' });
+	const sos = nav.find(item => item.label === 'SOS Estradas');
+	assert.equal(sos?.children?.find(c => c.label === 'Artigos')?.href, '/sosestradas/artigos/');
+	assert.equal(sos?.children?.find(c => c.label === 'S.O.S Notícias')?.href, '/sosestradas/s-o-s-noticias/');
 });
 
 test('estado ativo marca corretamente páginas internas, subpáginas e categorias do submenu', () => {
@@ -72,7 +84,7 @@ test('estado ativo marca corretamente páginas internas, subpáginas e categoria
 	assert.equal(sosAbout?.children?.find(c => c.label === 'Quem Somos')?.active, true);
 
 	const onCategory = buildNavigation(wpCategories, {
-		pathname: '/categoria/artigos/',
+		pathname: '/artigos/',
 		activeCategory: 'artigos',
 	});
 	const sosCat = onCategory.find(item => item.label === 'SOS Estradas');
@@ -80,7 +92,7 @@ test('estado ativo marca corretamente páginas internas, subpáginas e categoria
 	assert.equal(sosCat?.children?.find(c => c.label === 'Artigos')?.active, true);
 
 	const onArticle = buildNavigation(wpCategories, {
-		pathname: '/noticias/qualquer-materia/',
+		pathname: '/qualquer-materia/',
 		article: true,
 	});
 	assert.equal(onArticle.find(item => item.label === 'Notícias')?.active, true);

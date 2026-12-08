@@ -1,5 +1,5 @@
 import type { WordPressCategory } from './wordpress.ts';
-import { categoryUrl } from './category-archive.ts';
+import { categoryPath, categoryUrl } from './category-archive.ts';
 
 export interface NavSubItem {
 	label: string;
@@ -62,7 +62,7 @@ const SOS_ESTRADAS_CHILDREN: NavDefinition[] = [
 		matchPaths: ['/sos-estradas/estudos-e-pesquisas/', '/estudos/'],
 	},
 	{ label: 'PodCasts', categorySlug: 'podcasts' },
-	{ label: 'S.O.S Notícias', categorySlug: 'sos-noticias', categoryNames: ['S.O.S Notícias', 'SOS Notícias'] },
+	{ label: 'S.O.S Notícias', categorySlug: 's-o-s-noticias', categoryNames: ['S.O.S Notícias', 'SOS Notícias'] },
 	{
 		label: 'Dia Mundial das Vítimas de Trânsito',
 		href: '/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/',
@@ -204,7 +204,8 @@ export function buildNavigation(categories: WordPressCategory[], ctx: Navigation
 			const children: NavSubItem[] = def.children.map(child => {
 				const matched = findMatchingCategory(child, categories);
 				const slug = matched?.slug ?? child.categorySlug;
-				const href = child.href ?? categoryUrl(slug!);
+				const path = matched ? categoryPath(matched, categories) : slug;
+				const href = child.href ?? categoryUrl(path!);
 				const active = isDefinitionActive(child, slug, ctx, normalizedPath);
 				return { label: child.label, href, active };
 			});
@@ -224,7 +225,8 @@ export function buildNavigation(categories: WordPressCategory[], ctx: Navigation
 
 		const matched = findMatchingCategory(def, categories);
 		const slug = matched?.slug ?? def.categorySlug;
-		const href = def.href ?? categoryUrl(slug!);
+		const path = matched ? categoryPath(matched, categories) : slug;
+		const href = def.href ?? categoryUrl(path!);
 		const active = isDefinitionActive(def, slug, ctx, normalizedPath);
 		return { label: def.label, href, active };
 	});

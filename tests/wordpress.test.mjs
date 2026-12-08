@@ -109,3 +109,47 @@ test('a capa usa imagem local, data original e categoria; ignora imagem de produ
     assert.equal(posts[1].image, undefined);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test('modo homologação lê estradas.com.br em GET somente leitura com limite de 50 posts e recusa origens fora da allowlist', async () => {
+  const originalFetch = globalThis.fetch;
+  const calls = [];
+  process.env.ESTRADAS_STAGING = 'true';
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url: new URL(url), options });
+    return Response.json([
+      {
+        id: 99,
+        slug: 'obra-br-116',
+        title: { rendered: 'Obra na BR-116' },
+        content: { rendered: '<p>Texto</p>' },
+        yoast_head_json: { title: 'Obra na BR-116 | Estradas', description: 'Resumo SEO' },
+        _embedded: {
+          'wp:featuredmedia': [{ source_url: 'https://estradas.com.br/wp-content/uploads/foto.webp', alt_text: 'Foto' }],
+          'wp:term': [[{ taxonomy: 'category', name: 'Artigos', slug: 'artigos', link: 'https://estradas.com.br/sosestradas/artigos/' }]],
+        },
+      },
+    ], { headers: { 'X-WP-TotalPages': '200' } });
+  };
+  try {
+    const { getAllPosts, getWordPressOrigin } = await import('../src/lib/wordpress.ts');
+    const posts = await getAllPosts();
+    assert.equal(posts.length, 1);
+    assert.equal(posts[0].image?.url, 'https://estradas.com.br/wp-content/uploads/foto.webp');
+    assert.equal(posts[0].categoryPath, 'sosestradas/artigos');
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url.origin, 'https://estradas.com.br');
+    assert.equal(calls[0].url.searchParams.get('per_page'), '50');
+    assert.equal(calls[0].options.method, 'GET');
+    assert.equal(calls[0].options.redirect, 'error');
+    const seo = await getPostSeo(99, posts[0]);
+    assert.equal(seo.title, 'Obra na BR-116 | Estradas');
+    assert.equal(calls.length, 1); // não faz requisição extra quando yoast_head_json já veio no post
+    assert.deepEqual(await getPostContext(99), { roads: [], locations: [], sources: [], traffic: undefined });
+    process.env.ESTRADAS_WP_ORIGIN = 'https://evil.example.com';
+    assert.throws(() => getWordPressOrigin(), /não permitida/i);
+  } finally {
+    delete process.env.ESTRADAS_STAGING;
+    delete process.env.ESTRADAS_WP_ORIGIN;
+    globalThis.fetch = originalFetch;
+  }
+});

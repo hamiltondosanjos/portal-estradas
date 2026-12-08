@@ -2,6 +2,7 @@
 import type { WordPressPost } from '../lib/wordpress';
 import type { HomeCommunity } from '../lib/community';
 import { isDemoMode } from '../lib/wordpress';
+import { postUrl } from '../lib/category-archive';
 import Poll from './Poll.astro';
 import FeaturedComment from './FeaturedComment.astro';
 import Icon from './Icon.astro';
@@ -17,6 +18,6 @@ const featuredPost = posts.find(post => post.slug === community.featured?.slug);
   </section>
   <section aria-labelledby="category-featured-title"><h2 id="category-featured-title" class="sr-only">Escolha da redação</h2><FeaturedComment community={community} discussionPost={discussionPost} featuredPost={featuredPost} /></section>
   <section class="widget" aria-labelledby="category-debate-title"><h2 id="category-debate-title"><Icon name="message" />Em pauta na estrada</h2>
-    {posts.length ? <ol class="debate-list">{posts.slice(0, 3).map((post, index) => <li><span class="debate-number">{index + 1}</span><a href={`/noticias/${post.slug}/`}>{post.title.rendered}<small>Ler e participar <Icon name="arrow" /></small></a></li>)}</ol> : <p>As próximas notícias aparecerão aqui.</p>}
+    {posts.length ? <ol class="debate-list">{posts.slice(0, 3).map((post, index) => <li><span class="debate-number">{index + 1}</span><a href={postUrl(post.slug)}>{post.title.rendered}<small>Ler e participar <Icon name="arrow" /></small></a></li>)}</ol> : <p>As próximas notícias aparecerão aqui.</p>}
   </section>
 </aside>

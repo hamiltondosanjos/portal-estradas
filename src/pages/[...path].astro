@@ -1,0 +1,263 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getAllPosts, getCategories, getPostContext, getPostSeo, isDemoMode, isStagingMode } from '../lib/wordpress';
+import type { WordPressCategory, WordPressPost } from '../lib/wordpress';
+import { categoryPath, categoryUrl, createCategoryPages } from '../lib/category-archive';
+import { mergeMenuCategories } from '../lib/navigation';
+import { getHomeCommunity } from '../lib/community';
+import PortalLayout from '../layouts/PortalLayout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import CategorySidebar from '../components/CategorySidebar.astro';
+import Poll from '../components/Poll.astro';
+import Comments from '../components/Comments.astro';
+import LiveComments from '../components/LiveComments.astro';
+import Icon from '../components/Icon.astro';
+
+type RouteProps =
+  | { kind: 'post'; post: WordPressPost; categories: WordPressCategory[] }
+  | {
+      kind: 'category';
+      category: WordPressCategory;
+      categoryPath: string;
+      posts: WordPressPost[];
+      categories: WordPressCategory[];
+      allPosts: WordPressPost[];
+      total: number;
+      currentPage: number;
+      pageCount: number;
+    };
+
+export const getStaticPaths = (async () => {
+  const RESERVED_ROOT_SEGMENTS = new Set([
+    'colaboradores',
+    'estudos',
+    'fale-conosco',
+    'informacoes-das-estradas',
+    'pedagios',
+    'pergunte-a-quem-entende',
+    'quem-somos',
+    'sos-estradas',
+  ]);
+  const [wpCategories, allPosts] = await Promise.all([getCategories(), getAllPosts()]);
+  const categories = mergeMenuCategories(wpCategories);
+  const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
+  const usedPaths = new Set<string>();
+
+  // 1. Categorias e paginação (espelha /<caminho-categoria>/ e /<caminho-categoria>/page/<n>/)
+  for (const page of createCategoryPages(categories, allPosts)) {
+    const firstSegment = page.categoryPath.split('/')[0];
+    if (!page.categoryPath || RESERVED_ROOT_SEGMENTS.has(firstSegment)) continue;
+    const routePath = page.currentPage === 1 ? page.categoryPath : `${page.categoryPath}/page/${page.currentPage}`;
+    if (usedPaths.has(routePath)) continue;
+    usedPaths.add(routePath);
+    paths.push({
+      params: { path: routePath },
+      props: { kind: 'category', ...page, categories, allPosts },
+    });
+  }
+
+  // 2. Matérias na raiz (espelha /<slug>/ do estradas.com.br)
+  for (const post of allPosts) {
+    const slug = decodeURI(post.slug).replace(/^\/+|\/+$/g, '');
+    if (!slug || RESERVED_ROOT_SEGMENTS.has(slug) || usedPaths.has(slug)) continue;
+    usedPaths.add(slug);
+    paths.push({
+      params: { path: slug },
+      props: { kind: 'post', post, categories },
+    });
+  }
+
+  return paths;
+}) satisfies GetStaticPaths;
+
+const props = Astro.props as RouteProps;
+let community: Awaited<ReturnType<typeof getHomeCommunity>> = { poll: null, featured: null };
+try {
+  community = await getHomeCommunity();
+} catch (error) {
+  console.error('Comunidade local indisponível:', error);
+}
+
+const isPost = props.kind === 'post';
+const post = isPost ? props.post : undefined;
+const [seo, context] = isPost && post
+  ? await Promise.all([getPostSeo(post.id, post), getPostContext(post.id)])
+  : [undefined, undefined];
+
+const seoTitle = isPost && post
+  ? seo?.title?.trim() || `${post.title.rendered} | Estradas`
+  : `${props.category.name}${props.currentPage > 1 ? ` — Página ${props.currentPage}` : ''} | Estradas.com.br`;
+
+const seoDescription = isPost
+  ? seo?.description?.trim()
+  : props.category.description || `Notícias de ${props.category.name} no Estradas.com.br.`;
+
+const hasContext = Boolean(
+  context && (context.roads.length || context.locations.length || context.sources.length || context.traffic),
+);
+const verifiedLabel = context?.traffic
+  ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(
+      new Date(context.traffic.verifiedAt),
+    )
+  : '';
+const readingMinutes = post
+  ? Math.max(1, Math.ceil(post.content.rendered.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length / 220))
+  : 1;
+const postCategoryHref = post?.categoryPath
+  ? categoryUrl(post.categoryPath)
+  : post?.categorySlug
+    ? categoryUrl(post.categorySlug)
+    : undefined;
+---
+
+{props.kind === 'post' ? (
+  <PortalLayout title={seoTitle} description={seoDescription} article categories={props.categories}>
+    <div class="article-page">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a>
+        <span aria-hidden="true">/</span>
+        <a href="/noticias/">Notícias</a>
+        {props.post.category && props.post.category !== 'Notícias' && (
+          <>
+            <span aria-hidden="true">/</span>
+            {postCategoryHref ? <a href={postCategoryHref}>{props.post.category}</a> : <span>{props.post.category}</span>}
+          </>
+        )}
+      </nav>
+      <article>
+        <header class="article-header">
+          <h1>{props.post.title.rendered}</h1>
+          {props.post.summary && <p class="article-subtitle">{props.post.summary}</p>}
+          <div class="article-meta">
+            <div class="comment-author">
+              <span class="avatar">ES</span>
+              <div>
+                <strong>Estradas.com.br</strong>
+                <small>
+                  {props.post.date && <time datetime={props.post.date}>{props.post.dateLabel}</time>} · {readingMinutes} min de leitura ·{' '}
+                  {isStagingMode() ? 'Homologação (somente leitura)' : isDemoMode() ? 'Demonstração' : 'Cópia local'}
+                </small>
+              </div>
+            </div>
+            <a class="comment-jump" href="#comentarios"><Icon name="message" />Participe da conversa <Icon name="arrow" /></a>
+          </div>
+        </header>
+        {props.post.image && (
+          <figure class="article-image">
+            <img
+              src={props.post.image.url}
+              alt={props.post.image.alt}
+              width={props.post.image.width}
+              height={props.post.image.height}
+              fetchpriority="high"
+            />
+            {props.post.image.caption && <figcaption>{props.post.image.caption}</figcaption>}
+          </figure>
+        )}
+        <div class="article-body"><Fragment set:html={props.post.content.rendered} /></div>
+        {hasContext && context && (
+          <aside class="article-context" aria-label="Contexto da matéria">
+            <h2>Informações da matéria</h2>
+            <dl>
+              {context.roads.length > 0 && <div><dt>Rodovia(s)</dt><dd><ul>{context.roads.map(item => <li>{item}</li>)}</ul></dd></div>}
+              {context.locations.length > 0 && <div><dt>Local ou trecho</dt><dd><ul>{context.locations.map(item => <li>{item}</li>)}</ul></dd></div>}
+              {context.traffic && (
+                <div>
+                  <dt>Situação na última confirmação</dt>
+                  <dd>{context.traffic.label}<small>Confirmada em <time datetime={context.traffic.verifiedAt}>{verifiedLabel}</time> (horário de Brasília).</small></dd>
+                </div>
+              )}
+              {context.sources.length > 0 && <div><dt>Fontes e referências</dt><dd><ul>{context.sources.map(item => <li>{/^https?:\/\/\S+$/i.test(item) ? <a href={item}>{item}</a> : item}</li>)}</ul></dd></div>}
+            </dl>
+          </aside>
+        )}
+        <section class="discussion-cta" aria-labelledby="discussion-title">
+          <span class="section-icon"><Icon name="message" /></span>
+          <div>
+            <h2 id="discussion-title">A sua experiência também faz parte desta história.</h2>
+            <p>Você passa por essa rodovia ou tem uma dica para outros motoristas? <a href="#comentarios">Participe da conversa.</a></p>
+          </div>
+        </section>
+        {(community.poll || isDemoMode()) && (
+          <section class="article-poll" aria-labelledby="article-poll-title">
+            <h2 id="article-poll-title" class="sr-only">A opinião de quem dirige</h2>
+            <Poll poll={community.poll} />
+          </section>
+        )}
+        {isDemoMode() ? (
+          <Comments />
+        ) : isStagingMode() ? (
+          <section class="comments" id="comentarios" aria-labelledby="comments-staging-title">
+            <h2 id="comments-staging-title">Comentários da comunidade</h2>
+            <p class="small muted">Os comentários ao vivo serão conectados na próxima etapa, quando o serviço de comunidade for publicado em homologação.</p>
+          </section>
+        ) : (
+          <LiveComments postId={props.post.id} />
+        )}
+      </article>
+      <a class="back-link" href="/"><span aria-hidden="true">←</span> Voltar para a capa</a>
+    </div>
+  </PortalLayout>
+) : (
+  <PortalLayout
+    title={seoTitle}
+    description={seoDescription}
+    activeCategory={props.category.slug}
+    categories={props.categories}
+  >
+    <div class="wrap category-page">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{props.category.name}</span>
+      </nav>
+      <header class="category-heading">
+        <h1>{props.category.name}</h1>
+        {props.category.description && <p>{props.category.description}</p>}
+        <p class="small muted">
+          {props.total} {props.total === 1 ? 'notícia' : 'notícias'}
+          {props.currentPage > 1 && ` · Página ${props.currentPage} de ${props.pageCount}`}
+        </p>
+      </header>
+      <nav class="category-links" aria-label="Categorias">
+        {props.categories.slice(0, 18).map(item => (
+          <a
+            href={categoryUrl(categoryPath(item, props.categories))}
+            aria-current={item.id === props.category.id ? 'page' : undefined}
+          >
+            {item.name}
+          </a>
+        ))}
+      </nav>
+      <div class="main-content-grid category-layout">
+        <section class="feed category-feed" aria-labelledby="category-list-title">
+          <h2 id="category-list-title" class="sr-only">Publicações desta categoria</h2>
+          {props.posts.length ? (
+            <>
+              <div class="feed-list">{props.posts.map(item => <NewsCard post={item} />)}</div>
+              <div class="archive-footer">
+                <p class="small muted">
+                  Mostrando {(props.currentPage - 1) * 10 + 1}–{Math.min(props.currentPage * 10, props.total)} de {props.total} notícias.
+                </p>
+                {props.pageCount > 1 && (
+                  <nav class="pagination" aria-label="Páginas de notícias">
+                    {props.currentPage > 1 && <a href={categoryUrl(props.categoryPath, props.currentPage - 1)} rel="prev">← Anterior</a>}
+                    <span aria-current="page">{props.currentPage} de {props.pageCount}</span>
+                    {props.currentPage < props.pageCount && <a href={categoryUrl(props.categoryPath, props.currentPage + 1)} rel="next">Próxima →</a>}
+                  </nav>
+                )}
+              </div>
+            </>
+          ) : (
+            <div class="notice" role="status">
+              <h3>Nenhuma notícia nesta categoria por enquanto</h3>
+              <p>As publicações desta editoria aparecerão aqui.</p>
+              <a class="button" href="/">Voltar para a capa</a>
+            </div>
+          )}
+        </section>
+        <CategorySidebar posts={props.allPosts} community={community} />
+      </div>
+    </div>
+  </PortalLayout>
+)}

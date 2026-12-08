@@ -1,10 +1,11 @@
 ---
 import type { getRecentPosts } from '../lib/wordpress';
 import Icon from './Icon.astro';
-import { categoryUrl } from '../lib/category-archive';
+import { categoryUrl, postUrl } from '../lib/category-archive';
 interface Props { post: Awaited<ReturnType<typeof getRecentPosts>>[number]; hero?: boolean; lead?: boolean }
 const { post, hero = false, lead = false } = Astro.props;
-const href = `/noticias/${post.slug}/`;
+const href = postUrl(post.slug);
+const catHref = post.categoryPath ? categoryUrl(post.categoryPath) : post.categorySlug ? categoryUrl(post.categorySlug) : undefined;
 ---
 <article class:list={[hero ? 'hero-card' : 'news-card', { 'hero-lead': lead, 'no-image': !post.image }]} data-news-card={!hero || undefined} data-category={post.category ?? 'Notícias'} data-search={`${post.title.rendered} ${post.summary ?? ''} ${post.category ?? ''}`}>
   {hero ? <a class="hero-link" href={href}>
@@ -12,6 +13,6 @@ const href = `/noticias/${post.slug}/`;
     <div class="hero-copy"><span class="category-badge">{post.category ?? 'Notícias'}</span><h2>{post.title.rendered}</h2><p class="hero-meta"><time datetime={post.date}>{post.dateLabel}</time><span>Ler matéria <Icon name="arrow" /></span></p></div>
   </a> : <>
     {post.image && <a class="news-thumb" href={href} aria-label={`Ler: ${post.title.rendered}`}><img src={post.image.url} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="lazy" /></a>}
-    <div class="news-copy"><p class="story-meta">{post.categorySlug ? <a class="story-category" href={categoryUrl(post.categorySlug)}>{post.category}</a> : <span>{post.category ?? 'Notícias'}</span>}<time datetime={post.date}>{post.dateLabel}</time></p><h3><a href={href}>{post.title.rendered}</a></h3>{post.summary && <p class="story-summary">{post.summary}</p>}<div class="news-bottom"><span>Estradas.com.br</span><a href={`${href}#comentarios`}><Icon name="message" />Participe</a></div></div>
+    <div class="news-copy"><p class="story-meta">{catHref ? <a class="story-category" href={catHref}>{post.category}</a> : <span>{post.category ?? 'Notícias'}</span>}<time datetime={post.date}>{post.dateLabel}</time></p><h3><a href={href}>{post.title.rendered}</a></h3>{post.summary && <p class="story-summary">{post.summary}</p>}<div class="news-bottom"><span>Estradas.com.br</span><a href={`${href}#comentarios`}><Icon name="message" />Participe</a></div></div>
   </>}
 </article>

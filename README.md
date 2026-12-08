@@ -801,3 +801,43 @@ pós-validação + reset, cópia de e-mail, acordeão `<details>` e aviso de red
 sociais, com 0 erros de console e 0 requisições com erro. Não foram executados
 lint, type-check nem auditoria axe/leitor de tela. Mantido `noindex, nofollow`
 e escopo local.
+
+## Git inicial, alinhamento de URLs e modo de homologação (08/12/2026)
+
+Pedido de Hamilton: inicializar o versionamento Git do frontend Astro conectado ao
+repositório `https://github.com/hamiltondosanjos/portal-estradas.git`, alinhar as
+URLs de matérias e categorias com o padrão real de `estradas.com.br` (preservando
+SEO para a futura migração) e preparar um build de homologação somente leitura
+para `sosestradas.com.br` puxando as 50 notícias mais recentes de `estradas.com.br`.
+
+Mudanças realizadas:
+- **Git inicial (`main`):** configurado `user.name`/`user.email` locais, reforçado
+  `.gitignore` (incluindo `.env*`, `*.pem`, `Thumbs.db` e `dist-staging/`), salvo
+  commit inicial `00b9b6b` e enviado para `origin/main`.
+- **URLs idênticas à produção:** conferido via `GET` público que `estradas.com.br`
+  publica matérias na raiz (`/<slug>/`), categorias sem prefixo (`/noticias/`,
+  `/sosestradas/artigos/`, `/sosestradas/s-o-s-noticias/`) e paginação em
+  `/<categoria>/page/<n>/`. As rotas provisórias `src/pages/noticias/` e
+  `src/pages/categoria/` foram substituídas pelo roteador único
+  `src/pages/[...path].astro` (com lista de segmentos reservados para proteger
+  páginas fixas), e `src/lib/category-archive.ts`, `src/lib/navigation.ts` e os
+  componentes (`NewsCard`, `Sidebar`, `CategorySidebar`, `FeaturedComment`) foram
+  atualizados para usar `postUrl` e `categoryPath`/`categoryUrl`.
+- **Modo de homologação somente leitura (`npm run build:staging`):** criado
+  `scripts/staging.mjs` (`ESTRADAS_STAGING=true`, `ESTRADAS_MAX_POSTS=50`) com
+  allowlist estrita em `src/lib/wordpress.ts` (`http://estradas-headless.local`
+  por padrão ou `https://estradas.com.br` somente em staging), `method: 'GET'`,
+  `redirect: 'error'`, reaproveitamento de `yoast_head_json` sem requisições extras
+  por post e comunidade/contexto desativados em staging (pois os plugins próprios
+  existem apenas no LocalWP).
+- **Blindagem de SEO:** adicionado `public/robots.txt` (`Disallow: /`) somado ao
+  `<meta name="robots" content="noindex, nofollow">` em todas as páginas, e faixa
+  de ambiente atualizada em `PortalLayout.astro` para indicar homologação.
+
+Validação: 58 testes Node passaram (`npm test`), `npm run build:demo` gerou 32
+páginas em `dist-demo/`, e `npm run build:staging` (fora do sandbox para consultar
+`https://estradas.com.br/wp-json/wp/v2/` em `GET` público) gerou 116 páginas em
+`dist-staging/` (50 matérias na raiz + arquivos de categoria e páginas fixas),
+empacotado também em `outputs/sosestradas-homologacao.zip` para upload no hPanel.
+Não foram executados lint, type-check nem auditoria axe. Nenhuma escrita foi feita
+no site, banco ou Yoast de produção.

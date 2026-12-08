@@ -1,11 +1,12 @@
 ---
 import type { getRecentPosts } from '../lib/wordpress';
+import { postUrl } from '../lib/category-archive';
 import Icon from './Icon.astro';
 interface Props { posts: Awaited<ReturnType<typeof getRecentPosts>> }
 const { posts } = Astro.props;
 ---
 <aside class="sidebar" aria-label="Mais do Estradas">
-  <section class="widget"><h2><Icon name="message" />Em pauta na estrada</h2><ol class="debate-list">{posts.slice(0, 3).map((post, index) => <li><span class="debate-number">{index + 1}</span><a href={`/noticias/${post.slug}/`}>{post.title.rendered}<small>Ler e participar <Icon name="arrow" /></small></a></li>)}</ol></section>
+  <section class="widget"><h2><Icon name="message" />Em pauta na estrada</h2><ol class="debate-list">{posts.slice(0, 3).map((post, index) => <li><span class="debate-number">{index + 1}</span><a href={postUrl(post.slug)}>{post.title.rendered}<small>Ler e participar <Icon name="arrow" /></small></a></li>)}</ol></section>
   <section class="widget expert"><h2><span class="question-icon">?</span>Pergunte a quem entende</h2><p>Especialistas em trânsito e rodovias</p><div class="expert-topic"><strong>Qual é a sua dúvida sobre as rodovias?</strong><p>Segurança, pedágio e informação para viajar melhor.</p></div><details><summary class="button yellow">Enviar minha dúvida</summary><p class="small">O envio à redação ainda não está conectado neste ambiente local.</p></details></section>
   <section class="widget alerts" id="seguranca"><Icon name="bell" /><h2>Alertas na Estrada</h2><p>Informação para planejar sua viagem com mais segurança.</p><a class="button yellow" href="/?q=interdi#noticias">Consultar interdições <Icon name="arrow" /></a><p class="small">Canal de WhatsApp e novo aplicativo: integração futura.</p></section>
   <section class="widget industry"><Icon name="road" /><h2>Indústria das Estradas</h2><p>Tecnologia, concessões e infraestrutura rodoviária.</p><a href="/?q=rodovia#noticias">Explore as notícias <Icon name="arrow" /></a></section>
