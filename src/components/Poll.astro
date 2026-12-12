@@ -3,7 +3,7 @@ import type { HomeCommunity } from '../lib/community';
 interface Props { compact?: boolean; poll?: HomeCommunity['poll'] }
 const { compact = false, poll = null } = Astro.props;
 ---
-<section class:list={['poll', { 'poll-compact': compact }]} data-poll-id={poll?.id} aria-label={poll ? 'Enquete' : 'Enquete demonstrativa'}>
+<section class:list={['poll', { 'poll-compact': compact }]} data-legacy-poll data-poll-id={poll?.id} aria-label={poll ? 'Enquete' : 'Enquete demonstrativa'}>
   <div class="row-between"><span class="mini-label">Enquete {compact ? 'do dia' : 'rápida'}</span><span class="muted small">Teste local</span></div>
   <h3>{poll?.question ?? 'O pedágio Free Flow facilita a viagem ou aumenta o risco de multas?'}</h3>
   <div class="poll-options">
@@ -14,7 +14,7 @@ const { compact = false, poll = null } = Astro.props;
 </section>
 <script>
   import { communityRequest, communitySession } from '../lib/community-client';
-  document.querySelectorAll<HTMLElement>('.poll').forEach(poll => {
+  document.querySelectorAll<HTMLElement>('[data-legacy-poll]').forEach(poll => {
     if (poll.dataset.pollId) {
       const id = poll.dataset.pollId;
       const status = poll.querySelector<HTMLElement>('.poll-feedback')!;

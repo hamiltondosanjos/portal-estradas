@@ -1,5 +1,6 @@
 import { demoPosts } from './demo-posts.ts';
 import { decodeHTML } from 'entities';
+import type { PollReference } from './poll-contract.ts';
 
 const LOCAL_ORIGIN = 'http://estradas-headless.local';
 const STAGING_ORIGIN = 'https://estradas.com.br';
@@ -45,6 +46,8 @@ export interface WordPressPost {
 	categoryPath?: string;
 	categories?: number[];
 	yoast_head_json?: SeoMetadata | null;
+	estradas_enquete?: PollReference | null;
+	estradas_enquetes?: PollReference[];
 	image?: { url: string; alt: string; caption: string; width?: number; height?: number };
 	_embedded?: {
 		'wp:featuredmedia'?: Array<{ source_url?: string; alt_text?: string; caption?: { rendered: string }; media_details?: { width?: number; height?: number } }>;
@@ -111,7 +114,7 @@ export async function getCategories(): Promise<WordPressCategory[]> {
 export async function getAllPosts(): Promise<WordPressPost[]> {
 	if (isDemoMode()) return demoPosts.map(post => ({ ...post, categories: [1], category: 'Notícias', categorySlug: 'noticias', categoryPath: 'noticias' }));
 	const maxPosts = getMaxPosts();
-	const extraFields = isStagingMode() ? ',yoast_head_json' : '';
+	const extraFields = isStagingMode() ? ',yoast_head_json' : ',estradas_enquete,estradas_enquetes';
 	if (maxPosts) {
 		const perPage = Math.min(100, maxPosts);
 		const maxPages = Math.ceil(maxPosts / perPage);

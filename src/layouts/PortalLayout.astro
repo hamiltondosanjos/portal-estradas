@@ -39,6 +39,7 @@ const navigationLinks = buildNavigation(categories, {
     {canonical && <link rel="canonical" href={canonical} />}
     {guide && <ClientRouter fallback="swap" />}
     {localConsent && <link rel="stylesheet" href="/estradas-consent/consent-0.4.0.css" />}
+    <slot name="head" />
   </head>
   <body class:list={{ 'is-article': article, 'is-guide': guide }}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>

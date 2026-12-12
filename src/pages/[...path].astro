@@ -9,6 +9,8 @@ import PortalLayout from '../layouts/PortalLayout.astro';
 import NewsCard from '../components/NewsCard.astro';
 import CategorySidebar from '../components/CategorySidebar.astro';
 import Poll from '../components/Poll.astro';
+import LivePoll from '../components/LivePoll.astro';
+import { getArticlePolls } from '../lib/polls';
 import Comments from '../components/Comments.astro';
 import LiveComments from '../components/LiveComments.astro';
 import Icon from '../components/Icon.astro';
@@ -43,6 +45,7 @@ export const getStaticPaths = (async () => {
   const RESERVED_ROOT_SEGMENTS = new Set([
     'campanhas',
     'colaboradores',
+    'enquetes',
     'estudos',
     'fale-conosco',
     'informacoes-das-estradas',
@@ -116,9 +119,9 @@ if (props.kind === 'post' || props.kind === 'category') {
 }
 
 const post = props.kind === 'post' ? props.post : undefined;
-const [seo, context] = post
-  ? await Promise.all([getPostSeo(post.id, post), getPostContext(post.id)])
-  : [undefined, undefined];
+const [seo, context, articlePolls] = post
+  ? await Promise.all([getPostSeo(post.id, post), getPostContext(post.id), getArticlePolls(post)])
+  : [undefined, undefined, []];
 
 const seoTitle = props.kind === 'category'
   ? `${props.category.name}${props.currentPage > 1 ? ` — Página ${props.currentPage}` : ''} | Estradas.com.br`
@@ -218,10 +221,12 @@ const postCategoryHref = post?.categoryPath
             <p>Você passa por essa rodovia ou tem uma dica para outros motoristas? <a href="#comentarios">Participe da conversa.</a></p>
           </div>
         </section>
-        {(community.poll || isDemoMode()) && (
-          <section class="article-poll" aria-labelledby="article-poll-title">
+        {(articlePolls.length > 0 || isDemoMode()) && (
+          <section class="article-poll estradas-poll-stack" aria-labelledby="article-poll-title">
             <h2 id="article-poll-title" class="sr-only">A opinião de quem dirige</h2>
-            <Poll poll={community.poll} />
+            {isDemoMode() ? <Poll /> : articlePolls.map(poll => (
+              <LivePoll poll={poll} surface="article" articleId={props.post.id} />
+            ))}
           </section>
         )}
         {isDemoMode() ? (

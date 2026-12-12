@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import LivePoll from '../../components/LivePoll.astro';
+import { listPolls } from '../../lib/polls';
+import { httpUrl } from '../../lib/poll-contract';
+import type { PublicPoll } from '../../lib/poll-contract';
+
+export const getStaticPaths = (async () => {
+  const { items } = await listPolls();
+  return items.map(poll => ({ params: { slug: poll.slug }, props: { poll } }));
+}) satisfies GetStaticPaths;
+
+const { poll } = Astro.props as { poll: PublicPoll };
+const title = poll.seo?.title || `${poll.question} | Estradas`;
+const ogImage = httpUrl(poll.seo?.og_image, 'estradas-headless.local');
+const canonical = httpUrl(poll.canonical_url);
+---
+<PortalLayout title={title} description={poll.seo?.description}>
+  <Fragment slot="head">
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={poll.seo?.og_title || title} />
+    {poll.seo?.og_description && <meta property="og:description" content={poll.seo.og_description} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+  </Fragment>
+  <div class="wrap enquetes-page">
+    <header><a href="/enquetes/">Central de Enquetes</a></header>
+    <LivePoll poll={poll} surface="hub" standalone />
+  </div>
+</PortalLayout>

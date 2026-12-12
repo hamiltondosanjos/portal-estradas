@@ -1217,3 +1217,36 @@ WordPress local (128 páginas) passaram, e o HTML gerado de cada UF foi conferid
 nos dois builds. No Chrome, Acre foi conferido em 320, 768, 1024 e 1440 px sem
 rolagem horizontal, e o Distrito Federal foi conferido após a troca de estado.
 O console registrou o aviso do Astro em modo dev sobre movimento reduzido.
+## Enquetes v1 no Portal Astro — 12/12/2026
+
+A capa lê as enquetes marcadas como **Home**. A Central em **/enquetes/**
+lista as marcadas como **Central**, com uma página em **/enquetes/{slug}/**
+para cada enquete pública. Uma matéria usa somente os vínculos publicados nos
+campos REST do WordPress e respeita o modelo visual selecionado no bloco.
+Comentários, reações, o destaque editorial e a enquete legada da sidebar de
+categorias continuam a usar o plugin Comunidade Estradas.
+
+O WordPress local é a fonte das opções, votos e resultados. O Astro gera a
+página estática, consulta o estado da votação quando o formulário aparece e
+envia as escolhas pelo proxy local **/polls-api**. O proxy usa somente o
+namespace de enquetes do LocalWP e mantém o cookie de votação na mesma origem
+do portal. O componente só apresenta resultados quando o servidor os autoriza.
+As páginas mantêm **noindex, nofollow**. Os links sociais usam a URL canônica
+fornecida pelo plugin, que depende de **ESTRADAS_ENQUETES_PORTAL_URL** para
+apontar ao endereço público correto.
+
+O modo demo e o build de homologação de leitura não consultam o plugin de
+enquetes. A coleta opcional aguarda o sinal de consentimento analítico do
+portal. A verificação Turnstile é carregada quando o WordPress exige o desafio
+e fornece uma chave pública. A integração com o consentimento real, o desafio
+Turnstile real e a conferência visual no navegador permanecem pendentes.
+
+A validação local passou com 66 testes Node, build normal com LocalWP e build
+de demonstração. Um build com vínculo de matéria simulado na resposta da API
+confirmou que o quadro aparece uma vez, com o modelo e ID editorial corretos,
+e fica ausente na matéria sem vínculo. O ensaio HTTP com a enquete sintética
+do LocalWP confirmou resultado privado antes de votar (403), um voto aceito
+(201), cookie HttpOnly, resultado autorizado (200), replay sem duplicação (200)
+e recusa de voto duplicado (409). O WordPress local reteve um voto na enquete
+sintética preexistente. A ferramenta de navegador não ficou disponível para a
+conferência visual.

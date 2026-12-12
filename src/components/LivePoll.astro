@@ -1,0 +1,68 @@
+---
+import { httpUrl, pollHref, pollStateLabels } from '../lib/poll-contract';
+import type { PollSurface, PublicPoll } from '../lib/poll-contract';
+import '../styles/enquetes.css';
+
+interface Props {
+  poll: PublicPoll;
+  surface: PollSurface;
+  articleId?: number;
+  standalone?: boolean;
+}
+
+const { poll, surface, articleId, standalone = false } = Astro.props;
+const headingId = `enquete-${surface}-${poll.id}`;
+const Heading = standalone ? 'h1' : 'h3';
+const multiple = poll.format !== 'single' && poll.max_choices > 1;
+const localHost = 'estradas-headless.local';
+const social = [
+  ['WhatsApp', httpUrl(poll.share?.whatsapp, 'wa.me')],
+  ['Facebook', httpUrl(poll.share?.facebook, 'www.facebook.com')],
+  ['X', httpUrl(poll.share?.x, 'twitter.com')],
+];
+---
+<section class:list={['poll', 'estradas-poll', `estradas-poll--${poll.template}`]}
+  data-live-poll={poll.id} data-surface={surface} data-template={poll.template} data-article-id={articleId}
+  data-max-choices={multiple ? poll.max_choices : 1} aria-labelledby={headingId}>
+  <div class="row-between">
+    <span class="mini-label">Enquete</span>
+    <span class="small muted" data-poll-state>{pollStateLabels[poll.status]}</span>
+  </div>
+  <Heading class="estradas-poll-title" id={headingId}>{poll.question}</Heading>
+  {poll.description && <p class="estradas-poll-description">{poll.description}</p>}
+  <form data-poll-form>
+    <fieldset disabled data-poll-choices class:list={{ 'estradas-poll-with-images': poll.format === 'image' }}>
+      <legend class="small">{multiple ? `Escolha até ${poll.max_choices} alternativas.` : 'Escolha uma alternativa.'}</legend>
+      <div class="poll-options">
+        {poll.options.map(option => {
+          const image = httpUrl(option.media?.url, localHost);
+          return (
+            <label class="poll-option estradas-poll-option">
+              <input type={multiple ? 'checkbox' : 'radio'} name="option" value={option.id} />
+              {image && <img src={image} alt={option.media?.alt ?? ''} loading="lazy" decoding="async" />}
+              <span>{option.label}</span>
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+    <div data-poll-challenge hidden></div>
+    <button class="button" type="submit" data-poll-submit disabled>Votar</button>
+  </form>
+  <p class="poll-feedback small" data-poll-feedback role="status">Consultando a votação…</p>
+  <button class="button estradas-poll-retry" type="button" data-poll-retry hidden>Atualizar enquete</button>
+  <div class="estradas-poll-results" data-poll-results hidden></div>
+  <noscript><p class="small">Ative o JavaScript para votar ou consultar os resultados.</p></noscript>
+  {standalone ? (
+    <div class="estradas-poll-links">
+      <button type="button" data-poll-copy hidden>Copiar link</button>
+      {social.map(([name, href]) => href && <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}
+      <p class="small" data-poll-copy-feedback role="status"></p>
+    </div>
+  ) : (
+    <a class="estradas-poll-detail" href={pollHref(poll.slug)}>Ver enquete</a>
+  )}
+</section>
+<script>
+  import '../scripts/live-poll';
+</script>

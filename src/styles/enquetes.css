@@ -1,0 +1,133 @@
+.estradas-poll {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.estradas-poll--featured {
+  border-inline-start: .25rem solid var(--blue);
+}
+.estradas-poll--compact {
+  padding: 1rem;
+}
+.estradas-poll--visual .estradas-poll-option {
+  align-items: center;
+}
+.estradas-poll .estradas-poll-title {
+  margin: .5rem 0 .75rem;
+}
+.estradas-poll h1.estradas-poll-title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.2;
+}
+.estradas-poll-description {
+  margin: 0 0 1rem;
+  white-space: pre-line;
+}
+.estradas-poll fieldset {
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.estradas-poll legend {
+  padding: 0 0 .5rem;
+}
+.estradas-poll-option {
+  justify-content: flex-start;
+}
+.estradas-poll-option input {
+  flex: none;
+  accent-color: var(--blue);
+}
+.estradas-poll-option:has(input:checked) {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.estradas-poll-option:has(input:focus-visible) {
+  outline: .125rem solid var(--blue);
+  outline-offset: .125rem;
+}
+.estradas-poll-option img {
+  width: 4rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: .5rem;
+}
+.estradas-poll-with-images .estradas-poll-option {
+  min-height: 4rem;
+}
+.estradas-poll form .button, .estradas-poll-retry {
+  margin-top: .75rem;
+}
+.estradas-poll [data-poll-challenge] {
+  margin-top: .75rem;
+}
+.estradas-poll-results {
+  margin-block: 1rem;
+}
+.estradas-poll-results > :first-child {
+  font-weight: 700;
+}
+.estradas-poll-results ul {
+  list-style: none;
+  padding: 0;
+}
+.estradas-poll-results li + li {
+  margin-top: .5rem;
+}
+.estradas-poll-results progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--blue);
+}
+.estradas-poll-links, .estradas-poll-detail {
+  margin-top: 1rem;
+}
+.estradas-poll-detail, .estradas-poll-links a, .estradas-poll-stack > a, .enquetes-page a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.estradas-poll-detail, .estradas-poll-links a, .estradas-poll-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.estradas-poll-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+.estradas-poll-links button {
+  color: var(--blue);
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.estradas-poll [hidden] {
+  display: none;
+}
+.estradas-poll-stack {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+}
+.estradas-poll-stack > a {
+  justify-self: start;
+}
+.enquetes-page {
+  max-width: 56rem;
+  padding-block: 2rem;
+}
+.enquetes-page > header {
+  margin-bottom: 1.25rem;
+}
+.enquetes-page .estradas-poll-stack {
+  list-style: none;
+  padding: 0;
+}
+.enquetes-page .poll h2 {
+  margin: .5rem 0;
+  font-size: 1.125rem;
+}
