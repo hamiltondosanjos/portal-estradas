@@ -1,53 +1,94 @@
 import { positiveId } from './poll-contract.ts';
 import type { PollResults, PollStatus, PollSurface } from './poll-contract.ts';
 
-type VoteRequest = {
+export type VoteRequest = {
   option_ids: number[];
   placement: PollSurface;
   article_id?: number;
   challenge_token?: string;
 };
 
+export type VoteResult = { poll_id: number; accepted: boolean; results_available: boolean; idempotent_replay: boolean };
+
+export const POLL_TIMEOUT_MS = 10000;
+
 export class PollRequestError extends Error {
   readonly code: string;
+  readonly status: number;
   readonly data: Record<string, unknown>;
   readonly retryAfter: number;
 
-  constructor(code: string, data: Record<string, unknown> = {}, retryAfter = 0) {
+  constructor(code: string, data: Record<string, unknown> = {}, retryAfter = 0, status = 0) {
     super(code);
     this.code = code;
     this.data = data;
     this.retryAfter = retryAfter;
+    this.status = status;
   }
 }
 
-async function request<T>(id: number, action: 'status' | 'results' | 'votes', vote?: VoteRequest, key?: string): Promise<T> {
-  if (!positiveId(id)) throw new PollRequestError('poll_request_failed');
-  const response = await fetch(`/polls-api/polls/${id}/${action}`, {
-    method: vote ? 'POST' : 'GET',
-    credentials: 'same-origin',
-    redirect: 'error',
-    cache: 'no-store',
-    signal: AbortSignal.timeout(10000),
-    headers: vote && key ? { 'Content-Type': 'application/json', 'X-Estradas-Idempotency-Key': key } : undefined,
-    body: vote ? JSON.stringify(vote) : undefined,
-  });
-  const data = await response.json().catch(() => null);
-  if (!response.ok || data === null) {
-    throw new PollRequestError(
-      typeof data?.code === 'string' ? data.code : 'poll_request_failed',
-      data?.data ?? {},
-      Number(response.headers.get('Retry-After')) || 0,
-    );
+/** Aceita a base relativa do proxy local (/polls-api) ou uma URL HTTPS do namespace. */
+export function normalizeClientBase(base: string | undefined): string {
+  const value = base?.trim().replace(/\/+$/, '') ?? '';
+  if (value === '/polls-api') return value;
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' && !url.username && !url.password && url.pathname.endsWith('/wp-json/estradas-enquetes/v1')) {
+      return url.origin + url.pathname;
+    }
+  } catch { /* cai no erro abaixo */ }
+  throw new PollRequestError('poll_request_failed');
+}
+
+/** Chave de idempotência aceita pelo plugin: até 64 caracteres [A-Za-z0-9._:-]. */
+export function createIdempotencyKey(): string {
+  const random = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  return `astro-${random}`.replace(/[^A-Za-z0-9._:-]/g, '').slice(0, 64);
+}
+
+export function createPollClient(baseInput: string, timeoutMs = POLL_TIMEOUT_MS) {
+  const base = normalizeClientBase(baseInput);
+
+  async function request<T>(id: number, action: 'status' | 'results' | 'votes', vote?: VoteRequest, key?: string): Promise<T> {
+    if (!positiveId(id)) throw new PollRequestError('poll_request_failed');
+    let response: Response;
+    try {
+      response = await fetch(`${base}/polls/${id}/${action}`, {
+        method: vote ? 'POST' : 'GET',
+        // O cookie HttpOnly do votante é enviado também quando a API está em outro subdomínio.
+        credentials: 'include',
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: vote && key ? { 'Content-Type': 'application/json', 'X-Estradas-Idempotency-Key': key } : undefined,
+        body: vote ? JSON.stringify(vote) : undefined,
+      });
+    } catch (error) {
+      const name = (error as { name?: string } | null)?.name;
+      throw new PollRequestError(name === 'TimeoutError' || name === 'AbortError' ? 'poll_timeout' : 'poll_network_error');
+    }
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data === null) {
+      throw new PollRequestError(
+        typeof data?.code === 'string' ? data.code : response.status === 503 ? 'poll_service_unavailable' : 'poll_request_failed',
+        data?.data && typeof data.data === 'object' ? data.data : {},
+        Number(response.headers.get('Retry-After')) || 0,
+        response.status,
+      );
+    }
+    return data as T;
   }
-  return data as T;
+
+  return {
+    base,
+    readStatus: (id: number) => request<PollStatus>(id, 'status'),
+    readResults: (id: number) => request<PollResults>(id, 'results'),
+    async vote(id: number, vote: VoteRequest, key: string): Promise<VoteResult> {
+      const result = await request<VoteResult>(id, 'votes', vote, key);
+      if (result.accepted !== true || result.poll_id !== id) throw new PollRequestError('poll_request_failed');
+      return result;
+    },
+  };
 }
 
-export const readPollStatus = (id: number) => request<PollStatus>(id, 'status');
-export const readPollResults = (id: number) => request<PollResults>(id, 'results');
-
-export async function sendPollVote(id: number, vote: VoteRequest, key: string) {
-  const result = await request<{ poll_id: number; accepted: boolean; results_available: boolean; idempotent_replay: boolean }>(id, 'votes', vote, key);
-  if (result.accepted !== true || result.poll_id !== id) throw new PollRequestError('poll_request_failed');
-  return result;
-}
+export type PollClient = ReturnType<typeof createPollClient>;

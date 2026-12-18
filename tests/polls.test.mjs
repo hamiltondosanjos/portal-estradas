@@ -1,15 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getArticlePolls, listPolls } from '../src/lib/polls.ts';
-import { httpUrl, pollHref } from '../src/lib/poll-contract.ts';
-import { readPollResults, sendPollVote } from '../src/lib/poll-client.ts';
+import { httpUrl, pollErrorMessage, pollHref, pollRobots } from '../src/lib/poll-contract.ts';
+import { createIdempotencyKey, createPollClient, normalizeClientBase } from '../src/lib/poll-client.ts';
+import { getPollsApiOrigin, parsePollsOrigin, pollsClientBase, pollsServerBase } from '../src/lib/polls-config.ts';
 import { trackPoll } from '../src/lib/poll-analytics.ts';
 
 const origin = 'http://estradas-headless.local';
 const poll = (id, status = 'active') => ({
   id, slug: `enquete-${id}`, question: 'Qual opção?', format: 'multiple', max_choices: 2,
-  status, template: 'classic', options: [{ id: 31, label: 'A' }, { id: 34, label: 'B' }],
+  status, results_visibility: 'after_vote', template: 'classic', options: [{ id: 31, label: 'A' }, { id: 34, label: 'B' }],
 });
+
+function withEnv(t, values) {
+  const previous = Object.fromEntries(Object.keys(values).map(key => [key, process.env[key]]));
+  for (const [key, value] of Object.entries(values)) {
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
+  }
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+}
+
+const homolog = 'https://wp-homolog.sosestradas.com.br';
+const local = createPollClient('/polls-api');
 
 function withFetch(t, mock) {
   const original = globalThis.fetch;
@@ -36,19 +54,56 @@ test('a Central lê a origem local, segue a paginação e filtra enquetes privad
   assert.deepEqual(result.items.map(item => item.id), [1, 3]);
 });
 
-test('demonstração e build de homologação somente leitura não consultam o plugin', async t => {
+test('demonstração não consulta o plugin de enquetes', async t => {
   withFetch(t, () => assert.fail('O modo não deve consultar a rede'));
-  for (const mode of ['ESTRADAS_DEMO', 'ESTRADAS_STAGING']) {
-    const old = process.env[mode];
-    try {
-      process.env[mode] = 'true';
-      assert.deepEqual(await listPolls('home'), { items: [], unavailable: false });
-      assert.deepEqual(await getArticlePolls({ estradas_enquete: { poll_id: 1, template: 'classic' } }), []);
-    } finally {
-      if (old === undefined) delete process.env[mode];
-      else process.env[mode] = old;
-    }
-  }
+  withEnv(t, { ESTRADAS_DEMO: 'true' });
+  assert.equal(getPollsApiOrigin(), null);
+  assert.deepEqual(await listPolls('home'), { items: [], unavailable: false });
+  assert.deepEqual(await getArticlePolls({ estradas_enquete: { poll_id: 1, template: 'classic' } }), []);
+});
+
+test('homologação lê as enquetes da origem configurada e não mistura vínculos de matéria', async t => {
+  withEnv(t, { ESTRADAS_STAGING: 'true', ESTRADAS_DEMO: undefined, ESTRADAS_POLLS_API_ORIGIN: homolog, ESTRADAS_WP_ORIGIN: undefined });
+  const urls = [];
+  withFetch(t, async url => {
+    urls.push(String(url));
+    return Response.json({ items: [poll(4)], total_pages: 1 });
+  });
+  const result = await listPolls('home');
+  assert.deepEqual(result.items.map(item => item.id), [4]);
+  assert.equal(urls[0], `${homolog}/wp-json/estradas-enquetes/v1/polls?per_page=50&surface=home&page=1`);
+  // As notícias vêm de estradas.com.br; IDs de enquete de outro WordPress não são usados.
+  assert.deepEqual(await getArticlePolls({ estradas_enquete: { poll_id: 4, template: 'classic' } }), []);
+  assert.equal(urls.length, 1);
+  assert.equal(pollsServerBase(), `${homolog}/wp-json/estradas-enquetes/v1`);
+  assert.equal(pollsClientBase(), `${homolog}/wp-json/estradas-enquetes/v1`);
+});
+
+test('homologação sem origem configurada deixa as enquetes desligadas', t => {
+  withEnv(t, { ESTRADAS_STAGING: 'true', ESTRADAS_DEMO: undefined, ESTRADAS_POLLS_API_ORIGIN: undefined });
+  assert.equal(getPollsApiOrigin(), null);
+});
+
+test('origem das enquetes exige HTTPS, sem caminho nem credenciais', () => {
+  assert.equal(parsePollsOrigin(undefined), null);
+  assert.equal(parsePollsOrigin(' https://wp-homolog.sosestradas.com.br/ '), homolog);
+  assert.equal(parsePollsOrigin('https://estradas.com.br'), 'https://estradas.com.br');
+  assert.equal(parsePollsOrigin('http://estradas-headless.local'), 'http://estradas-headless.local');
+  assert.throws(() => parsePollsOrigin('http://wp-homolog.sosestradas.com.br'), /HTTPS/);
+  assert.throws(() => parsePollsOrigin('https://user:senha@wp-homolog.sosestradas.com.br'), /credenciais/);
+  assert.throws(() => parsePollsOrigin('https://wp-homolog.sosestradas.com.br/wp-json'), /caminho/);
+  assert.throws(() => parsePollsOrigin('http://estradas-headless.local', true), /LocalWP/);
+  assert.throws(() => parsePollsOrigin('não é url'), /inválida/);
+});
+
+test('LocalWP usa o proxy de desenvolvimento e outras origens chamam a API direto', () => {
+  assert.equal(pollsClientBase('http://estradas-headless.local'), '/polls-api');
+  assert.equal(pollsClientBase(homolog), `${homolog}/wp-json/estradas-enquetes/v1`);
+  assert.equal(pollsClientBase(null), null);
+  assert.equal(normalizeClientBase(`${homolog}/wp-json/estradas-enquetes/v1/`), `${homolog}/wp-json/estradas-enquetes/v1`);
+  assert.throws(() => normalizeClientBase('http://wp-homolog.sosestradas.com.br/wp-json/estradas-enquetes/v1'));
+  assert.throws(() => normalizeClientBase('https://exemplo.com/outra-api'));
+  assert.throws(() => normalizeClientBase(''));
 });
 
 test('matéria só exibe vínculos públicos, na ordem editorial e com o modelo do bloco', async t => {
@@ -76,19 +131,21 @@ test('falha da API fica distinta da ausência de enquetes', async t => {
   assert.deepEqual(await listPolls('home'), { items: [], unavailable: true });
 });
 
-test('voto usa IDs, contexto editorial, chave idempotente e o cookie de mesma origem', async t => {
+test('voto usa IDs, contexto editorial, chave idempotente e envia o cookie do votante', async t => {
   withFetch(t, async (url, init) => {
-    assert.equal(url, '/polls-api/polls/7/votes');
+    assert.equal(url, `${homolog}/wp-json/estradas-enquetes/v1/polls/7/votes`);
     assert.equal(init.method, 'POST');
     assert.equal(init.redirect, 'error');
-    assert.equal(init.credentials, 'same-origin');
+    assert.equal(init.credentials, 'include');
+    assert.equal(init.headers['Content-Type'], 'application/json');
     assert.equal(init.headers['X-Estradas-Idempotency-Key'], 'vote-1');
     assert.deepEqual(JSON.parse(init.body), {
       option_ids: [31, 34], placement: 'article', article_id: 17, challenge_token: 'challenge',
     });
     return Response.json({ poll_id: 7, accepted: true, results_available: true, idempotent_replay: true });
   });
-  const vote = await sendPollVote(7, { option_ids: [31, 34], placement: 'article', article_id: 17, challenge_token: 'challenge' }, 'vote-1');
+  const client = createPollClient(`${homolog}/wp-json/estradas-enquetes/v1`);
+  const vote = await client.vote(7, { option_ids: [31, 34], placement: 'article', article_id: 17, challenge_token: 'challenge' }, 'vote-1');
   assert.equal(vote.idempotent_replay, true);
 });
 
@@ -98,7 +155,59 @@ test('resultados protegidos continuam como erro de autorização', async t => {
     assert.equal(init.cache, 'no-store');
     return Response.json({ code: 'poll_results_hidden' }, { status: 403 });
   });
-  await assert.rejects(readPollResults(7), { code: 'poll_results_hidden' });
+  await assert.rejects(local.readResults(7), { code: 'poll_results_hidden', status: 403 });
+});
+
+test('erros 400/403/409/429/503 viram mensagens amigáveis, com Retry-After', async t => {
+  const cases = [
+    [400, { code: 'rest_invalid_param', data: { status: 400 } }, 'A escolha enviada não é válida'],
+    [403, { code: 'poll_results_hidden', data: { status: 403 } }, 'Os resultados ainda não estão disponíveis'],
+    [409, { code: 'poll_already_voted', data: { status: 409 } }, 'Você já votou nesta enquete'],
+    [409, { code: 'poll_not_accepting_votes', data: { status: 409 } }, 'não está recebendo votos'],
+    [429, { code: 'poll_rate_limited', data: { status: 429 } }, 'Aguarde 12 s'],
+    [503, { code: 'poll_service_unavailable', data: { status: 503 } }, 'temporariamente fora do ar'],
+    [503, null, 'temporariamente fora do ar'],
+  ];
+  for (const [status, body, expected] of cases) {
+    withFetch(t, async () => new Response(body === null ? 'erro' : JSON.stringify(body), {
+      status, headers: { 'Content-Type': 'application/json', 'Retry-After': '12' },
+    }));
+    const error = await local.vote(7, { option_ids: [31], placement: 'home' }, 'k').catch(failure => failure);
+    assert.equal(error.status, status);
+    assert.match(pollErrorMessage(error.code, error.status, error.retryAfter), new RegExp(expected));
+  }
+});
+
+test('tempo esgotado e falha de rede não quebram a página', async t => {
+  withFetch(t, (url, init) => new Promise((resolve, reject) => {
+    init.signal.addEventListener('abort', () => reject(init.signal.reason));
+  }));
+  const slow = createPollClient('/polls-api', 20);
+  const timeout = await slow.readStatus(7).catch(error => error);
+  assert.equal(timeout.code, 'poll_timeout');
+  assert.match(pollErrorMessage(timeout.code), /demorou a responder/);
+
+  withFetch(t, async () => { throw new TypeError('Failed to fetch'); });
+  const offline = await local.readStatus(7).catch(error => error);
+  assert.equal(offline.code, 'poll_network_error');
+});
+
+test('voto recusado pelo servidor ou de outra enquete não é tratado como aceito', async t => {
+  withFetch(t, async () => Response.json({ poll_id: 8, accepted: true, results_available: true, idempotent_replay: false }, { status: 201 }));
+  await assert.rejects(local.vote(7, { option_ids: [31], placement: 'hub' }, 'k'), { code: 'poll_request_failed' });
+});
+
+test('chave de idempotência respeita o formato do plugin', () => {
+  const key = createIdempotencyKey();
+  assert.match(key, /^[A-Za-z0-9._:-]{1,64}$/);
+  assert.notEqual(key, createIdempotencyKey());
+});
+
+test('robots da enquete fica noindex fora de produção e segue a API em produção', () => {
+  assert.equal(pollRobots('index,follow', false), 'noindex, nofollow');
+  assert.equal(pollRobots('index,follow', true), 'index, follow');
+  assert.equal(pollRobots('noindex,follow', true), 'noindex, follow');
+  assert.equal(pollRobots(undefined, true), 'noindex, follow');
 });
 
 test('eventos agregados exigem consentimento e usam apenas os campos públicos da enquete', async t => {
@@ -116,21 +225,22 @@ test('eventos agregados exigem consentimento e usam apenas os campos públicos d
   });
 
   const context = { poll_id: 7, surface: 'article', template: 'visual', article_id: 17 };
-  trackPoll(context, 'view');
+  const base = `${homolog}/wp-json/estradas-enquetes/v1`;
+  trackPoll(context, 'view', base);
   assert.deepEqual(dataLayer, []);
   assert.deepEqual(requests, []);
   dataLayer.push({ estradas_analytics_allowed: true });
-  trackPoll(context, 'view');
-  trackPoll(context, 'vote');
+  trackPoll(context, 'view', base);
+  trackPoll(context, 'vote', base);
   assert.deepEqual(dataLayer.slice(1).map(entry => entry.event), ['poll_view', 'poll_vote']);
   assert.deepEqual(requests, [{
-    path: '/polls-api/polls/7/events',
+    path: `${base}/polls/7/events`,
     body: { event_type: 'view', surface: 'article', template: 'visual', article_id: 17 },
     credentials: 'omit',
   }]);
 
   dataLayer.push({ estradas_analytics_allowed: false });
-  trackPoll(context, 'share');
+  trackPoll(context, 'share', base);
   assert.equal(dataLayer.at(-1).estradas_analytics_allowed, false);
   assert.equal(requests.length, 1);
 });

@@ -131,3 +131,50 @@
   margin: .5rem 0;
   font-size: 1.125rem;
 }
+
+/* 18/12/2026 — enquetes com imagem em grade, cabeçalho da Central e dicas. */
+.estradas-poll-with-images .poll-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: .75rem;
+}
+.estradas-poll-with-images .estradas-poll-option {
+  flex-direction: column;
+  align-items: stretch;
+  gap: .5rem;
+  padding: .5rem;
+}
+.estradas-poll-with-images .estradas-poll-option img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  transition: transform var(--dur-media) var(--ease-media);
+}
+.estradas-poll-with-images .estradas-poll-option:hover img {
+  transform: scale(1.04);
+}
+.estradas-poll-with-images .estradas-poll-option input {
+  align-self: flex-start;
+}
+.estradas-poll-visibility {
+  margin: .25rem 0 0;
+}
+.enquetes-header h1 {
+  font-family: var(--font-heading);
+  color: var(--blue);
+  margin: 0 0 .5rem;
+}
+.enquetes-header p {
+  margin: 0;
+}
+.enquetes-breadcrumb {
+  margin-bottom: 1rem;
+}
+.enquetes-hub-list {
+  gap: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .estradas-poll-with-images .estradas-poll-option:hover img {
+    transform: none;
+  }
+}

@@ -13,8 +13,8 @@ import { buildNavigation } from '../lib/navigation';
 import { consentEnvironment } from '../lib/consent-environment.mjs';
 import { ClientRouter } from 'astro:transitions';
 import Icon from '../components/Icon.astro';
-interface Props { title: string; description?: string; canonical?: string; article?: boolean; activeCategory?: string; categories?: WordPressCategory[]; guide?: boolean; tolls?: boolean; environmentLabel?: string }
-const { title, description, canonical, article = false, activeCategory = '', categories: suppliedCategories, guide = false, tolls = false, environmentLabel } = Astro.props;
+interface Props { title: string; description?: string; canonical?: string; article?: boolean; activeCategory?: string; categories?: WordPressCategory[]; guide?: boolean; tolls?: boolean; environmentLabel?: string; robots?: string }
+const { title, description, canonical, article = false, activeCategory = '', categories: suppliedCategories, guide = false, tolls = false, environmentLabel, robots = 'noindex, nofollow' } = Astro.props;
 const consent = consentEnvironment();
 let categories = suppliedCategories ?? [];
 if (!suppliedCategories) {
@@ -33,7 +33,7 @@ const navigationLinks = buildNavigation(categories, {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={robots} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}

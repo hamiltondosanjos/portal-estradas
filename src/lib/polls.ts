@@ -1,26 +1,36 @@
-import { getWordPressOrigin, isDemoMode, isStagingMode } from './wordpress.ts';
+import { getWordPressOrigin } from './wordpress.ts';
+import { getPollsApiOrigin, pollsServerBase } from './polls-config.ts';
 import { isPollTemplate, positiveId } from './poll-contract.ts';
 import type { PollReference, PollSurface, PublicPoll } from './poll-contract.ts';
 
-const localOrigin = 'http://estradas-headless.local';
-const namespace = '/wp-json/estradas-enquetes/v1';
-
 export function pollsEnabled(): boolean {
-  return !isDemoMode() && !isStagingMode() && getWordPressOrigin() === localOrigin;
+  return getPollsApiOrigin() !== null;
+}
+
+// Os vínculos de matéria (IDs de enquete) só valem no mesmo WordPress que
+// publicou a matéria. Na homologação as notícias vêm de estradas.com.br e as
+// enquetes do wp-homolog, então o quadro da matéria fica desligado.
+export function articlePollsEnabled(): boolean {
+  const origin = getPollsApiOrigin();
+  return origin !== null && origin === getWordPressOrigin();
 }
 
 function isPublicPoll(value: unknown): value is PublicPoll {
   const poll = value as Partial<PublicPoll> | null;
   return positiveId(poll?.id) && typeof poll.slug === 'string' && /^[a-z0-9-]+$/.test(poll.slug)
     && typeof poll.question === 'string' && positiveId(poll.max_choices)
+    && ['always', 'after_vote', 'after_close'].includes(poll.results_visibility ?? '')
     && isPollTemplate(poll.template) && ['single', 'multiple', 'image'].includes(poll.format ?? '')
     && ['scheduled', 'active', 'paused', 'closed'].includes(poll.status ?? '')
     && Array.isArray(poll.options) && poll.options.length >= 2
     && poll.options.every(option => positiveId(option?.id) && typeof option.label === 'string');
 }
 
+
 async function readPolls(path: string): Promise<unknown> {
-  const response = await fetch(localOrigin + namespace + path, {
+  const base = pollsServerBase();
+  if (!base) throw new Error('API de enquetes desligada neste build.');
+  const response = await fetch(base + path, {
     method: 'GET',
     redirect: 'error',
     signal: AbortSignal.timeout(5000),
@@ -58,7 +68,7 @@ export async function getArticlePolls(post: {
   estradas_enquete?: PollReference | null;
   estradas_enquetes?: PollReference[];
 }): Promise<PublicPoll[]> {
-  if (!pollsEnabled()) return [];
+  if (!articlePollsEnabled()) return [];
   const references = Array.isArray(post.estradas_enquetes) && post.estradas_enquetes.length
     ? post.estradas_enquetes : [post.estradas_enquete];
   const distinct = new Map<number, PollReference>();

@@ -1,14 +1,22 @@
-import { PollRequestError, readPollResults, readPollStatus, sendPollVote } from '../lib/poll-client';
-import { isPollTemplate, pollStateLabels, positiveId } from '../lib/poll-contract';
+import { PollRequestError, createIdempotencyKey, createPollClient } from '../lib/poll-client';
+import type { PollClient } from '../lib/poll-client';
+import { isPollTemplate, pollErrorMessage, pollStateLabels, positiveId } from '../lib/poll-contract';
 import type { PollStatus } from '../lib/poll-contract';
 import { renderPollResults } from '../lib/poll-results';
 import { renderPollChallenge } from '../lib/poll-challenge';
 import { trackPoll } from '../lib/poll-analytics';
 
 function pollMessage(status: PollStatus): string {
-  if (status.has_voted && status.results_available) return 'Seu voto foi registrado.';
-  if (status.has_voted) return 'Seu voto foi registrado. Os resultados serão divulgados no encerramento.';
-  if (status.accepting_votes) return status.results_available ? 'Você pode votar. Os resultados atuais estão abaixo.' : 'Selecione suas alternativas para participar.';
+  if (status.has_voted && status.results_available) return 'Seu voto foi registrado. Veja o resultado parcial abaixo.';
+  if (status.has_voted) return status.results_visibility === 'after_close'
+    ? 'Seu voto foi registrado. Os resultados serão divulgados no encerramento.'
+    : 'Seu voto foi registrado.';
+  if (status.accepting_votes) {
+    if (status.results_available) return 'Você pode votar. Os resultados atuais estão abaixo.';
+    return status.results_visibility === 'after_close'
+      ? 'Selecione sua resposta. Os resultados serão divulgados no encerramento.'
+      : 'Selecione sua resposta. O resultado aparece depois do seu voto.';
+  }
   if (status.status === 'scheduled') return 'A votação ainda não começou.';
   if (status.status === 'paused') return 'A votação está pausada.';
   return 'A votação foi encerrada.';
@@ -19,6 +27,13 @@ function setupPoll(card: HTMLElement) {
   const surface = card.dataset.surface;
   const template = card.dataset.template;
   if (!positiveId(id) || !isPollTemplate(template) || (surface !== 'home' && surface !== 'article' && surface !== 'hub')) return;
+  let client: PollClient;
+  try {
+    client = createPollClient(card.dataset.apiBase ?? '');
+  } catch {
+    return;
+  }
+  const track = (event: Parameters<typeof trackPoll>[1]) => track(event, client.base);
   const articleId = Number(card.dataset.articleId);
   const context = { poll_id: id, surface, template, article_id: surface === 'article' && positiveId(articleId) ? articleId : undefined } as const;
   const maxChoices = Number(card.dataset.maxChoices);
@@ -64,16 +79,16 @@ function setupPoll(card: HTMLElement) {
 
   async function showResults() {
     try {
-      renderPollResults(results, await readPollResults(id));
+      renderPollResults(results, await client.readResults(id));
       if (!showedResults) {
         showedResults = true;
-        trackPoll(context, 'results_view');
+        track('results_view');
       }
     } catch (error) {
       results.replaceChildren();
       results.hidden = true;
       if (error instanceof PollRequestError && error.code === 'poll_results_hidden') {
-        feedback.textContent = 'Os resultados ainda não estão disponíveis.';
+        feedback.textContent = pollErrorMessage(error.code);
         return;
       }
       feedback.textContent = status?.has_voted
@@ -89,7 +104,7 @@ function setupPoll(card: HTMLElement) {
     retry.hidden = true;
     updateControls();
     try {
-      status = await readPollStatus(id);
+      status = await client.readStatus(id);
       stateLabel.textContent = pollStateLabels[status.status];
       feedback.textContent = pollMessage(status);
       if (!status.accepting_votes || status.has_voted) clearChallenge();
@@ -99,13 +114,15 @@ function setupPoll(card: HTMLElement) {
         results.replaceChildren();
         results.hidden = true;
       }
-    } catch {
+    } catch (error) {
       status = undefined;
       results.replaceChildren();
       results.hidden = true;
-      feedback.textContent = 'Não foi possível consultar a enquete.';
+      feedback.textContent = error instanceof PollRequestError
+        ? pollErrorMessage(error.code, error.status, error.retryAfter)
+        : 'Não foi possível consultar a enquete.';
       retry.hidden = false;
-      trackPoll(context, 'error');
+      track('error');
     } finally {
       working = false;
       updateControls();
@@ -117,6 +134,8 @@ function setupPoll(card: HTMLElement) {
     if (code === 'poll_already_voted' || code === 'poll_not_accepting_votes') {
       working = false;
       await refresh();
+      // A atualização traz a situação real; a mensagem explica por que o voto não entrou.
+      if (status) feedback.textContent = pollErrorMessage(code);
       return;
     }
     if (error instanceof PollRequestError && (code === 'poll_challenge_required' || code === 'poll_challenge_failed')
@@ -147,17 +166,13 @@ function setupPoll(card: HTMLElement) {
     }
 
     clearChallenge();
-    if (code === 'poll_rate_limited' && error instanceof PollRequestError && error.retryAfter > 0) {
-      feedback.textContent = `Aguarde ${error.retryAfter} s antes de tentar novamente.`;
-    } else if (code === 'poll_antifraud_blocked') {
-      feedback.textContent = 'A verificação da enquete bloqueou este voto.';
-    } else if (code === 'poll_idempotency_conflict') {
-      feedback.textContent = 'Não foi possível confirmar o voto anterior. Atualize a enquete para verificar.';
-      retry.hidden = false;
+    if (error instanceof PollRequestError) {
+      feedback.textContent = pollErrorMessage(code, error.status, error.retryAfter);
+      if (code === 'poll_idempotency_conflict' || error.status === 503 || code === 'poll_timeout' || code === 'poll_network_error') retry.hidden = false;
     } else {
       feedback.textContent = 'Não foi possível confirmar o voto. Tente novamente.';
     }
-    trackPoll(context, 'error');
+    track('error');
   }
 
   form.addEventListener('submit', async event => {
@@ -166,12 +181,12 @@ function setupPoll(card: HTMLElement) {
     const optionIds = selected();
     if (!optionIds.length || optionIds.length > maxChoices) return;
     const selection = optionIds.join(',');
-    if (attempt?.selection !== selection) attempt = { selection, key: crypto.randomUUID() };
+    if (attempt?.selection !== selection) attempt = { selection, key: createIdempotencyKey() };
     working = true;
     feedback.textContent = 'Enviando voto…';
     updateControls();
     try {
-      const result = await sendPollVote(id, {
+      const result = await client.vote(id, {
         option_ids: optionIds, placement: surface, article_id: context.article_id, challenge_token: challengeToken,
       }, attempt.key);
       status = { ...status, has_voted: true, results_available: result.results_available };
@@ -179,7 +194,7 @@ function setupPoll(card: HTMLElement) {
       feedback.textContent = pollMessage(status);
       feedback.tabIndex = -1;
       feedback.focus();
-      if (!result.idempotent_replay) trackPoll(context, 'vote');
+      if (!result.idempotent_replay) track('vote');
       if (status.results_available) await showResults();
     } catch (error) {
       await handleVoteError(error);
@@ -191,7 +206,7 @@ function setupPoll(card: HTMLElement) {
   choices.addEventListener('change', () => {
     if (!started) {
       started = true;
-      trackPoll(context, 'start');
+      track('start');
     }
     updateControls();
   });
@@ -202,14 +217,14 @@ function setupPoll(card: HTMLElement) {
       try {
         await navigator.clipboard.writeText(new URL(location.pathname, location.origin).href);
         copyFeedback.textContent = 'Link copiado.';
-        trackPoll(context, 'share');
+        track('share');
       } catch {
         copyFeedback.textContent = 'Não foi possível copiar. Use o endereço desta página.';
       }
     });
   }
   card.querySelectorAll('.estradas-poll-links a').forEach(link => {
-    link.addEventListener('click', () => trackPoll(context, 'share'));
+    link.addEventListener('click', () => track('share'));
   });
 
   let loaded = false;
@@ -217,7 +232,7 @@ function setupPoll(card: HTMLElement) {
     visible = entry.isIntersecting;
     if (visible && !loaded) {
       loaded = true;
-      trackPoll(context, 'view');
+      track('view');
       void refresh();
     }
   });

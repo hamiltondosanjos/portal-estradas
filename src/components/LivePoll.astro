@@ -1,5 +1,6 @@
 ---
-import { httpUrl, pollHref, pollStateLabels } from '../lib/poll-contract';
+import { httpUrl, pollHref, pollStateLabels, resultsVisibilityLabels } from '../lib/poll-contract';
+import { getPollsApiOrigin, pollsClientBase } from '../lib/polls-config';
 import type { PollSurface, PublicPoll } from '../lib/poll-contract';
 import '../styles/enquetes.css';
 
@@ -14,7 +15,10 @@ const { poll, surface, articleId, standalone = false } = Astro.props;
 const headingId = `enquete-${surface}-${poll.id}`;
 const Heading = standalone ? 'h1' : 'h3';
 const multiple = poll.format !== 'single' && poll.max_choices > 1;
-const localHost = 'estradas-headless.local';
+// Imagens só são aceitas quando vêm do mesmo WordPress que serve as enquetes.
+const apiOrigin = getPollsApiOrigin();
+const mediaHost = apiOrigin ? new URL(apiOrigin).host : undefined;
+const apiBase = pollsClientBase(apiOrigin);
 const social = [
   ['WhatsApp', httpUrl(poll.share?.whatsapp, 'wa.me')],
   ['Facebook', httpUrl(poll.share?.facebook, 'www.facebook.com')],
@@ -22,7 +26,7 @@ const social = [
 ];
 ---
 <section class:list={['poll', 'estradas-poll', `estradas-poll--${poll.template}`]}
-  data-live-poll={poll.id} data-surface={surface} data-template={poll.template} data-article-id={articleId}
+  data-live-poll={poll.id} data-api-base={apiBase} data-surface={surface} data-template={poll.template} data-article-id={articleId}
   data-max-choices={multiple ? poll.max_choices : 1} aria-labelledby={headingId}>
   <div class="row-between">
     <span class="mini-label">Enquete</span>
@@ -35,11 +39,11 @@ const social = [
       <legend class="small">{multiple ? `Escolha até ${poll.max_choices} alternativas.` : 'Escolha uma alternativa.'}</legend>
       <div class="poll-options">
         {poll.options.map(option => {
-          const image = httpUrl(option.media?.url, localHost);
+          const image = mediaHost ? httpUrl(option.media?.url, mediaHost) : undefined;
           return (
             <label class="poll-option estradas-poll-option">
               <input type={multiple ? 'checkbox' : 'radio'} name="option" value={option.id} />
-              {image && <img src={image} alt={option.media?.alt ?? ''} loading="lazy" decoding="async" />}
+              {image && <img src={image} alt={option.media?.alt ?? ''} width={option.media?.width ?? undefined} height={option.media?.height ?? undefined} loading="lazy" decoding="async" />}
               <span>{option.label}</span>
             </label>
           );
@@ -49,7 +53,8 @@ const social = [
     <div data-poll-challenge hidden></div>
     <button class="button" type="submit" data-poll-submit disabled>Votar</button>
   </form>
-  <p class="poll-feedback small" data-poll-feedback role="status">Consultando a votação…</p>
+  <p class="poll-feedback small" data-poll-feedback role="status" aria-live="polite">Consultando a votação…</p>
+  <p class="small muted estradas-poll-visibility">{resultsVisibilityLabels[poll.results_visibility]}</p>
   <button class="button estradas-poll-retry" type="button" data-poll-retry hidden>Atualizar enquete</button>
   <div class="estradas-poll-results" data-poll-results hidden></div>
   <noscript><p class="small">Ative o JavaScript para votar ou consultar os resultados.</p></noscript>
