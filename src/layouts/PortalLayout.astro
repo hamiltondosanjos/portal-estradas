@@ -10,11 +10,12 @@ import '../styles/portal.css';
 import { isDemoMode, isStagingMode, getCategories } from '../lib/wordpress';
 import type { WordPressCategory } from '../lib/wordpress';
 import { buildNavigation } from '../lib/navigation';
+import { consentEnvironment } from '../lib/consent-environment.mjs';
 import { ClientRouter } from 'astro:transitions';
 import Icon from '../components/Icon.astro';
 interface Props { title: string; description?: string; canonical?: string; article?: boolean; activeCategory?: string; categories?: WordPressCategory[]; guide?: boolean; tolls?: boolean; environmentLabel?: string }
 const { title, description, canonical, article = false, activeCategory = '', categories: suppliedCategories, guide = false, tolls = false, environmentLabel } = Astro.props;
-const localConsent = !isDemoMode() && !isStagingMode();
+const consent = consentEnvironment();
 let categories = suppliedCategories ?? [];
 if (!suppliedCategories) {
   try { categories = await getCategories(); } catch (error) { console.error('Categorias locais indisponíveis:', error); }
@@ -38,7 +39,7 @@ const navigationLinks = buildNavigation(categories, {
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical} />}
     {guide && <ClientRouter fallback="swap" />}
-    {localConsent && <link rel="stylesheet" href="/estradas-consent/consent-0.4.0.css" />}
+    {consent && <link rel="stylesheet" href="/estradas-consent/consent-0.5.4.css" />}
     <slot name="head" />
   </head>
   <body class:list={{ 'is-article': article, 'is-guide': guide }}>
@@ -94,11 +95,11 @@ const navigationLinks = buildNavigation(categories, {
         <div><h2>Juntos na estrada</h2><p>Um espaço para motoristas,<br />caminhoneiros e viajantes.</p><a class="footer-cta" href="/#voz-da-estrada">Conheça a Voz da Estrada <Icon name="arrow" /></a></div>
       </div>
       <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Estradas.com.br</span><span>{isStagingMode() ? 'Ambiente de homologação (noindex)' : 'Ambiente de desenvolvimento local'}</span></div>
-      {localConsent && (
-        <div transition:persist="estradas-consent" data-estradas-consent data-config="/consent-api/config" data-events="/consent-api/events"></div>
+      {consent && (
+        <div transition:persist="estradas-consent" data-estradas-consent data-estradas-consent-footer data-site-origin={consent.astroOrigin} data-api-origin={consent.apiOrigin} data-config={consent.apiBase + '/config'} data-events={consent.apiBase + '/events'}></div>
       )}
     </footer>
-    {localConsent && <script is:inline type="module" src="/estradas-consent/consent-0.4.0.js"></script>}
+    {consent && <script is:inline type="module" src="/estradas-consent/consent-0.5.4.js"></script>}
     <script>
       let currentNav: HTMLElement | null = null;
       let documentClick: AbortController | undefined;

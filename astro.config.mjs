@@ -1,5 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { consentEnvironment } from './src/lib/consent-environment.mjs';
+
+const consent = consentEnvironment();
 
 // https://astro.build/config
 export default defineConfig({
@@ -7,12 +10,23 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     server: {
+      // O WordPress valida Origin nas rotas encaminhadas.
+      cors: false,
       proxy: {
-        '^/consent-api/(config|events)$': {
-          target: 'http://estradas-headless.local',
-          changeOrigin: true,
-          rewrite: path => path.replace(/^\/consent-api\//, '/wp-json/estradas-consent/v1/'),
-        },
+        ...(consent?.useDevProxy ? {
+          '^/consent-api/(config|events)$': {
+            target: consent.wordpressOrigin,
+            changeOrigin: true,
+            rewrite: path => path.replace(/^\/consent-api\//, '/wp-json/estradas-consent/v1/'),
+            configure(proxy) {
+              proxy.on('proxyReq', request => {
+                // Preserva Origin e Idempotency-Key e não encaminha credenciais do Astro.
+                request.removeHeader('cookie');
+                request.removeHeader('authorization');
+              });
+            },
+          },
+        } : {}),
         '^/polls-api/polls/[1-9][0-9]*/(status|results|votes|events)$': {
           target: 'http://estradas-headless.local',
           changeOrigin: true,
