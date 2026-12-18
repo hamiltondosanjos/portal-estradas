@@ -5,8 +5,8 @@
 .toll-section-head { margin-bottom: 1.375rem; }
 .toll-section h2 { font-size: 1.625rem; font-weight: 800; color: var(--blue); letter-spacing: -.02em; line-height: 1.25; margin-bottom: .5rem; }
 .toll-section-head > p { color: var(--muted); font-size: .9375rem; line-height: 1.55; max-width: 740px; margin: 0; }
-.toll-kicker { display: inline-block; color: var(--blue); font-size: .6875rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .375rem; }
-.toll-btn { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px; padding: .75rem 1.375rem; border: 1px solid transparent; border-radius: .625rem; font-size: .875rem; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.5; }
+.toll-kicker { display: inline-block; color: var(--blue); font-family: var(--font-heading); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .375rem; }
+.toll-btn { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 44px; padding: .75rem 1.375rem; border: 1px solid transparent; border-radius: .625rem; font-family: var(--font-heading); font-size: .875rem; font-weight: 700; cursor: pointer; text-align: center; line-height: 1.5; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .toll-btn:hover { text-decoration: none; }
 .toll-btn:disabled { opacity: .6; cursor: not-allowed; }
 .toll-primary { background: var(--blue); color: var(--white); }
@@ -36,17 +36,18 @@
 .toll-authority dl { display: grid; gap: 1rem; margin: 0; }
 .toll-authority dl > div { border-bottom: 1px solid var(--line); padding-bottom: .875rem; }
 .toll-authority dl > div:last-child { border: 0; padding-bottom: 0; }
-.toll-authority dt { color: var(--blue); font-size: 1.5rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
+.toll-authority dt { font-family: var(--font-heading); color: var(--blue); font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .toll-authority dd { color: var(--muted); font-size: .8125rem; margin: .1875rem 0 0; }
-.toll-authority .toll-demo-note { margin: 1rem 0 0; font-size: .625rem; }
-.toll-about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 1rem; padding: 1.75rem 1.875rem; }
+.toll-authority .toll-demo-note { margin: 1rem 0 0; font-size: .6875rem; }
+.toll-about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; background: var(--white); border: 1px solid var(--line); box-shadow: inset 0 4px 0 0 var(--blue); border-radius: 1rem; overflow: hidden; padding: 1.75rem 1.875rem; }
 .toll-about p { color: var(--muted); font-size: .9375rem; line-height: 1.55; margin-bottom: .75rem; }
 .toll-about p:last-child { margin: 0; }
 .toll-highlights { display: grid; gap: .625rem; list-style: none; background: var(--blue-soft); border-radius: .75rem; padding: 1.125rem 1.25rem; margin: 0; }
 .toll-highlights li { display: flex; align-items: flex-start; gap: .625rem; color: var(--blue); font-size: .8125rem; font-weight: 600; }
 .toll-highlights li > span { display: grid; place-items: center; width: 20px; height: 20px; flex-shrink: 0; color: var(--yellow); background: var(--blue); border-radius: 50%; font-size: .6875rem; font-weight: 900; margin-top: .125rem; }
 .toll-deliverables { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.toll-deliverables article { display: flex; flex-direction: column; gap: .625rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; }
+.toll-deliverables article { display: flex; flex-direction: column; gap: .625rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.toll-deliverables article:hover { border-color: #b8c9e8; box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
 .toll-deliverables h3, .toll-steps h3 { color: var(--blue); font-size: .9375rem; line-height: 1.25; font-weight: 800; margin: 0; }
 .toll-deliverables p, .toll-steps p { color: var(--muted); font-size: .8125rem; line-height: 1.5; margin: 0; }
 .toll-feature-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: .625rem; color: var(--blue); background: var(--blue-soft); }
@@ -59,12 +60,12 @@
 .toll-toolbar > label, .toll-uf-control { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--muted); font-size: .75rem; font-weight: 700; }
 .toll-toolbar select { font: inherit; color: var(--ink); background: var(--white); border: 1px solid #cbd5e1; border-radius: .5rem; min-height: 44px; padding: .5rem .75rem; }
 .toll-uf-pills { display: flex; flex-wrap: wrap; gap: .25rem; padding: .1875rem; border-radius: .5rem; background: #e2e8f0; }
-.toll-uf-pills button { min-width: 40px; min-height: 44px; color: var(--muted); background: transparent; border: 0; border-radius: .375rem; padding: .3125rem .625rem; font-size: .75rem; font-weight: 700; }
+.toll-uf-pills button { min-width: 40px; min-height: 44px; color: var(--muted); background: transparent; border: 0; border-radius: .375rem; padding: .3125rem .625rem; font-family: var(--font-heading); font-size: .75rem; font-weight: 700; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .toll-uf-pills button[aria-pressed=true] { color: var(--white); background: var(--blue); }
 .toll-table-wrap { width: 100%; overflow-x: auto; scrollbar-width: thin; }
 .toll-table-wrap:focus-visible { outline-offset: -3px; }
-.toll-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: .8125rem; }
-.toll-table thead th { text-align: left; color: var(--blue); background: var(--blue-soft); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; border-bottom: 2px solid var(--line); padding: .75rem 1rem; }
+.toll-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.toll-table thead th { text-align: left; color: var(--blue); background: var(--blue-soft); font-family: var(--font-heading); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; border-bottom: 2px solid var(--line); padding: .75rem 1rem; }
 .toll-table td, .toll-table tbody th { text-align: left; color: var(--ink); border-bottom: 1px solid var(--line); padding: .8125rem 1rem; vertical-align: middle; }
 .toll-table tbody th { font-weight: 700; }
 .toll-table tbody th > span:last-child { color: var(--muted); }
@@ -80,8 +81,9 @@
 .toll-excel-note { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding: .75rem 1.25rem; color: var(--muted); background: #f8fafc; font-size: .75rem; }
 .toll-excel-note strong { color: var(--blue); }
 .toll-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.125rem; list-style: none; padding: 0; margin: 0; }
-.toll-steps li { display: grid; align-content: start; gap: .5rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); padding: 1.375rem 1.25rem; }
-.toll-step-number { display: grid; place-items: center; width: 34px; height: 34px; color: var(--yellow); background: var(--blue); border-radius: .625rem; font-size: .9375rem; font-weight: 900; margin-bottom: .375rem; }
+.toll-steps li { display: grid; align-content: start; gap: .5rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--white); padding: 1.375rem 1.25rem; transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.toll-steps li:hover { border-color: #b8c9e8; box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+.toll-step-number { display: grid; place-items: center; width: 34px; height: 34px; color: var(--yellow); background: var(--blue); border-radius: .625rem; font-family: var(--font-heading); font-size: .9375rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: .375rem; }
 .toll-trust-banner { display: flex; align-items: center; gap: 1.375rem; background: var(--blue-soft); border: 1px solid #cedaf0; border-left: 5px solid var(--blue); border-radius: 1rem; padding: 1.625rem 1.875rem; margin-bottom: 2.625rem; }
 .toll-trust-icon { display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border-radius: .875rem; color: var(--yellow); background: var(--blue); }
 .toll-trust-icon .icon { width: 28px; height: 28px; }
@@ -115,7 +117,7 @@
 .toll-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.125rem 1.25rem; list-style: none; min-height: 44px; }
 .toll-faq summary::-webkit-details-marker { display: none; }
 .toll-faq h3 { color: var(--blue); font-size: .9375rem; font-weight: 700; margin: 0; }
-.toll-faq summary .icon { color: var(--blue); width: 16px; height: 16px; transform: rotate(90deg); }
+.toll-faq summary .icon { color: var(--blue); width: 16px; height: 16px; transform: rotate(90deg); transition: transform var(--dur) var(--ease); }
 .toll-faq details[open] summary .icon { transform: rotate(-90deg); }
 .toll-faq details p { color: var(--muted); font-size: .875rem; line-height: 1.55; border-top: 1px solid var(--line); padding: .875rem 1.25rem 1.125rem; margin: 0; }
 .toll-faq summary:hover { background: #f8fafc; }
@@ -161,3 +163,4 @@ body:has(.toll-alert-dialog[open]) { overflow: hidden; }
   .toll-alert-dialog { padding: 1.25rem; }
   .toll-dialog-actions .toll-btn { flex: 1 1 100%; }
 }
+@media (prefers-reduced-motion: reduce) { .toll-deliverables article:hover, .toll-steps li:hover { transform: none; } }

@@ -1,0 +1,259 @@
+{
+  "collectedOn": "2026-12-15",
+  "profiles": [
+    {
+      "id": "diniz",
+      "name": "Fernando Diniz",
+      "shortName": "Fernando Diniz",
+      "initials": "FD",
+      "category": "Vítimas de Trânsito",
+      "role": "Engenheiro e liderança da Trânsito Amigo",
+      "summary": "Defende a segurança no trânsito e representa familiares, amigos e vítimas de sinistros.",
+      "biography": "Engenheiro de formação, Fernando Diniz preside a Trânsito Amigo, associação que reúne parentes, amigos e vítimas de trânsito, segundo o perfil publicado. Depois de perder o filho Fabrício em um sinistro provocado por um motorista sob efeito de substâncias psicoativas, passou a atuar pela segurança no trânsito. Seu trabalho ajudou a promover mudanças na legislação brasileira, entre elas a Lei Seca.",
+      "specialties": [
+        "Vítimas de trânsito",
+        "Lei Seca",
+        "Segurança no trânsito"
+      ],
+      "credentials": [
+        {
+          "title": "Formação",
+          "text": "Engenharia"
+        },
+        {
+          "title": "Atuação",
+          "text": "Trânsito Amigo e defesa de mudanças na legislação, como a Lei Seca"
+        }
+      ],
+      "books": [],
+      "source": "https://estradas.com.br/fernando-diniz/",
+      "articles": []
+    },
+    {
+      "id": "pedrosa",
+      "name": "Fernando Pedrosa",
+      "shortName": "Fernando Pedrosa",
+      "initials": "FP",
+      "category": "Comunicação & Educação",
+      "role": "Especialista em prevenção e educação para o trânsito",
+      "summary": "Formado em Comunicação Social, coordenou o programa PARE do Ministério dos Transportes e colabora com o SOS Estradas desde 2000.",
+      "biography": "Fernando Pedrosa é formado em Comunicação Social e coordenou o PARE, programa do Ministério dos Transportes para reduzir acidentes de trânsito. Atua com prevenção, educação para o trânsito e consultoria a entidades. Escreveu artigos sobre o tema, ajudou a fundar a Trânsito Amigo e participou da elaboração do modelo de fiscalização da Lei Seca. Colabora com o SOS Estradas desde 2000.",
+      "specialties": [
+        "Educação para o trânsito",
+        "Prevenção",
+        "Fiscalização da Lei Seca"
+      ],
+      "credentials": [
+        {
+          "title": "Formação",
+          "text": "Comunicação Social"
+        },
+        {
+          "title": "Trajetória",
+          "text": "Coordenação do programa PARE e cofundação da Trânsito Amigo"
+        }
+      ],
+      "books": [],
+      "source": "https://estradas.com.br/fernando-pedrosa/",
+      "articles": [
+        {
+          "url": "https://estradas.com.br/prf-presta-homenagens-ao-policial-anderson-kremer-em-cortejo-entre-paranagua-e-curitiba/",
+          "title": "PRF presta homenagens ao policial Anderson Kremer em cortejo entre Paranaguá e Curitiba",
+          "publishedOn": "2026-12-15",
+          "summary": "A PRF homenageou Anderson Kremer em um cortejo que partiu de Paranaguá em direção a Curitiba. O sepultamento foi em Cascavel."
+        },
+        {
+          "url": "https://estradas.com.br/obras-na-br-285-rs-chegam-a-58-mas-acumulo-de-atrasos-empurra-entrega-para-2027/",
+          "title": "Obras na BR-285/RS chegam a 58%, mas acúmulo de atrasos empurra entrega para 2027",
+          "publishedOn": "2026-12-15",
+          "summary": "A reportagem acompanha as obras e a construção de uma ponte sobre o Rio das Antas, com conclusão prevista em 2027."
+        },
+        {
+          "url": "https://estradas.com.br/carga-especial-altera-o-trafego-na-rodovia-dos-tamoios-sp-099-nesta-semana/",
+          "title": "Carga especial altera o tráfego na Rodovia dos Tamoios (SP-099), nesta semana",
+          "publishedOn": "2026-12-15",
+          "summary": "O transporte de um estator de 517 toneladas exigiu uma operação especial na SP-099."
+        },
+        {
+          "url": "https://estradas.com.br/br-135-mg-tem-obras-com-operacao-pare-e-siga-nesta-terca-feira-15/",
+          "title": "BR-135/MG tem obras com operação ‘Pare`-e-Siga’, nesta terça-feira (15)",
+          "publishedOn": "2026-12-15",
+          "summary": "As intervenções entre Joaquim Felício e Engenheiro Navarro tiveram operação de pare e siga."
+        },
+        {
+          "url": "https://estradas.com.br/fim-escala-6x1-reforma-tributaria-aumento-fretes-2027/",
+          "title": "Fim da escala 6×1 e reforma tributária devem elevar fretes",
+          "publishedOn": "2026-12-15",
+          "summary": "A NTC&Logística avalia como mudanças na jornada e na tributação podem afetar o preço do transporte de cargas."
+        },
+        {
+          "url": "https://estradas.com.br/justica-determina-que-aguia-branca-assuma-todas-as-linhas-da-itapemirim/",
+          "title": "Justiça determina que Águia Branca assuma todas as linhas da Itapemirim",
+          "publishedOn": "2026-12-15",
+          "summary": "A decisão judicial exige que a Águia Branca apresente um cronograma para assumir as operações da Itapemirim."
+        }
+      ]
+    },
+    {
+      "id": "garonce",
+      "name": "Francisco Garonce",
+      "shortName": "Francisco Garonce",
+      "initials": "FG",
+      "category": "Segurança Viária",
+      "role": "Doutor em Educação com atuação em segurança no trânsito",
+      "summary": "Foi coordenador-geral do Fator Humano no Trânsito no Denatran e apresentou um quadro de segurança viária na televisão.",
+      "biography": "Oficial superior da Força Aérea, Francisco Garonce é doutor em Educação, bacharel em Comunicação Social e especialista em Educação a Distância e segurança no trânsito. Coordenou a área de Fator Humano no Trânsito no Denatran. Na televisão, apresentou o quadro “Segurança é com Garonce”, que ia ao ar nas manhãs de domingo no programa Brasil Caminhoneiro, no SBT.",
+      "specialties": [
+        "Segurança no trânsito",
+        "Fator humano",
+        "Educação a distância"
+      ],
+      "credentials": [
+        {
+          "title": "Formação",
+          "text": "Doutorado em Educação e bacharelado em Comunicação Social"
+        },
+        {
+          "title": "Trajetória",
+          "text": "Coordenação-geral do Fator Humano no Trânsito no Denatran e apresentação do quadro “Segurança é com Garonce” no SBT"
+        }
+      ],
+      "books": [],
+      "source": "https://estradas.com.br/francisco-garonce/",
+      "articles": []
+    },
+    {
+      "id": "szymanski",
+      "name": "Jack Szymanski",
+      "shortName": "Jack Szymanski",
+      "initials": "JS",
+      "category": "Medicina de Tráfego",
+      "role": "Médico oftalmologista e especialista em Medicina de Tráfego",
+      "summary": "Atuou em perícias de direção veicular e foi o primeiro brasileiro eleito para presidir a International Traffic Medicine Association.",
+      "biography": "Jack Szymanski é médico com especialização em Oftalmologia e Medicina de Tráfego. O perfil publicado registra sua atuação como perito do Detran-PR em exames especiais e adaptações para a condução por pessoas com deficiência física. Professor e autor de artigos sobre segurança no trânsito, palestrou em congressos no Brasil e no exterior. Foi o primeiro brasileiro eleito para a presidência da International Traffic Medicine Association (ITMA).",
+      "specialties": [
+        "Medicina de Tráfego",
+        "Oftalmologia",
+        "Perícia médica veicular"
+      ],
+      "credentials": [
+        {
+          "title": "Especialidades médicas",
+          "text": "Oftalmologia e Medicina de Tráfego"
+        },
+        {
+          "title": "Trajetória",
+          "text": "Perícia médica no Detran-PR e presidência da ITMA"
+        }
+      ],
+      "books": [],
+      "source": "https://estradas.com.br/jack-szymanski/",
+      "articles": [
+        {
+          "url": "https://estradas.com.br/mudancas-sinistras-no-codigo-de-transito-brasileiro/",
+          "title": "Artigo em destaque: Mudanças sinistras no Código de Trânsito Brasileiro",
+          "publishedOn": "2019-07-02",
+          "summary": "O artigo discute mudanças no Código de Trânsito Brasileiro e seus possíveis efeitos na segurança viária."
+        },
+        {
+          "url": "https://estradas.com.br/na-contramao-da-prevencao/",
+          "title": "Na contramão da prevenção",
+          "publishedOn": "2019-04-29",
+          "summary": "O texto aborda o veto à instalação de radares em rodovias federais."
+        },
+        {
+          "url": "https://estradas.com.br/incentivo-para-a-morte/",
+          "title": "Incentivo para a morte",
+          "publishedOn": "2019-03-17",
+          "summary": "O autor analisa decisões públicas que afetam a prevenção de mortes no trânsito."
+        },
+        {
+          "url": "https://estradas.com.br/drogas-motorista-limpo/",
+          "title": "DROGAS, MOTORISTA LIMPO",
+          "publishedOn": "2019-02-06",
+          "summary": "O texto discute o exame toxicológico de cabelo para motoristas."
+        }
+      ],
+      "featuredUrl": "https://estradas.com.br/mudancas-sinistras-no-codigo-de-transito-brasileiro/"
+    },
+    {
+      "id": "kleinubing",
+      "name": "Rodrigo Kleinübing",
+      "shortName": "Rodrigo Kleinübing",
+      "initials": "RK",
+      "category": "Engenharia & Perícia",
+      "role": "Engenheiro mecânico e perito criminal",
+      "summary": "Especialista em perícia de sinistros de trânsito, incêndios veiculares e fraudes contra seguradoras.",
+      "biography": "Rodrigo Kleinübing é engenheiro mecânico com pós-graduação em Engenharia de Segurança do Trabalho e em Engenharia de Avaliações e Perícias. Seu perfil registra atuação como perito criminal no Rio Grande do Sul e especialização em sinistros de trânsito, incêndios em veículos e fraudes contra seguradoras. Lecionou em cursos de pós-graduação de Ciências Forenses e ministrou instruções de perícia na Senasp (2008–2009), na Fenasdetran (a partir de 2010, segundo a fonte) e na Escola Superior do Ministério Público da União (2011). Coordenou a Câmara de Segurança Viária e Veicular do comitê estadual do Rio Grande do Sul entre 2011 e 2014. É coautor de “Dinâmica dos Acidentes de Trânsito”, escreveu um capítulo sobre incêndios em veículos e colaborou na obra “Criminalística”.",
+      "specialties": [
+        "Perícia de sinistros",
+        "Incêndios em veículos",
+        "Reconstrução de acidentes"
+      ],
+      "credentials": [
+        {
+          "title": "Formação",
+          "text": "Engenharia Mecânica, com pós-graduação em Segurança do Trabalho e em Avaliações e Perícias"
+        },
+        {
+          "title": "Trajetória",
+          "text": "Perícia criminal no Rio Grande do Sul e ensino de perícia de sinistros em cursos de Ciências Forenses"
+        }
+      ],
+      "books": [
+        {
+          "id": "dinamica",
+          "title": "Dinâmica dos Acidentes de Trânsito",
+          "tag": "Coautoria · 4ª edição, 2011",
+          "synopsis": "Análises, reconstruções e prevenção. A biografia cita a 4ª edição, publicada pela Millennium."
+        },
+        {
+          "id": "incendios",
+          "title": "Incêndios e Explosões",
+          "tag": "Capítulo · 1ª edição, 2009",
+          "synopsis": "Autor do capítulo “Diagnose de Incêndio em Veículos”. A biografia cita a 1ª edição de “Incêndios e Explosões: Uma Introdução à Engenharia Forense”, da Millennium."
+        },
+        {
+          "id": "criminalistica",
+          "title": "Criminalística",
+          "tag": "Colaboração · 2ª edição, 2010",
+          "synopsis": "Colaborador da obra “Criminalística: Procedimentos e Metodologias”, conforme a 2ª edição citada na biografia."
+        }
+      ],
+      "source": "https://estradas.com.br/rodrigo-kleinubing/",
+      "articles": [
+        {
+          "url": "https://estradas.com.br/policia-de-minas-silencia-sobre-possivel-alteracao-em-cena-de-tragedia-com-11-mortos/",
+          "title": "Polícia de Minas silencia sobre possível alteração em cena de tragédia com 11 mortos",
+          "publishedOn": "2025-04-13",
+          "summary": "A reportagem trata de suspeitas sobre alterações no ônibus envolvido no sinistro que deixou 11 mortos em Minas Gerais."
+        },
+        {
+          "url": "https://estradas.com.br/artigo-negacionismo-no-transito-por-rodrigo-kleinubing/",
+          "title": "Artigo: Negacionismo no Trânsito por Rodrigo Kleinübing",
+          "publishedOn": "2023-11-21",
+          "summary": "Rodrigo Kleinübing discute o negacionismo no trânsito."
+        },
+        {
+          "url": "https://estradas.com.br/sobre-a-ma-pratica-de-arqueamento-de-caminhoes/",
+          "title": "SOBRE A MÁ PRÁTICA DE ARQUEAMENTO DE CAMINHÕES",
+          "publishedOn": "2022-02-20",
+          "summary": "O texto examina a prática de arquear caminhões e as regras para para-choques traseiros."
+        },
+        {
+          "url": "https://estradas.com.br/sobre-a-industria-da-multa-no-transito/",
+          "title": "SOBRE A INDÚSTRIA DA MULTA NO TRÂNSITO",
+          "publishedOn": "2019-04-16",
+          "summary": "O texto examina o debate sobre multas de trânsito no começo de 2019."
+        },
+        {
+          "url": "https://estradas.com.br/o-canetaco-que-mata/",
+          "title": "O CANETAÇO QUE MATA",
+          "publishedOn": "2019-04-16",
+          "summary": "O artigo discute medidas que podem reduzir mortes no trânsito."
+        }
+      ],
+      "featuredUrl": "https://estradas.com.br/artigo-negacionismo-no-transito-por-rodrigo-kleinubing/"
+    }
+  ]
+}

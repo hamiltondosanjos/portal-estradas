@@ -18,7 +18,7 @@ test('menu principal traz os 6 itens na ordem definida e conecta páginas existe
 	assert.equal(nav[0].href, '/');
 	assert.equal(nav[0].active, true);
 	assert.equal(nav[1].href, '/noticias/');
-	assert.equal(nav[2].href, '/informacoes-das-estradas/');
+	assert.equal(nav[2].href, '/informacoes-das-estradas-brasileiras/');
 	assert.equal(nav[3].href, '/pedagios/');
 	assert.equal(nav[4].href, '/sos-estradas/');
 	assert.equal(nav[5].href, '/fale-conosco/');
@@ -33,7 +33,7 @@ test('submenu SOS Estradas lista os 13 itens na ordem do protótipo com links co
 		[
 			['Quem Somos', '/sos-estradas/quem-somos/'],
 			['Artigos', '/artigos/'],
-			['Campanhas', '/sos-estradas/campanhas-educativas/'],
+			['Campanhas', '/campanhas/'],
 			['Colaboradores', '/colaboradores/'],
 			['Destaques', '/destaque/'],
 			['Entrevistas', '/entrevistas/'],
@@ -43,7 +43,7 @@ test('submenu SOS Estradas lista os 13 itens na ordem do protótipo com links co
 			['Estudos', '/sos-estradas/estudos-e-pesquisas/'],
 			['PodCasts', '/podcasts/'],
 			['S.O.S Notícias', '/s-o-s-noticias/'],
-			['Dia Mundial das Vítimas de Trânsito', '/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/'],
+			['Dia Mundial das Vítimas de Trânsito', '/dia-mundial-de-vitimas-do-transito/'],
 		],
 	);
 });

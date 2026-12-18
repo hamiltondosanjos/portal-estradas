@@ -1,18 +1,60 @@
 ---
-import { states } from '../../lib/highway-guide-data';
+import { guideStates, guideCollectedOn } from '../../lib/highway-guide-data';
+import { GUIDE_INDEX_PATH, GUIDE_STATE_SECTION_ID } from '../../lib/highway-guide';
 import Icon from '../Icon.astro';
-const sp = states.find(state => state.uf === 'SP')!;
-const chips = [sp, ...states.filter(state => state.uf !== 'SP')];
+import type { StateGuide } from '../../lib/highway-guide-data';
+
+interface Props {
+  state?: StateGuide;
+  title: string;
+  description: string;
+}
+
+const { state, title, description } = Astro.props;
+const states = state ? [state, ...guideStates.filter(item => item.uf !== state.uf)] : guideStates;
+const source = state?.source ?? `https://estradas.com.br${GUIDE_INDEX_PATH}`;
+const collectedLabel = guideCollectedOn.split('-').reverse().join('/');
 ---
 <section class="guide-hero" aria-labelledby="guide-title">
-  <nav class="breadcrumbs" aria-label="Você está em"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/informacoes-das-estradas/">Informações das Estradas</a><span aria-hidden="true">›</span><span id="guide-breadcrumb" aria-current="page">São Paulo (SP)</span></nav>
-  <div class="guide-hero-top"><div><h1 id="guide-title">Rodovias e Estradas de São Paulo (SP)</h1><p>Telefones de emergência, concessionárias, 0800 de socorro e órgãos oficiais em um só lugar.</p></div>
-    <div class="guide-state-select"><label for="guide-state">Trocar de Estado</label><select id="guide-state" disabled>{states.map(state => <option value={state.uf} selected={state.uf === 'SP'}>{state.name} ({state.uf})</option>)}</select></div>
+  <nav class="breadcrumbs" aria-label="Você está em">
+    <a href="/">Home</a>
+    <span aria-hidden="true">›</span>
+    {state ? (
+      <>
+        <a href={GUIDE_INDEX_PATH} data-astro-prefetch="false">Informações das Estradas</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{state.name} ({state.uf})</span>
+      </>
+    ) : <span aria-current="page">Informações das Estradas</span>}
+  </nav>
+  <div class="guide-hero-top">
+    <div>
+      <h1 id="guide-title">{title}</h1>
+      <p>{description}</p>
+    </div>
+    <div class="guide-state-select" hidden data-guide-state-select>
+      <label for="guide-state">Escolher estado</label>
+      <select id="guide-state" disabled>
+        {!state && <option value="" selected disabled>Selecione uma UF</option>}
+        {guideStates.map(item => <option value={`${item.path}#${GUIDE_STATE_SECTION_ID}`} selected={item.uf === state?.uf}>{item.name} ({item.uf})</option>)}
+      </select>
+      <label class="guide-motion"><input type="checkbox" data-guide-motion disabled /> Ativar rolagem suave</label>
+    </div>
   </div>
-  <div class="guide-state-bar"><button type="button" class="guide-scroll guide-scroll-back" data-scroll="-1" aria-label="Ver estados anteriores" disabled>←</button>
-    <nav class="guide-state-strip" aria-label="Escolher estado">{chips.map(state => <button type="button" class="guide-state-chip" data-state={state.uf} aria-label={`${state.name} (${state.uf})`} aria-pressed={state.uf === 'SP' ? 'true' : 'false'} disabled>{state.uf === 'SP' && <Icon name="pin" />}<span>{state.uf}</span></button>)}</nav>
-    <button type="button" class="guide-scroll" data-scroll="1" aria-label="Ver próximos estados" disabled>→</button>
+  <div class="guide-state-bar">
+    <button type="button" class="guide-scroll" data-scroll="-1" aria-label="Ver estados anteriores" hidden disabled>←</button>
+    <nav class="guide-state-strip" aria-label="Escolher estado">
+      {states.map(item => (
+        <a href={`${item.path}#${GUIDE_STATE_SECTION_ID}`} class="guide-state-chip" data-astro-prefetch="false"
+          aria-label={`${item.name} (${item.uf})`} aria-current={item.uf === state?.uf ? 'page' : undefined}>
+          {item.uf === state?.uf && <Icon name="pin" />}<span>{item.uf}</span>
+        </a>
+      ))}
+    </nav>
+    <button type="button" class="guide-scroll" data-scroll="1" aria-label="Ver próximos estados" hidden disabled>→</button>
   </div>
-  <div id="guide-state-preview" class="guide-state-preview" hidden role="status"><p></p><button type="button" class="button" data-state="SP" disabled>← Voltar para São Paulo (SP)</button></div>
-  <p class="guide-provenance">Prévia local · Cadastro de concessionárias e relatos reproduzidos do protótipo para avaliar o layout.</p>
+  <p class="guide-provenance">
+    Cópia local de <a href={source}>Estradas.com.br</a> consultada em <time datetime={guideCollectedOn}>{collectedLabel}</time>.
+    {state && ' A data se refere à coleta. Para confirmar contatos e condições atuais, consulte os órgãos e concessionárias indicados.'}
+  </p>
 </section>

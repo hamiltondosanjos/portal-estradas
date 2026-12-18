@@ -1,3 +1,43 @@
 ---
-return Astro.redirect('/pergunte-a-quem-entende/transporte-de-veiculos/');
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import PublicationGrid from '../../components/ask-expert/PublicationGrid.astro';
+import Icon from '../../components/Icon.astro';
+import {
+  archivePublications,
+  askExpertArchiveSource,
+  transportGuidePath,
+} from '../../lib/ask-expert-data';
+import '../../styles/ask-expert.css';
 ---
+<PortalLayout
+  title="Pergunte a Quem Entende | Estradas.com.br"
+  description="Matérias do Estradas sobre transporte de veículos, segurança e condições nas rodovias."
+  canonical={askExpertArchiveSource}
+  environmentLabel="Pergunte a Quem Entende"
+>
+  <div class="ask-page wrap">
+    <nav class="breadcrumbs ask-breadcrumbs" aria-label="Você está em">
+      <a href="/">Início</a><span aria-hidden="true">›</span>
+      <span aria-current="page">Pergunte a Quem Entende</span>
+    </nav>
+
+    <header class="ask-hero ask-hero-archive">
+      <div class="ask-hero-copy">
+        <h1>Pergunte a Quem Entende</h1>
+        <p>Matérias sobre transporte de veículos, segurança viária e o dia a dia nas rodovias.</p>
+        <a class="button yellow" href={transportGuidePath}>Ler o guia de transporte <Icon name="arrow" /></a>
+      </div>
+      <div class="ask-series-mark">
+        <img src="/images/pergunte-a-quem-entende/serie.webp" alt="" width="560" height="183" decoding="async" />
+      </div>
+    </header>
+
+    <section class="ask-section" aria-labelledby="ask-archive-title">
+      <div class="ask-section-heading">
+        <h2 id="ask-archive-title">Matérias da série</h2>
+        <p>{archivePublications.length} publicações</p>
+      </div>
+      <PublicationGrid publications={archivePublications} />
+    </section>
+  </div>
+</PortalLayout>

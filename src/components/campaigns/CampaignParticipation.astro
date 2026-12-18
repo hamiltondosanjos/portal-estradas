@@ -1,0 +1,117 @@
+---
+import { exampleComments, exampleSupporters, examplePollOptions, supporterChannels } from '../../lib/campaign-detail-data';
+import { pollTotalVotes } from '../../lib/campaign-detail';
+
+interface Props { hasExamples: boolean }
+const { hasExamples } = Astro.props;
+const comments = hasExamples ? exampleComments : [];
+const supporters = hasExamples ? exampleSupporters : [];
+const initialPollTotal = pollTotalVotes(examplePollOptions);
+---
+<!-- Empresas e Entidades Apoiadoras -->
+      <section class="camp-supporters" aria-labelledby="camp-sup-title" data-camp-examples={hasExamples || undefined}>
+        <div>
+          <h2 id="camp-sup-title">Empresas e Entidades Apoiadoras</h2>
+          <p class="camp-sup-desc">
+            Teste o registro de apoio da sua empresa ou entidade à divulgação da campanha.
+          </p>
+
+          {hasExamples ? <div class="camp-sup-list-title">Exemplos de organizações apoiadoras</div>
+            : <p class="camp-eng-note" data-camp-support-empty>Os registros de teste desta página aparecem aqui.</p>}
+          <ul id="camp-supporters-list" class="camp-sup-list">
+            {supporters.map(supporter => (
+              <li class="camp-sup-item">
+                <span><strong>{supporter.name}</strong> <span class="camp-sup-city">({supporter.city})</span></span>
+                <span class="camp-sup-tag">{supporter.where} · Exemplo</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="camp-sup-form-card">
+          <h3>Registrar apoio (teste em memória)</h3>
+          <p class="camp-form-note">Apenas demonstração local: nada é enviado ou salvo e recarregar a página limpa o teste.</p>
+          <form id="camp-supporter-form" novalidate>
+            <div class="camp-form-row">
+              <div class="camp-field">
+                <label for="camp-sup-name">Nome da Empresa / Entidade *</label>
+                <input id="camp-sup-name" type="text" placeholder="Ex.: Transportadora Via Segura" required autocomplete="organization" disabled />
+              </div>
+              <div class="camp-field">
+                <label for="camp-sup-city">Cidade / UF *</label>
+                <input id="camp-sup-city" type="text" placeholder="Ex.: São Paulo/SP" required disabled />
+              </div>
+            </div>
+            <div class="camp-field">
+              <label for="camp-sup-email">E-mail Corporativo *</label>
+              <input id="camp-sup-email" type="email" placeholder="comunicacao@empresa.com.br" required autocomplete="email" disabled />
+            </div>
+            <div class="camp-field">
+              <label for="camp-sup-where">Onde vai divulgar?</label>
+              <select id="camp-sup-where" disabled>
+                {supporterChannels.map(channel => <option>{channel}</option>)}
+              </select>
+            </div>
+            <button type="submit" class="camp-btn camp-btn-primary camp-btn-block" disabled>Registrar Apoio (Teste Local)</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Engajamento: Enquete + Comentários (demonstração em memória) -->
+      <section class="camp-engagement" aria-label="Enquete e comentários demonstrativos">
+        <div class="camp-eng-card">
+          <div class="camp-eng-head">
+            <span class="camp-kicker">Enquete rápida · Exemplo</span>
+            <span id="camp-poll-total" class="camp-poll-total">{hasExamples ? `${initialPollTotal.toLocaleString('pt-BR')} votos de exemplo` : 'Nenhum voto nesta prévia'}</span>
+          </div>
+          <h2>O que mais coloca vidas em risco nas rodovias hoje?</h2>
+          <p class="camp-eng-note">Votação demonstrativa em memória (recarregar a página reinicia o teste).</p>
+          <div id="camp-poll-options" class="camp-poll-options">
+            {examplePollOptions.map(option => (
+              <button type="button" class="camp-poll-btn" data-camp-poll={option.id} disabled>
+                <span class="camp-poll-fill" aria-hidden="true"></span>
+                <span class="camp-poll-inner">
+                  <span>{option.label}</span>
+                  <span class="camp-poll-pct" data-camp-pct={option.id}></span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="camp-eng-card">
+          <div class="camp-eng-head">
+            <span class="camp-kicker">Comentários · Exemplo</span>
+          </div>
+          <h2>Comentários dos Leitores</h2>
+          <p class="camp-eng-note">{hasExamples ? 'Relatos demonstrativos do protótipo. ' : ''}Novos comentários ficam apenas em memória nesta página.</p>
+
+          <ul id="camp-comments-list" class="camp-comments-list">
+            {comments.map(comment => (
+              <li class="camp-comment-item" data-camp-comment={comment.id}>
+                <div class="camp-comment-top">
+                  <span class="camp-comment-author">{comment.author}</span>
+                  <span class="camp-comment-time">{comment.time}</span>
+                </div>
+                <p class="camp-comment-text">{comment.text}</p>
+                <button type="button" class="camp-like-btn" data-camp-like={comment.id} aria-pressed="false" disabled>
+                  Curtir ({comment.likes})
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <form id="camp-comment-form" novalidate>
+            <div class="camp-field">
+              <label for="camp-c-author">Seu nome *</label>
+              <input id="camp-c-author" type="text" placeholder="Ex.: Carlos • Caminhoneiro" required disabled />
+            </div>
+            <div class="camp-field">
+              <label for="camp-c-text">Seu comentário *</label>
+              <textarea id="camp-c-text" rows="2" placeholder="Escreva seu comentário..." required disabled></textarea>
+            </div>
+            <button type="submit" class="camp-btn camp-btn-primary camp-btn-sm" disabled>Publicar comentário (teste local)</button>
+          </form>
+        </div>
+      </section>
+

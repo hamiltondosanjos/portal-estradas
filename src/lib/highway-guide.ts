@@ -1,14 +1,25 @@
-import { states } from './highway-guide-data.ts';
-import type { GuideEntry } from './highway-guide-data';
+export const GUIDE_INDEX_PATH = '/informacoes-das-estradas-brasileiras/';
 
-export function resolveGuideState(uf: string | null) {
-  return states.find(state => state.uf === uf) ?? states.find(state => state.uf === 'SP')!;
+export const GUIDE_STATE_SECTION_ID = 'informacoes-do-estado';
+
+export function redirectGuide(destination: string): Response {
+  if (!/^\/(?:[a-z0-9-]+\/)+$/.test(destination)) throw new Error('Destino inválido para o guia');
+
+  // A prévia estática usa o HTML e o dev server pode seguir o Location.
+  return new Response(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Guia de Rodovias | Estradas.com.br</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0;url=${destination}">
+<link rel="canonical" href="https://estradas.com.br${destination}">
+</head><body><a href="${destination}">Abrir o Guia de Rodovias</a></body></html>`, {
+    status: 301,
+    headers: { Location: destination, 'Content-Type': 'text/html; charset=utf-8' },
+  });
 }
 
-export function matchesGuideEntry(entry: GuideEntry, query: string, filter: string): boolean {
-  const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const searchable = normalize([entry.name, entry.regionLabel, entry.summary, entry.details, ...(entry.highways ?? [])].join(' '));
-  const matchesFilter = filter === 'Todas' || (filter === 'Free Flow' ? entry.freeFlow === true : entry.regions?.includes(filter) === true);
-  return matchesFilter &&
-    query.trim().split(/\s+/).every(term => searchable.includes(normalize(term)));
+export function matchesGuideText(text: string, query: string): boolean {
+  const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '')
+    .toLowerCase().replace(/[^a-z0-9]/g, '');
+  const searchable = normalize(text);
+  return query.trim().split(/\s+/).every(term => searchable.includes(normalize(term)));
 }

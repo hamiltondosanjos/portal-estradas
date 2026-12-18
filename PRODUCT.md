@@ -47,6 +47,20 @@ em memória. Outros estados simulam a seleção e avisam que o conteúdo continu
 de SP. Não há novo cadastro, migração nem integração de relatos com WordPress.
 A navegação Informações das Estradas abre esse guia local.
 
+Em 15/12/2026, Hamilton pediu as 27 páginas das UFs no mesmo layout e com os
+endereços já publicados. O menu abre a página nacional, e cada UF tem um HTML
+estático com seu conteúdo editorial e sua URL canônica. O seletor navega entre
+esses endereços no navegador e também oferece links que funcionam sem JavaScript.
+O cadastro local é uma cópia datada de Estradas.com.br, sem sincronização com o
+site publicado. Os relatos são um teste em memória e as páginas da prévia usam
+`noindex, nofollow`.
+
+Em 15/12/2026, Hamilton também solicitou a vitrine de campanhas com o conteúdo
+publicado. O Astro local reúne as 15 campanhas educativas e as 15 páginas de
+materiais do Estradas, preserva os caminhos publicados e serve as imagens
+localmente. Os links de materiais apontam para os arquivos da fonte, e o
+cadastro de apoiadores continua apenas demonstrativo.
+
 Em 03/12/2026, Hamilton pediu o resumo de colaboradores usando o HTML enviado e
 mantendo o cabeçalho e o rodapé atuais. Depois pediu fotos no lugar das iniciais,
 com screenshot dos seis nomes. Página local `/colaboradores/`, com fotos originais
@@ -64,3 +78,13 @@ Extensão de 03/12/2026 — Perfil de colaborador: novo HTML para Rodolfo Rizzot
 com modelo comum a todos os seis profissionais e fotos reais já fornecidas.
 Páginas locais, com biografia, trajetória, obras, destaque, arquivo de exemplos,
 Q&A de teste e descoberta de outros perfis. Sem envio ou publicação no CMS.
+
+Extensão de 15/12/2026 — O quadro de colaboradores usa o modelo visual de
+Rodolfo Rizzotto para os outros cinco perfis, com as fotos locais, biografias
+e referências das páginas públicas. Cada perfil mostra as obras e publicações
+quando a fonte as lista. As interações de perguntas continuam em memória.
+
+Extensão de 15/12/2026 — O estudo de 2012 sobre pontos de parada e a Lei do
+Tempo de Direção ganhou uma página editorial no caminho da publicação.
+O acesso segue pelo link da matéria, sem item no menu. A foto e o PDF da
+publicação são servidos pelo Astro local.

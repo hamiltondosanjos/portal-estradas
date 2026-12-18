@@ -1,0 +1,140 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import Icon from '../Icon.astro';
+import CampaignDownloads from './CampaignDownloads.astro';
+import CampaignParticipation from './CampaignParticipation.astro';
+import { CAMPAIGNS_PATH } from '../../lib/campaigns-data';
+import type { Campaign } from '../../lib/campaigns-data';
+import { campaignDocuments, campaignsCollectedOn } from '../../lib/campaigns-publications';
+import type { WordPressCategory } from '../../lib/wordpress';
+import '../../styles/campaign-detail.css';
+
+interface Props {
+  campaign: Campaign;
+  material?: boolean;
+  categories?: WordPressCategory[];
+}
+
+const { campaign, material = false, categories } = Astro.props;
+const publication = campaignDocuments[campaign.id];
+const { cover, kit } = publication;
+const source = material ? kit.source : publication.source;
+const title = material ? 'Materiais da campanha' : campaign.title;
+const description = material ? `Materiais de divulgação de ${campaign.title}` : campaign.summary;
+const date = publication.publishedOn || publication.modifiedOn;
+const dateLabel = date?.split('-').reverse().join('/');
+const collectedLabel = campaignsCollectedOn.split('-').reverse().join('/');
+const formats = [...new Set(kit.cards.flatMap(card => card.files.filter(file => !file.preview).map(file => file.format)))];
+const hasExamples = campaign.id === 'c2';
+const formatsSummary = formats.join(' · ');
+const fileLabel = kit.files === 1 ? '1 arquivo original' : `${kit.files} arquivos originais`;
+const highlights = hasExamples ? [
+  { value: '35 mil+', caption: 'Estimativa de mortes anuais usada na comparação publicada pela campanha em 2023.' },
+  { value: '8.000×', caption: 'Chance de morrer no trânsito em relação à chance de ganhar na Mega da Virada, na comparação da campanha.', alert: true },
+  { value: '48.000×', caption: 'Chance de morrer ou sofrer invalidez permanente, na comparação com os dados de indenização do DPVAT citados na campanha.', alert: true },
+] : [
+  { value: fileLabel, caption: 'Material de divulgação publicado pelo Estradas.' },
+  { value: formatsSummary, caption: 'Formatos disponíveis nesta central.' },
+  { value: campaign.category, caption: 'Tema da campanha educativa.' },
+];
+
+const encodedSource = encodeURIComponent(publication.source);
+const shareLinks = [
+  { label: 'WhatsApp', href: `https://wa.me/?text=${encodeURIComponent(campaign.title + '\n' + publication.source)}` },
+  { label: 'X', href: `https://twitter.com/intent/tweet?url=${encodedSource}&text=${encodeURIComponent(campaign.title)}` },
+  { label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${encodedSource}` },
+  { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedSource}` },
+];
+---
+<PortalLayout
+  title={`${material ? 'Materiais — ' + campaign.title : title} | Estradas.com.br`}
+  description={description}
+  canonical={source}
+  activeCategory="sos-estradas"
+  categories={categories}
+  environmentLabel="Prévia das campanhas SOS Estradas"
+>
+  <div class:list={['camp-page', 'camp-publication', { 'camp-publication-kit': material }]} data-campaign={campaign.id}
+    data-camp-share-url={publication.source}>
+    <div class="camp-container">
+      <nav class="breadcrumbs" aria-label="Você está em">
+        <a href="/">Início</a><span aria-hidden="true">›</span>
+        <span>SOS Estradas</span><span aria-hidden="true">›</span>
+        <a href={CAMPAIGNS_PATH}>Campanhas</a><span aria-hidden="true">›</span>
+        {material ? <><a href={campaign.path}>Campanha</a><span aria-hidden="true">›</span><span aria-current="page">Materiais</span></>
+          : <span aria-current="page">{hasExamples ? 'Mega-Sena no Trânsito' : campaign.category}</span>}
+      </nav>
+      <header class="camp-hero camp-real-hero">
+        <div class="camp-hero-copy">
+          <span class="camp-kicker">Campanha SOS Estradas</span>
+          <h1>{title}</h1>
+          <p class="camp-hero-sub">{material ? campaign.title : campaign.summary}</p>
+          {date && !material && (
+            <p class="camp-hero-meta">
+              {publication.publishedOn ? 'Publicação original' : 'Atualização registrada'} em <time datetime={date}>{dateLabel}</time>
+            </p>
+          )}
+          <div class="camp-hero-actions">
+            <a href="#central-downloads" class="camp-btn camp-btn-yellow">Ver material da campanha <Icon name="arrow" /></a>
+            {material ? <a href={campaign.path} class="camp-btn camp-btn-outline">Voltar à campanha</a>
+              : <a href={shareLinks[0].href} class="camp-btn camp-btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                  <Icon name="message" />Compartilhar no WhatsApp
+                </a>}
+          </div>
+        </div>
+        <figure class="camp-poster-frame camp-real-cover">
+          <a href={cover.src} data-camp-zoom={campaign.title} aria-label="Ampliar imagem da campanha">
+            <img src={cover.src} alt={cover.alt || `Imagem da campanha ${campaign.title}`}
+              width={cover.width} height={cover.height} fetchpriority="high" />
+          </a>
+        </figure>
+      </header>
+
+      {!material && (
+        <>
+          <section class:list={['camp-impact', { 'camp-impact-details': !hasExamples }]} aria-label="Destaques da campanha">
+            {highlights.map(highlight => (
+              <div class:list={['camp-impact-card', { 'is-alert': 'alert' in highlight && highlight.alert }]}>
+                <div class="camp-impact-val">{highlight.value}</div>
+                <p>{highlight.caption}</p>
+              </div>
+            ))}
+          </section>
+          <article class="camp-editorial camp-story" aria-label="Sobre a campanha">
+            <div class="camp-editorial-inner">
+              <div set:html={publication.html} />
+              <div class="camp-share-bar">
+                <span class="camp-share-label">Compartilhar:</span>
+                {shareLinks.map(link => <a href={link.href} class="camp-share-btn" target="_blank" rel="noopener noreferrer">{link.label}</a>)}
+                <button type="button" class="camp-share-btn" id="camp-copy-link" disabled><Icon name="copy" />Copiar link</button>
+              </div>
+            </div>
+          </article>
+        </>
+      )}
+
+      <CampaignDownloads kit={kit} campaignPath={campaign.path} kitPath={campaign.kitPath} material={material} />
+      {!material && <CampaignParticipation hasExamples={hasExamples} />}
+
+      <section class="camp-footer-cta" aria-labelledby="camp-more-title">
+        <div>
+          <h2 id="camp-more-title">Veja outras campanhas do SOS Estradas</h2>
+          <p>Confira as iniciativas de segurança viária e os materiais de divulgação.</p>
+        </div>
+        <a href={CAMPAIGNS_PATH} class="camp-btn camp-btn-yellow">Abrir vitrine de campanhas <Icon name="arrow" /></a>
+      </section>
+      <div class="camp-publication-footer">
+        <p>Conteúdo consultado em <time datetime={campaignsCollectedOn}>{collectedLabel}</time>. <a href={source}>Abrir publicação original</a></p>
+      </div>
+    </div>
+    <dialog id="camp-art-dialog" class="camp-dialog" aria-labelledby="camp-modal-title">
+      <form method="dialog"><button class="camp-dialog-close" aria-label="Fechar" autofocus>×</button></form>
+      <h2 id="camp-modal-title">Imagem da campanha</h2>
+      <div class="camp-modal-stage" id="camp-modal-stage"></div>
+    </dialog>
+    <p id="camp-feedback" class="camp-feedback" role="status"></p>
+  </div>
+</PortalLayout>
+<script>
+  import '../../scripts/campaign-detail';
+</script>

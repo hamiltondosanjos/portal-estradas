@@ -841,3 +841,379 @@ páginas em `dist-demo/`, e `npm run build:staging` (fora do sandbox para consul
 empacotado também em `outputs/sosestradas-homologacao.zip` para upload no hPanel.
 Não foram executados lint, type-check nem auditoria axe. Nenhuma escrita foi feita
 no site, banco ou Yoast de produção.
+
+## 11/12/2026 — Consentimento local do Estradas
+
+O laboratório passou a usar a faixa do plugin Consentimento Estradas 0.2.0.
+O `PortalLayout.astro` monta a interface na capa e nas matérias. A pasta
+`public/estradas-consent/` contém os mesmos arquivos da versão instalada no
+WordPress. O proxy de desenvolvimento `/consent-api` consulta a configuração e
+envia autorizações ao LocalWP. A barra de desenvolvimento do Astro está
+desativada porque cobria um dos botões da faixa. O build estático precisa de um
+proxy equivalente para executar o fluxo.
+
+No Chrome isolado, ignorar e recusar mantiveram o rastreamento desligado.
+A autorização só ativou o simulador após a confirmação do WordPress. A recarga
+e a visita à matéria preservaram as escolhas. A matriz foi cruzada com a
+tabela de consentimento no LocalWP. A coleta real depende de GTM e GA4 isolados.
+Os 58 testes do Astro, o build de demonstração (32 páginas) e o build local
+(39 páginas) passaram.
+
+As instruções de instalação, os testes e as evidências estão no repositório
+`D:\Trabalhos\consentimento-cookies`, em `README.md` e `tasks/todo.md`.
+
+## 11/12/2026 — Central de preferências do consentimento
+
+O layout local passou a carregar o plugin Consentimento Estradas 0.3.0.
+A central permite personalizar as categorias, rever a escolha pelo acesso
+persistente e revogar análise. O mesmo módulo mantém os serviços desligados
+até a confirmação da autorização pelo LocalWP. Na revogação, o bloqueio vale
+na página aberta e o envio pendente pode ser repetido com a mesma chave.
+
+O Chrome isolado verificou teclado, larguras de 320 a 1440 px, persistência
+na capa e na matéria, perda de conexão e reenvio. O WP-CLI confirmou uma linha
+por concessão ou revogação testada. Os 58 testes do Astro, o build de
+demonstração (32 páginas) e o build local (39 páginas) passaram. As evidências
+estão em D:\Trabalhos\consentimento-cookies\tasks\todo.md. O laboratório usa
+a simulação enquanto aguarda o destino GA4 isolado. A escolha vale 6 meses
+desde a última decisão explícita e cada registro fica 12 meses no WordPress.
+O Chrome verificou as regras do aviso e as escolhas da 0.2.0. A limpeza do
+WordPress foi testada em uma tabela temporária.
+
+## 15/12/2026 — Instalação da skill UI UX Pro Max
+
+A skill solicitada foi instalada na raiz do workspace em `.agents/skills/ui-ux-pro-max`, com arquivos do [repositório oficial](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). O script local de busca retornou uma orientação sobre foco de teclado. A validação desta entrega se limitou à skill instalada.
+
+## 15/12/2026 — Refinamento tipográfico e visual editorial (UI/UX Pro Max)
+
+Pedido de Hamilton: revisar o layout atual com apoio da skill `ui-ux-pro-max` para
+reduzir a aparência genérica e dar um ar mais sofisticado ao portal, mantendo as
+cores oficiais (`#002e8c` e `#ffcc00`) e testando uma nova combinação tipográfica.
+
+Mudanças realizadas:
+- **Tipografia local sem CDN (`package.json`, `src/layouts/PortalLayout.astro`):**
+  instalados `@fontsource/plus-jakarta-sans` (600/700/800 para manchetes, títulos,
+  menu e botões) e `@fontsource/ibm-plex-sans` (400/500/600/700 para corpo, leitura
+  e metadados com `font-variant-numeric: tabular-nums`). Os arquivos `.woff2` são
+  empacotados diretamente em `_astro/`, mantendo zero requisições externas.
+- **Acabamento editorial e micro-interações (`src/styles/portal.css`):**
+  - Escala mais legível em metadados, resumos de cards (`0.875rem`), sidebar e rodapé;
+    `text-wrap: balance` em títulos (`h1`, `h2`, `h3`).
+  - Cabeçalho com gradiente sutil da marca, banner `2030 SOS` com filete amarelo
+    translúcido (substituindo a borda `#829048`), dropdown com sombra sutil e busca
+    alargada (`276px`) com `:focus-within`.
+  - Mosaico hero com gradiente fotográfico mais limpo e borda interna discreta;
+    cards do feed com elevação/borda sutil e zoom suave na miniatura no hover.
+  - Transições padronizadas (`180ms cubic-bezier(.22, 1, .36, 1)`), respeitando
+    `prefers-reduced-motion: reduce`.
+  - Acabamento editorial em Voz da Estrada, citações (`blockquote`), sidebar e
+    quadro **Informações da matéria** (filetes internos com `box-shadow: inset`
+    para evitar ganchos nos cantos arredondados) e faixa "Na sua rota" sem barra
+    de rolagem nativa visível no celular.
+- **Padronização de todas as páginas especiais (`src/styles/*.css`):** alinhadas
+  as 11 folhas de estilo isoladas (`about.css`, `ask-expert.css`,
+  `campaign-detail.css`, `campaigns.css`, `collaborator-profile.css`,
+  `collaborators.css`, `contact.css`, `highway-guide.css`, `studies.css`,
+  `tolls.css` e `victims-day.css`) ao mesmo sistema: removidas sobrescritas de
+  `system-ui`, aplicado `var(--font-heading)` em botões/abas/badges/KPIs,
+  `font-variant-numeric: tabular-nums` em números/tabelas/telefones, transições
+  `var(--dur) var(--ease)`, hover suave com `var(--shadow-card-hover)`, filetes
+  internos com `box-shadow: inset` e suporte a `prefers-reduced-motion`.
+- **Transições suaves e zoom editorial de imagens (`portal.css`, `campaigns.css`,
+  `contact.css`):** definida escala de 3 tempos em `:root` (`--dur-fast: 150ms`
+  para clique `:active`, `--dur: 240ms` para cores/bordas/fundos/elevação em
+  botões, links e `<summary>` via `:where(a, button, summary)`, e
+  `--dur-media: 550ms` com `--ease-media: cubic-bezier(.16, 1, .3, 1)` para zoom
+  suave `scale(1.04)` em imagens de capa, feed e vitrine de campanhas). Sob
+  `prefers-reduced-motion: reduce`, apenas movimentos espaciais/zoom são
+  desativados, preservando transições suaves de cor.
+- **Documentação para futuras páginas:** adicionada a seção **Padrão obrigatório
+  para novas páginas** em `estradas-astro/DESIGN.md` e atualizada a seção
+  **6. Design** em `AGENTS.md`, garantindo que toda nova página já nasça com esse
+  acabamento.
+
+Decisões e limites: preservadas integralmente a paleta da marca, o logotipo oficial,
+as regras de acessibilidade (foco visível e alvos mínimos de 44 px) e o CSS isolado
+das páginas especiais (`guide-*`, `collab-*`, `.profile-page`, `toll-*`, `abt-*`,
+`ctc-*`). Nenhuma alteração foi feita no site publicado ou no WordPress.
+
+Validação: 58 testes Node passaram (`npm test`), `npm run build:demo` gerou 33
+páginas e `npm run build` (fora do sandbox para resolver `estradas-headless.local`)
+gerou 40 páginas. No navegador (`http://127.0.0.1:4321`), conferidos Home, Matéria
+e Categoria em 1440, 1024, 768 e 320 px com 0 overflow horizontal, 0 erros de
+console e carregamento local dos 7 arquivos `.woff2` (HTTP 200, sem CDN externo).
+Não foram executados lint, type-check nem auditoria axe/leitor de tela. Mantido
+`noindex, nofollow` e escopo local.
+
+## 15/12/2026 — Acesso direto ao Guia de Rodovias
+
+Hamilton pediu que **Informações das Estradas** abrisse o guia de São Paulo sem
+exibir a tela intermediária de redirecionamento. `src/lib/navigation.ts` define
+o destino usado pelo menu e pelo rodapé. `GuideHeader.astro` define o link no
+caminho de navegação do guia. Os dois apontam para
+`/informacoes-das-estradas/sao-paulo/`. O endereço abreviado continua redirecionando
+para São Paulo para preservar links antigos.
+
+Os 58 testes Node passaram. `npm run build:demo` gerou 32 páginas e
+`npm run build` com o WordPress local gerou 39. No Chrome, na prévia local da
+porta 4321, o clique abriu o guia diretamente com HTTP 200 em 320, 768, 1024 e
+1440 px, sem rolagem horizontal, erros ou avisos no console. A página manteve
+`noindex, nofollow`.
+
+## 15/12/2026 — Guia nacional e páginas das 27 UFs
+
+Hamilton pediu a reprodução local de todas as páginas de **Informações das
+Estradas**, usando o layout de São Paulo e preservando as URLs publicadas. A
+coleta de 15/12/2026 usou GET no [índice público do Estradas](https://estradas.com.br/informacoes-das-estradas-brasileiras/)
+e nas páginas indicadas por ele. Os endereços foram comparados com a URL
+canônica de cada página. Produção e WordPress local foram usados em leitura.
+
+- `src/lib/highway-guide-published.json` guarda a origem e a data da coleta,
+  os caminhos, os textos e os links editoriais filtrados. Duas fotos da fonte
+  são servidas de `public/images/guia-rodovias/`. A data da coleta não confirma
+  a atualidade de cada contato ou condição de tráfego.
+- `src/pages/[...path].astro` gera a página nacional e um HTML por UF. O caminho
+  de Alagoas continua `/informacoes-das-estradas-brasileiras/info-alagoas/` e o
+  de São Paulo é `/informacoes-das-rodovias-e-estradas-de-sao-paulo/`. Os aliases
+  identificados apontam direto para a URL final. A prévia usa `noindex, nofollow`.
+- `HighwayGuide.astro` reaproveita os cartões, abas, busca, barra de estados e
+  rodapé regional. Os links funcionam sem JavaScript. A transição do Astro
+  carrega o próximo estado quando escolhido e atualiza a URL e o histórico.
+  A lista de emergência nacional usa os números do [guia da PRF](https://www.gov.br/prf/pt-br/noticias/nacionais/cartilha-mercosul-2023-versao-6-0-portugues.pdf#page=30).
+  Os relatos ilustrativos ficam em São Paulo e o formulário das UFs é local.
+
+Validação na prévia em `http://127.0.0.1:4321` com 58 testes Node, 87 páginas no
+build de demonstração e 94 no build com o WordPress local. As 27 páginas
+estaduais responderam HTTP 200 com a URL canônica esperada. Os 27 aliases
+publicados identificados foram conferidos separadamente. No Chrome, a navegação
+pelo menu, troca de UF e Voltar funcionaram em 320, 768, 1024 e 1440 px, sem
+rolagem horizontal após a transição e sem erros ou avisos no console. Também
+conferidos o acesso direto, a busca, o seletor e o conteúdo com JavaScript
+desativado. Todas as 27 UFs foram abertas diretamente em 320 px, sem rolagem
+horizontal, erros no console ou requisições do navegador ao site publicado.
+
+## 15/12/2026 — Texto de abertura da página nacional do guia
+
+`HighwayGuide.astro` exibe a mensagem fornecida por Hamilton abaixo do título de
+**Informações das Estradas Brasileiras**, na página sem UF selecionada.
+Passaram os 58 testes e os builds de demonstração e com o WordPress local.
+O texto foi conferido na prévia local em 320, 768, 1024 e 1440 px, sem rolagem
+horizontal nem avisos ou erros no console.
+
+## 15/12/2026 — Campanhas e materiais publicados do SOS Estradas
+
+Hamilton pediu todas as campanhas com as imagens do site publicado para revisar
+o layout na prévia local. A coleta por GET da [vitrine publicada](https://estradas.com.br/campanhas/)
+e do sitemap de páginas confirmou 15 campanhas e 15 páginas de materiais.
+
+- `CampaignIndex.astro` mantém a estrutura da vitrine, com destaque, busca e
+  filtros. As miniaturas e a capa são do Estradas. Os cartões levam à campanha
+  e à página de materiais de cada uma.
+- `CampaignPublication.astro` reutiliza o layout de detalhe para o conteúdo
+  editorial e para os materiais. `campaigns-published.json` guarda texto e
+  marcação filtrados, URLs de origem, datas e referências de mídia. As 94 imagens
+  em `public/images/campanhas/` são cópias WebP locais, com as proporções de origem.
+- Os 30 caminhos publicados são gerados pelo Astro. `/campanhas/` é o endereço
+  canônico da vitrine. O caminho local anterior e as duas páginas antes usadas
+  como modelo continuam acessíveis e exibem a publicação correspondente.
+- As peças de cada kit apontam para os arquivos do Estradas e só são abertas
+  por ação do visitante. O cadastro de apoiadores continua sendo uma prévia
+  com validação local. O laboratório segue com `noindex, nofollow`.
+
+Os 59 testes Node passaram. O build de demonstração gerou 119 páginas. O build
+com o WordPress local gerou 126. Na porta 4321, conferidos HTTP 200 nas 30 rotas
+e nas 94 imagens e resposta de arquivo nos 78 links de materiais públicos.
+No Chrome, busca e navegação vitrine → campanha → materiais em 320, 768, 1024
+e 1440 px. As 30 páginas abriram a 320 px sem rolagem horizontal, erros ou avisos
+no console e sem requisições automáticas do navegador à produção.
+
+## 15/12/2026 — Layout interno das campanhas retomado do modelo anterior
+
+Hamilton pediu que as campanhas voltassem ao modelo visual da Mega-Sena no
+Trânsito, conforme o print fornecido. `CampaignPublication.astro` reaproveita
+o destaque com arte lateral, a faixa de destaques, o editorial, a chamada final
+e o CSS da versão anterior. `CampaignParticipation.astro` traz de volta os
+blocos de apoiadores, enquete e comentários como demonstrações em memória.
+Os exemplos do protótipo aparecem somente na Mega-Sena.
+
+`CampaignDownloads.astro` apresenta os cartões na própria campanha e na página
+de materiais. A ampliação abre a imagem local. Os links de arquivo vêm das
+páginas publicadas, e o filtro de versões só aparece quando ambas existem.
+A Mega-Sena apresenta os quatro arquivos RAR da fonte. O botão da central leva
+à página de materiais. Os atalhos de compartilhamento usam a URL pública da
+respectiva campanha. Os caminhos, as imagens da fonte e `noindex, nofollow`
+foram preservados.
+
+Passaram 60 testes Node, o build de demonstração (119 páginas) e o build com
+WordPress local (126 páginas). Na porta 4321, foram conferidas as 30 páginas
+e a correspondência dos 78 links de arquivos. No Chrome, foram testados o
+atalho para a central, os filtros, a ampliação e o retorno de foco em 320,
+768, 1024 e 1440 px. As 30 páginas abriram em 320 px sem rolagem horizontal
+nem avisos ou erros no console.
+
+## 15/12/2026 — Perfis publicados dos colaboradores na homologação
+
+O quadro local em `/colaboradores/` continua com seis pessoas. A página de
+Rodolfo Rizzotto serviu de modelo visual. Os cinco outros perfis usam as fotos
+locais existentes e agora apresentam biografia, trajetória e especialidades
+com base no [quadro publicado do Estradas](https://estradas.com.br/colaboradores-sos-estradas/).
+`src/lib/collaborators-published.json` registra a data da consulta, os endereços
+originais e as informações apresentadas na homologação.
+
+Os 15 links de Fernando Pedrosa, Jack Szymanski e Rodrigo Kleinübing levam às
+publicações listadas nas respectivas páginas públicas. O rótulo da seção descreve
+a lista da fonte sem atribuir autoria. Rodrigo também apresenta as três obras
+citadas em sua biografia, com capas ilustrativas. Fernando Diniz e Francisco
+Garonce não tinham publicações listadas nas páginas consultadas. Os exemplos
+do Rodolfo seguem identificados e o formulário de perguntas roda em memória.
+A consulta à produção ocorreu somente por GET. A homologação continua com
+`noindex, nofollow`.
+
+Passaram os 61 testes Node, o build de demonstração (119 páginas) e o build
+com WordPress local (126 páginas). No Chrome, o quadro e os seis perfis
+foram conferidos em 320, 768, 1024 e 1440 px, sem rolagem horizontal, avisos
+ou erros no console. Também foram testados os filtros, os diálogos e a
+navegação do quadro para o perfil. Os cinco perfis de referência e os 15
+destinos públicos retornaram HTTP 200.
+
+## 15/12/2026 — Estudo sobre a Lei do Tempo de Direção
+
+Hamilton pediu uma página editorial para o estudo sobre pontos de parada, com
+o mesmo acabamento da homologação e acesso pelo link da matéria, sem entrada
+no menu. A nova rota local usa o caminho publicado
+`/estudo-nao-faltam-paradas-para-cumprimento-da-lei-do-tempo-de-direcao/`.
+
+A página destaca o levantamento de 2012, explica como o SOS Estradas chegou
+aos números e reúne os principais resultados e as propostas da época. A foto
+e o PDF originais foram consultados por GET e são servidos pelo Astro local.
+O layout compartilhado mantém `noindex, nofollow`.
+
+Fonte: [página original do estudo no Estradas](https://estradas.com.br/estudo-nao-faltam-paradas-para-cumprimento-da-lei-do-tempo-de-direcao/),
+consultada em 15/12/2026.
+
+Passaram 61 testes Node, o build de demonstração (120 páginas) e o build
+com WordPress local (127 páginas). No Chrome, a rota da homologação foi
+conferida em 320, 768, 1024 e 1440 px, sem rolagem horizontal nem avisos ou
+erros no console. O atalho de resultados funcionou nos quatro tamanhos.
+O arquivo baixado no Chrome tem o mesmo SHA-256 do PDF original.
+
+## 15/12/2026 — Ajuste da logomarca do cabeçalho
+
+A logomarca do cabeçalho compartilhado foi reduzida em 10% no CSS, com
+altura proporcional à imagem original. A largura passou de 320 para 288 px
+em telas acima de 900 px e de 280 para 252 px até 900 px. O seletor da
+redução se aplica ao cabeçalho.
+
+Passaram os 61 testes Node, o build de demonstração (121 páginas) e o build
+com WordPress local (128 páginas). Na página inicial local, foram conferidas
+as larguras de 320, 768, 1024 e 1440 px, sem rolagem horizontal nem avisos ou
+erros no console. A página manteve `noindex, nofollow` nas quatro larguras.
+
+## 15/12/2026 — Espaço do aviso de cookies no rodapé
+
+O Astro local montava o plugin de consentimento 0.4.0 depois do rodapé. O
+espaço reservado para os controles flutuantes aparecia sobre o fundo claro da
+página. A montagem foi movida para dentro do rodapé, de modo que a reserva
+tenha o mesmo fundo e mantenha os links finais acessíveis. Os estilos
+editoriais do rodapé foram limitados às suas seções para preservar a
+aparência do aviso e da central.
+
+No Chrome, a área após o rodapé ficou em 0 px nas larguras de 320, 768, 1024
+e 1440 px, com a faixa aberta, após recusar e com uma aceitação de teste
+salva. A matéria também foi verificada em 390 px. Passaram os 61 testes
+Node e os builds de demonstração e do WordPress local, com 121 e 128
+páginas, respectivamente.
+
+## 15/12/2026 — Segunda redução da logomarca do cabeçalho
+
+A logomarca do cabeçalho compartilhado foi reduzida em mais 10% sobre as
+larguras anteriores. O CSS passou de 288 para 259,2 px em telas acima de
+900 px e de 252 para 226,8 px até 900 px, com altura proporcional.
+
+Passaram os 61 testes Node e os builds de demonstração (121 páginas) e com
+WordPress local (128 páginas). A página inicial foi conferida em 320, 768,
+1024 e 1440 px, sem rolagem horizontal, avisos ou erros no console e com
+`noindex, nofollow`.
+
+
+## 15/12/2026 — Banner 2030 SOS em telas pequenas
+
+O banner 2030 SOS do cabeçalho fica oculto até 600 px. No Chrome, a regra
+foi conferida em 320, 390, 600, 601, 768, 1051 e 1440 px. Passaram os 61
+testes Node e os builds de demonstração e com WordPress local.
+
+
+## 15/12/2026 — Acesso direto às informações de cada estado
+
+Os links de UF do cabeçalho, do seletor e do rodapé levam à seção de
+informações do estado, abaixo dos contatos nacionais. A aba Órgãos Oficiais
+abre quando está disponível. A âncora mantém a seção abaixo do menu fixo.
+
+No Chrome a 390 px, foram conferidos Alagoas pela faixa de estados, São
+Paulo pelo seletor e Alagoas pelo rodapé usando Enter. Passaram os 61
+testes Node e os builds de demonstração e com WordPress local.
+
+## 15/12/2026 — Rolagem suave até as informações de cada estado
+
+Ao escolher uma UF pela faixa, pelo seletor ou pelo rodapé, o guia conclui
+a transição entre páginas e rola suavemente até a seção do estado. O foco
+acompanha a navegação e o endereço mantém a âncora `#informacoes-do-estado`.
+Com a preferência por movimento reduzido, a seção abre diretamente.
+
+No Chrome, a rolagem foi conferida em 320, 768, 1024 e 1440 px, sem rolagem
+horizontal nem avisos ou erros no console. A 390 px, foram verificados o
+seletor por teclado, o rodapé, o link direto, a volta pelo histórico e o
+movimento reduzido. Passaram os 61 testes Node, o build de demonstração
+(121 páginas) e o build com WordPress local (128 páginas).
+
+## 15/12/2026 — Rolagem suave na prévia com movimento reduzido
+
+Hamilton reproduziu o salto no navegador integrado. Tanto ele quanto o
+Chrome sinalizavam movimento reduzido, e a versão anterior seguia direto à
+âncora nesse modo. O guia agora oferece **Ativar rolagem suave** junto ao
+seletor de estados quando essa preferência geral está ativa. A escolha fica
+salva por endereço local no navegador e se aplica ao guia. A rolagem dura
+cerca de 650 ms e pode ser interrompida por teclado, mouse ou toque.
+
+Foram medidas posições intermediárias no navegador integrado e no Chrome
+em 320, 768, 1024 e 1440 px. Também foram conferidos o seletor, o rodapé, a
+ativação pelo teclado na mesma página e o acesso direto com a opção
+desligada. Os 61 testes Node e os builds de demonstração (121 páginas) e
+WordPress local (128 páginas) passaram. O Astro emite um aviso em modo dev
+ao detectar movimento reduzido.
+
+## 15/12/2026 — Publicação para revisão do Rodolfo
+
+A versão atual do Astro foi publicada em [sosestradas.com.br](https://sosestradas.com.br/),
+o endereço de homologação confirmado por Hamilton. A publicação é estática e
+usa as 50 notícias mais recentes da API pública de Estradas.com.br consultadas
+por GET durante o build. Comentários e enquetes ao vivo continuam indisponíveis
+na homologação. O perfil do Rodolfo está em `/colaboradores/rodolfo/`.
+
+O pacote local `outputs/sosestradas-homologacao-2026-12-15.zip` contém 205
+páginas. Os três redirecionamentos gerados pelo Astro receberam `nofollow`
+no HTML do pacote para completar `noindex, nofollow`. O `robots.txt` continua
+com `Disallow: /`. No servidor, a preparação reaproveitou os ativos e a
+configuração do Consentimento Estradas 0.5.1 já em uso, com a API em
+`wp-homolog.sosestradas.com.br`. A versão anterior ficou na pasta
+`.astro-deploy-2026-12-15/previous`, fora de `public_html`.
+
+Passaram os 61 testes Node e os builds de demonstração (121 páginas), local
+(128) e de homologação (205). No Chrome, a capa, o perfil do Rodolfo e o guia
+foram conferidos em 320, 768, 1024 e 1440 px, sem rolagem horizontal nem
+avisos ou erros no console. A central de preferências abriu e foi fechada sem
+gravar uma escolha. A configuração de consentimento retornou HTTP 200 para a
+origem da homologação. Também foram confirmados por GET a matéria da capa,
+a nova página do estudo sobre paradas e o PDF associado.
+
+## 16/12/2026 — Contatos de emergência antes do rodapé do guia
+
+O bloco **Emergência 24h** fica depois dos relatos dos motoristas e antes do
+rodapé **Guia de Rodovias por Estado**. A ordem está no componente compartilhado
+pelas 27 UFs, com os quatro links de telefone e seus botões de cópia.
+
+Os 61 testes Node passaram. Os builds de demonstração (121 páginas) e do
+WordPress local (128 páginas) passaram, e o HTML gerado de cada UF foi conferido
+nos dois builds. No Chrome, Acre foi conferido em 320, 768, 1024 e 1440 px sem
+rolagem horizontal, e o Distrito Federal foi conferido após a troca de estado.
+O console registrou o aviso do Astro em modo dev sobre movimento reduzido.

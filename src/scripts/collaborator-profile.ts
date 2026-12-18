@@ -1,24 +1,58 @@
 import { profiles, filterProfileArticles } from '../lib/collaborator-profile';
 const root=document.querySelector<HTMLElement>('.profile-page')!;
 const profile=profiles.find(p=>p.id===root.dataset.profileId)!;
-const search=root.querySelector<HTMLInputElement>('#profile-search')!;
-const sort=root.querySelector<HTMLSelectElement>('#profile-sort')!;
-const grid=root.querySelector<HTMLElement>('#profile-grid')!;
-const load=root.querySelector<HTMLButtonElement>('#profile-load');
-let category='Todos', extra=false;
-function filter(){
- const list=filterProfileArticles(profile,search.value,category,sort.value,extra);
- const ids=new Set(list.map(a=>a.id));
- root.querySelectorAll<HTMLElement>('[data-profile-article]').forEach(card=>card.hidden=!ids.has(card.dataset.profileArticle!));
- list.forEach(a=>grid.append(root.querySelector(`[data-profile-article="${a.id}"]`)!));
- root.querySelector('#profile-results')!.textContent=`${list.length} ${list.length===1?'artigo encontrado':'artigos encontrados'} · exemplos`;
- root.querySelector<HTMLElement>('.profile-empty')!.hidden=list.length!==0;
- root.querySelectorAll<HTMLButtonElement>('[data-category],[data-specialty]').forEach(b=>{const active=(b.dataset.category??b.dataset.specialty)===category;b.setAttribute('aria-pressed',String(active));b.classList.toggle('active',active);});
+const search = root.querySelector<HTMLInputElement>('#profile-search');
+const sort = root.querySelector<HTMLSelectElement>('#profile-sort');
+const grid = root.querySelector<HTMLElement>('#profile-grid');
+
+if (search && sort && grid) {
+  const load = root.querySelector<HTMLButtonElement>('#profile-load');
+  const reset = root.querySelector<HTMLButtonElement>('#profile-reset')!;
+  const results = root.querySelector<HTMLElement>('#profile-results')!;
+  const empty = root.querySelector<HTMLElement>('.profile-empty')!;
+  const controls = [...root.querySelectorAll<HTMLButtonElement>('[data-category], [data-specialty]')];
+  const cards = new Map([...grid.querySelectorAll<HTMLElement>('[data-profile-article]')].map(card => [card.dataset.profileArticle!, card]));
+  let category = 'Todos';
+  let extra = false;
+
+  function filter() {
+    const list = filterProfileArticles(profile, search!.value, category, sort!.value, extra);
+    const ids = new Set(list.map(article => article.id));
+    cards.forEach((card, id) => { card.hidden = !ids.has(id); });
+    list.forEach(article => grid!.append(cards.get(article.id)!));
+    const label = profile.source ? (list.length === 1 ? 'publicação encontrada' : 'publicações encontradas')
+      : (list.length === 1 ? 'artigo encontrado · exemplos' : 'artigos encontrados · exemplos');
+    results.textContent = `${list.length} ${label}`;
+    empty.hidden = list.length !== 0;
+    controls.forEach(button => {
+      const active = (button.dataset.category ?? button.dataset.specialty) === category;
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('active', active);
+    });
+  }
+
+  search.addEventListener('input', filter);
+  sort.addEventListener('change', filter);
+  controls.forEach(button => button.addEventListener('click', () => {
+    const specialty = button.dataset.specialty;
+    category = button.dataset.category ?? (category === specialty ? 'Todos' : specialty!);
+    filter();
+    if (specialty) root.querySelector('#profile-articles')!.scrollIntoView({ behavior: 'instant' });
+  }));
+  reset.addEventListener('click', () => {
+    category = 'Todos';
+    search.value = '';
+    filter();
+    search.focus();
+  });
+  load?.addEventListener('click', () => {
+    extra = true;
+    filter();
+    load.textContent = 'Todos os artigos de exemplo carregados';
+    load.disabled = true;
+  });
 }
-search.addEventListener('input',filter);sort.addEventListener('change',filter);
-root.querySelectorAll<HTMLButtonElement>('[data-category],[data-specialty]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category??(category===b.dataset.specialty?'Todos':b.dataset.specialty!);filter();if(b.dataset.specialty)root.querySelector('#profile-articles')!.scrollIntoView({behavior:'instant'});}));
-root.querySelector('#profile-reset')!.addEventListener('click',()=>{category='Todos';search.value='';filter();search.focus();});
-load?.addEventListener('click',()=>{extra=true;filter();load.textContent='Todos os artigos de exemplo carregados';load.disabled=true;});
+
 const feedback=root.querySelector<HTMLElement>('#profile-feedback')!;let timer:ReturnType<typeof setTimeout>;
 function notify(text:string){clearTimeout(timer);feedback.textContent=text;timer=setTimeout(()=>feedback.textContent='',7000);}
 root.querySelector('#profile-share')!.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href.split(/[?#]/)[0]);notify('Link local do perfil copiado.');}catch{notify('Não foi possível copiar. Copie o endereço na barra do navegador.');}});
@@ -28,10 +62,11 @@ const info=root.querySelector<HTMLDialogElement>('#profile-info')!;
 function showInfo(title:string,text:string,meta=''){
  info.querySelector('#profile-info-title')!.textContent=title;info.querySelector('#profile-info-text')!.textContent=text;info.querySelector('#profile-info-meta')!.textContent=meta;open(info);
 }
-root.querySelectorAll<HTMLButtonElement>('[data-book]').forEach(b=>b.addEventListener('click',()=>{const book=profile.books.find(x=>x.id===b.dataset.book)!;showInfo(book.title,book.synopsis,'Obra apresentada no layout · capa ilustrativa');}));
+root.querySelectorAll<HTMLButtonElement>('[data-book]').forEach(b=>b.addEventListener('click',()=>{const book=profile.books.find(x=>x.id===b.dataset.book)!;showInfo(book.title,book.synopsis,profile.source ? 'Obra citada na biografia publicada · capa ilustrativa' : 'Obra apresentada no layout · capa ilustrativa');}));
 root.querySelectorAll<HTMLButtonElement>('[data-article],[data-comments]').forEach(b=>b.addEventListener('click',()=>{
  const id=b.dataset.article??b.dataset.comments;
- const article=id===profile.featured.id ? profile.featured : [...profile.articles,...(profile.extraArticle?[profile.extraArticle]:[])].find(x=>x.id===id)!;
+ const article=id===profile.featured?.id ? profile.featured : [...profile.articles,...(profile.extraArticle?[profile.extraArticle]:[])].find(x=>x.id===id);
+ if (!article) return;
  showInfo(article.title,b.dataset.comments ? 'Os comentários e suas contagens são exemplos do layout. Esta prévia ainda não possui a discussão deste artigo.' : ('fullPreview' in article && article.fullPreview ? article.fullPreview : article.summary),`${article.date} · Prévia; o artigo completo não está conectado nesta página.`);
 }));
 const ask=root.querySelector<HTMLDialogElement>('#profile-ask')!;

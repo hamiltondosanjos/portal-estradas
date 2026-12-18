@@ -1,0 +1,23 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  publications: { title: string; url: string; publishedOn: string; image: string }[];
+}
+
+const { publications } = Astro.props;
+---
+<div class="ask-publications">
+  {publications.map(publication => (
+    <article class="ask-publication">
+      <a class="ask-publication-link" href={publication.url}>
+        <img src={publication.image} alt="" width="324" height="160" loading="lazy" decoding="async" />
+        <div class="ask-publication-copy">
+          <time datetime={publication.publishedOn}>{publication.publishedOn.split('-').reverse().join('/')}</time>
+          <h3>{publication.title}</h3>
+          <span aria-hidden="true">Ler matéria <Icon name="arrow" /></span>
+        </div>
+      </a>
+    </article>
+  ))}
+</div>

@@ -1,33 +1,87 @@
 import supplied from './collaborator-profile-data.json' with { type: 'json' };
-import { experts, qaItems } from './collaborators-data.ts';
+import { experts } from './collaborators-data.ts';
+import { publishedCollaborators } from './collaborators-published.ts';
 
-export interface ProfileArticle { id: string; title: string; date: string; sortDate: number; category: string; comments: number; audio: string; theme: string; summary: string }
+export interface ProfileArticle {
+  id: string;
+  title: string;
+  date: string;
+  sortDate: number;
+  category: string;
+  comments: number;
+  audio: string;
+  theme: string;
+  summary: string;
+  url?: string;
+}
+
 export interface ProfileBook { id: string; title: string; tag: string; color1: string; color2: string; synopsis: string }
+
 export interface CollaboratorProfile {
-  id: string; name: string; shortName: string; badge1: string; badge2: string; bio: string;
-  metrics: { val: string; lbl: string }[]; credentials: { icon: string; title: string; text: string }[];
-  specialties: string[]; books: ProfileBook[];
-  featured: { id: string; title: string; date: string; readTime: string; audioDuration: string; comments: number; category: string; theme: string; summary: string; fullPreview: string };
-  articles: ProfileArticle[]; extraArticle: ProfileArticle | null;
+  id: string;
+  name: string;
+  shortName: string;
+  badge1: string;
+  badge2: string;
+  bio: string;
+  biography?: string;
+  source?: string;
+  metrics: { val: string; lbl: string }[];
+  credentials: { icon: string; title: string; text: string }[];
+  specialties: string[];
+  books: ProfileBook[];
+  featured: (ProfileArticle & { readTime?: string; fullPreview?: string }) | null;
+  articles: ProfileArticle[];
+  extraArticle: ProfileArticle | null;
   qa: { id: string; user: string; q: string; a: string; useful: number; voted: boolean }[];
 }
-// Os dois HTMLs fornecidos são a fonte dos textos; não são cadastro editorial validado.
+
 export const profiles: CollaboratorProfile[] = experts.map(expert => {
-  const provided = supplied[expert.id as keyof typeof supplied];
-  if (provided) return provided as CollaboratorProfile;
-  const articles = expert.recentArticles.map((title, index) => ({ id: `${expert.id}-${index}`, title, date: 'Data não informada', sortDate: 0, category: expert.category, comments: 0, audio: '', theme: 'safety', summary: expert.bio }));
-  return { id: expert.id, name: expert.name, shortName: expert.name.split(' ')[0], badge1: expert.category, badge2: 'Colaborador do Estradas', bio: expert.fullBio,
-    metrics: [{ val: String(expert.articlesCount), lbl: 'Artigos no modelo' }, { val: expert.category, lbl: 'Área de atuação' }],
-    credentials: expert.credentials.map(text => ({ icon: 'shield', title: 'Atuação profissional', text: text.replace(/^✓\s*/, '') })),
-    specialties: [expert.category], books: [], articles, extraArticle: null,
-    featured: { ...articles[0], readTime: 'Prévia editorial', audioDuration: '', fullPreview: '' },
-    qa: qaItems.filter(q => q.expertName === expert.name).map(q => ({ id: q.id, user: q.user, q: q.question, a: q.answer, useful: q.usefulCount, voted: false })) };
+  if (expert.id === 'rodolfo') return supplied.rodolfo as CollaboratorProfile;
+  const published = publishedCollaborators.find(entry => entry.id === expert.id);
+  if (!published) throw new Error(`Perfil publicado ausente: ${expert.id}`);
+
+  const articles = published.articles.map((article, index) => ({
+    ...article,
+    id: `${expert.id}-${index}`,
+    date: article.publishedOn.split('-').reverse().join('/'),
+    sortDate: Date.parse(article.publishedOn),
+    category: 'Estradas',
+    comments: 0,
+    audio: '',
+    theme: 'safety',
+  }));
+  const featuredUrl = 'featuredUrl' in published ? published.featuredUrl : undefined;
+
+  return {
+    id: expert.id,
+    name: expert.name,
+    shortName: published.shortName,
+    badge1: expert.category,
+    badge2: expert.role,
+    bio: expert.bio,
+    biography: published.biography,
+    source: published.source,
+    metrics: articles.length ? [{ val: String(articles.length), lbl: 'Publicações listadas na fonte' }] : [],
+    credentials: published.credentials.map(credential => ({ ...credential, icon: 'shield' })),
+    specialties: published.specialties,
+    books: published.books.map(book => ({ ...book, color1: '#002e8c', color2: '#00184d' })),
+    featured: articles.find(article => article.url === featuredUrl) ?? null,
+    articles,
+    extraArticle: null,
+    qa: [],
+  };
 });
+
 export const profileUrl = (id: string) => `/colaboradores/${encodeURIComponent(id)}/`;
 const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
 export function filterProfileArticles(profile: CollaboratorProfile, query: string, category: string, order: string, extra: boolean): ProfileArticle[] {
   const terms = normalize(query).trim().split(/\s+/);
   return [...profile.articles, ...(extra && profile.extraArticle ? [profile.extraArticle] : [])]
     .filter(article => (category === 'Todos' || article.category === category) && terms.every(term => normalize(`${article.title} ${article.summary} ${article.category}`).includes(term)))
-    .sort((a, b) => order === 'comments' ? b.comments - a.comments : b.sortDate - a.sortDate);
+    .sort((a, b) => {
+      if (order === 'title') return a.title.localeCompare(b.title, 'pt-BR');
+      if (order === 'comments') return b.comments - a.comments;
+      return b.sortDate - a.sortDate;
+    });
 }

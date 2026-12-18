@@ -1,0 +1,1853 @@
+{
+  "collectedOn": "2026-12-15",
+  "guides": {
+    "AC": {
+      "path": "/informacoes-das-estradas-brasileiras/info-acre/",
+      "aliases": [
+        "/info-acre/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-acre/",
+      "description": "Informações sobre as rodovias do Acre , com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Condições das rodovias do Acre, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Departamento de Estradas de Rodagem, Infraestrutura Hidroviária e Aeroportuária do Acre (DERACRE)",
+          "html": "<h4><strong>Departamento de Estradas de Rodagem, Infraestrutura Hidroviária e Aeroportuária do Acre</strong> (<a href=\"https://deracre.ac.gov.br/\"><strong>DERACRE</strong></a>)</h4><ul><li><strong>Site Oficial</strong>: <a href=\"https://deracre.ac.gov.br/\">deracre.ac.gov.br</a></li><li><strong>Endereço:</strong> Via Chico Mendes, n° 805, Bairro: Vila DNER, CEP: 69.906-150 – Rio Branco/Ac</li><li><strong>E-mail:</strong> <a href=\"mailto:gabinete.deracre@ac.gov.br\">gabinete.deracre@ac.gov.br</a></li><li><strong>Telefone:</strong> (68) 3221-2435 / 3221-7777 / 3221-2931</li><li><strong>Instagram:</strong> <a href=\"https://www.instagram.com/p/C8aJMUySEz1/\">@deracre_oficial</a></li><li><strong>YouTube:</strong> <a href=\"https://www.youtube.com/user/noticiasdoacre\">@noticiasdoacre</a></li></ul>",
+          "phones": [
+            "(68) 3221-2435"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual (BPTran-AC)",
+          "html": "<ul><li><strong>Telefone:</strong> (68) 3211-7878 / 3221-4048</li></ul>",
+          "phones": [
+            "(68) 3211-7878"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar do Estado (PMAC):",
+          "html": "<h4><a href=\"https://pm.ac.gov.br/\"><strong>Polícia Militar do Estado</strong></a> (<strong>PMAC</strong>):</h4><ul><li><strong>Site Oficial</strong>:<a href=\"https://pm.ac.gov.br/\"> https://pm.ac.gov.br/</a></li><li><strong>Telefone:</strong> (68) 3224-4458 / 3213-1901 / 3224-6060</li><li><strong>Instagram</strong>: <a href=\"https://www.instagram.com/governo.acre/\">@pmacoficial</a></li><li><strong>Facebook</strong>: <a href=\"https://www.facebook.com/governodoacre\">facebook.com/governodoacre</a></li><li><strong>X/Twitter</strong>: <a href=\"https://x.com/GovernoAcre\">x.com/GovernoAcre</a></li><li><strong>YouTube</strong>: <a href=\"https://www.youtube.com/user/noticiasdoacre\">@noticiasdoacre</a></li></ul>",
+          "phones": [
+            "(68) 3224-4458"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT-AC",
+          "html": "<p><strong> Condições das rodovias federais,</strong> <a href=\"http://gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/acre\">clique aqui</a>.</p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF-AC)",
+          "html": "<ul><li><strong>Link Unidades PRF</strong>:<strong> </strong><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf/acre\">postos da PRF</a></li><li><strong>Telefone</strong>: 191</li><li><strong>X/Twitter</strong>: <a href=\"https://x.com/PRF191ACRE\">x.com/PRF191ACRE</a></li><li><strong>Instagram:</strong> <a href=\"https://www.instagram.com/prf_ac/\">@prf_ac</a></li></ul>"
+        }
+      ]
+    },
+    "AL": {
+      "path": "/informacoes-das-estradas-brasileiras/info-alagoas/",
+      "aliases": [
+        "/info-alagoas/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-alagoas/",
+      "description": "Condições das rodovias de Alagoas, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "intro": "Condições das rodovias de Alagoas, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER-AL",
+          "html": "<p><strong><a href=\"http://www.der.al.gov.br/\">DER-AL</a> – </strong><em>Serviço ao usuário: 0800 284 5434   </em></p><p><strong><a href=\"https://twitter.com/DER_AL\">https://twitter.com/DER_AL</a></strong></p>",
+          "phones": [
+            "0800 284 5434"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Policia Rodoviária Estadual",
+          "html": "<p><strong>Policia Rodoviária Estadual</strong> –</p><p>TEL: (082) 3315-4303</p><p>Email: <a href=\"mailto:bprv@pmp.al.gov.br\">bprv@pmp.al.gov.br</a></p>",
+          "phones": [
+            "(082) 3315-4303"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><strong><a href=\"http://www.pm.al.gov.br/\">Polícia Militar</a></strong></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "Rodovias federais",
+          "html": "<p><strong>Rodovias Federais:<br>\n</strong><br>\n<strong><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/alagoas\">DNIT – AL</a></strong> – Condições das Rodovias Federais</p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><a href=\"http://www.prf.gov.br/\"><strong>Polícia Rodoviária Federal </strong></a></p><p><strong>Telefone Nacional: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://twitter.com/prf_al\">www.twitter.com/PRF191ALAGOAS</a></strong></p>"
+        }
+      ]
+    },
+    "AM": {
+      "path": "/informacoes-das-estradas-brasileiras/info-amazonas/",
+      "aliases": [
+        "/info-amazonas/",
+        "/info-estradas/info-amazonas/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-amazonas/",
+      "description": "Condições das rodovias do Amazonas, com links para informações e polícias rodoviárias selecionadas pelo Estradas.com.br",
+      "intro": "Condições das rodovias no Amazonas, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Estado de Infraestrutura e Região Metropolitana de Manaus (Seinfra-AM)",
+          "html": ""
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<ul><li>Site oficial: <a href=\"https://www.seinfra.am.gov.br/\">seinfra.am.gov.br</a></li><li>Instagram: <a href=\"https://www.instagram.com/seinfra.am/\">@seinfra.am</a></li><li>E-mail imprensa: <a href=\"https://estradas.com.br/informacoes-das-estradas-brasileiras/info-amazonas/ass.imprensa.seinfra@gmail.com\"><a href=\"mailto:ass.imprensa.seinfra@gmail.com\">ass.imprensa.seinfra@gmail.com</a> </a></li><li>E-mail ouvidoria: <a href=\"mailto:ouvidoria@seinfra.am.gov.br\">ouvidoria@seinfra.am.gov.br</a> </li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar do Amazonas (PMAM)",
+          "html": "<ul><li>Site oficial: <a href=\"https://pm.am.gov.br/portal/\">pm.am.gov.br/portal</a></li><li>Policiamento de trânsito: <a href=\"https://pm.am.gov.br/portal/pagina/policiamento_de_transito\">pm.am.gov.br/portal/pagina/policiamento_de_transito</a></li><li>Facebook: <a href=\"https://www.facebook.com/pmamazonas/\">facebook.com/pmamazonas</a></li><li>Instagram: <a href=\"https://www.instagram.com/pmamazonas/\">@pmamazonas</a></li><li>YouTube: <a href=\"https://www.youtube.com/user/PMAMAZONAS\">@PMAMAZONAS</a></li></ul>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – AM",
+          "html": ""
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "Rodovias federais",
+          "html": "<ul><li>Condições das Rodovias: <a href=\"http://gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/amazonas\"><strong>DNIT – AM</strong></a> </li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF-AM)",
+          "html": "<ul><li>Site / Unidades AM: <a href=\"http://gov.br/prf/pt-br/canais-de-atendimento/unidades-prf/amazonas\">Polícia Rodoviária Federal</a> </li><li>Telefone Nacional:<strong> 191</strong></li><li>Instagram: <a href=\"https://www.instagram.com/prf_am/\">@prf_am</a></li></ul>"
+        }
+      ]
+    },
+    "AP": {
+      "path": "/informacoes-das-estradas-brasileiras/info-amapa/",
+      "aliases": [
+        "/info-amapa/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-amapa/",
+      "description": "Informações sobre os órgãos responsáveis pelas rodovias federais e estaduais, polícias rodoviárias e condições das rodovias no Amapá",
+      "intro": "Condições das rodovias e estradas no Amapá, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Estado de Infraestrutura (Seinf-AP)",
+          "html": ""
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<ul><li>Site Oficial: <a href=\"https://www.seinf.ap.gov.br/\">seinf.ap.gov.br</a></li><li>Endereços: Av. FAB, 1272 – Centro – Macapá/AP</li><li>Telefones: (96) 2101-7501 / 2101-7502 / 2101-7505</li><li>E-mail: <a href=\"mailto:seinf@seinf.ap.gov.br\">seinf@seinf.ap.gov.br</a></li></ul>",
+          "phones": [
+            "(96) 2101-7501"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Estado de Transporte (Setrap-AP)",
+          "html": "<ul><li>Função: Rodovias estaduais, transportes rodoviário, aéreo e hidroviário </li><li>Facebook: <a href=\"https://www.facebook.com/setrapamapa/\">facebook.com/setrapamapa</a></li></ul>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Departamento Estadual de Trânsito (Detran-AP)",
+          "html": ""
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<ul><li>Site Oficial:<a href=\"https://www.detran.ap.gov.br/detranap/\">detran.ap.gov.br/detranap/</a></li><li>Facebook: <a href=\"https://www.facebook.com/detran.ap.7\">facebook.com/detran.ap.7</a></li><li>Instagram: <a href=\"https://www.instagram.com/detranamapa\">@detranamapa</a></li><li>Endereço: Rua Tancredo Neves, 217, São Lázaro Macapá – AP – CEP 68909-130</li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar do Amapá (PMAP)",
+          "html": "<ul><li>Site Oficial: <a href=\"https://pm.portal.ap.gov.br/\">pm.portal.ap.gov.br</a></li><li>Telefone: (09) 63212-2101</li><li>Facebook: <a href=\"https://web.facebook.com/pmamapa/\">facebook.com/pmamapa</a></li><li>Instagram: <a href=\"https://www.instagram.com/pmdoamapa/\">@pmdoamapa</a></li><li>YouTube: <a href=\"https://www.youtube.com/@PMTVAP\">@PMTVAP</a></li><li>E-mail: <a href=\"mailto:protocolo@pm.ap.gov.br\">protocolo@pm.ap.gov.br</a></li><li>Endereço: R. Jovino Dinoá, 3671 – Beirol, Macapá – AP, 68902-030</li></ul>",
+          "phones": [
+            "(09) 63212-2101"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT-AP",
+          "html": "<ul><li>Condições das Rodovias: <a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/amapa\">gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/amapa</a></li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF-AP)",
+          "html": "<ul><li>Unidades, Delegacias e Postos da PRF: <a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\">gov.br/prf/pt-br/canais-de-atendimento/unidades-prf</a></li><li>Telefone Nacional: 191</li><li>Instagram: <a href=\"https://www.instagram.com/prf_ap/\">@prf_ap</a></li><li>X/Twitter: <a href=\"https://x.com/191PRFAMAPA\">x.com/191PRFAMAPA</a></li></ul><p><strong> </strong><strong>INFO: </strong>O Amapá não possui rodovias federais concedidas. A BR-156 (Oiapoque–Macapá–fronteira PA) permanece sob gestão do DNIT/AP. </p>"
+        }
+      ]
+    },
+    "BA": {
+      "path": "/informacoes-das-estradas-brasileiras/info-bahia/",
+      "aliases": [
+        "/info-bahia/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-bahia/",
+      "description": "Condições das rodovias e estradas da Bahia, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "intro": "Informações sobre as rodovias e estradas da Bahia, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Superintendência de Infraestrutura de Transportes da Bahia (antigo Derba) – Serviço ao Usuário (71) 3115-2106",
+          "html": "<p><strong><a href=\"http://www.infraestrutura.ba.gov.br/\">Superintendência de Infraestrutura de Transportes da Bahia (antigo Derba)</a> – Serviço ao Usuário (71) 3115-2106</strong></p>",
+          "phones": [
+            "(71) 3115-2106"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "AGERBA",
+          "html": "<p><strong><a href=\"http://www.agerba.ba.gov.br/\">AGERBA –</a></strong> <strong>Responsável pela fiscalização das rodovias estaduais concedidas.</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual – Serviço ao Usuário: (71) 3115-9705 e 0800 284 0011 (Ouvidoria)",
+          "html": "<p><strong><a href=\"http://www.pm.ba.gov.br/index.php?option=com_content&amp;view=article&amp;id=2012:bprv&amp;catid=93:institucional&amp;Itemid=856\">Polícia Rodoviária Estadual</a> – Serviço ao Usuário: (71) 3115-9705 e 0800 284 0011 (Ouvidoria)</strong></p>",
+          "phones": [
+            "(71) 3115-9705",
+            "0800 284 0011"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.ba.gov.br/\"><strong>Polícia Militar</strong></a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária Litoral Norte (CLN)",
+          "html": "<p><strong><a href=\"http://www.clnorte.com.br/\">Concessionária Litoral Norte (CLN)</a></strong> <strong>–</strong> <strong>Serviço ao usuário: 08000 713233</strong><br>\n Administra a <strong>BA-099</strong>, que compreende a Estrada do Coco e a Linha Verde, conectando a cidade de Lauro de Freitas à  Divisa dos Estados da Bahia e Sergipe, com extensão total de 217 km.</p>",
+          "phones": [
+            "08000 713233"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "ViaBahia Concessionária de Rodovias S/A – Serviço ao Usuário: BR-116 – 0800 6000 116 – BR-324 – 0800 6000 324",
+          "html": "<h4><a href=\"http://www.viabahiasa.com.br/\"><strong>ViaBahia</strong> <strong>Concessionária de Rodovias S/A </strong></a> – <strong>Serviço ao Usuário: BR-116 – 0800 6000 116 – BR-324 – 0800 6000 324</strong></h4><p>A concessionária administra o trecho da BR-324, entre Salvador e Feira de Santana, e o trecho da BR-116, entre Feira de Santana e a divisa com o estado de Minas Gerais.</p><p><a href=\"https://twitter.com/viaBahiaSa\">https://twitter.com/viaBahiaSa</a></p>",
+          "phones": [
+            "0800 6000 116",
+            "0800 6000 324"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária Bahia Norte",
+          "html": "<p><a href=\"http://www.cbnorte.com.br/\"><strong>Concessionária Bahia Norte</strong> </a>– <strong>Serviço ao Usuário: 0800 600 0093 </strong></p><p>A concessionária administra as rodovias do Sistema BA-093, que interligam diversos municípios da Região Metropolitana de Salvador: Pojuca, Mata de São João, Dias D’Ávila, Camaçari, Simões Filho, Lauro de Freitas, Candeias e Salvador.</p>",
+          "phones": [
+            "0800 600 0093"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "ANTT",
+          "html": "<p><strong><a href=\"http://www.antt.gov.br/\">ANTT</a></strong> – <strong>Responsável pela fiscalização das  concessões de rodovias federais.</strong> </p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – BA",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/bahia\"><strong>DNIT – BA</strong> –</a> <strong>Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal – Serviço ao Usuário: 191",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal </a> – Serviço ao Usuário: 191 </strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><a href=\"https://twitter.com/prf_ba\">WWW.TWITTER.COM/PRFBAHIA</a></p><p><strong><a href=\"https://www.instagram.com/prfba.oficial/\">Instagram</a></strong></p>"
+        }
+      ]
+    },
+    "CE": {
+      "path": "/informacoes-das-estradas-brasileiras/info-ceara/",
+      "aliases": [
+        "/info-ceara/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-ceara/",
+      "description": "Informações sobre as rodovias do Ceará , com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias do Ceará",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<p><strong>Rodovias Estaduais:</strong><br>\n<strong>Condições das rodovias estaduais</strong></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Superintendência de Obras Públicas (SOP) – antigo DER",
+          "html": "<p><a href=\"https://www.sop.ce.gov.br/\">Superintendência de Obras Públicas (SOP)  – antigo DER </a></p><p><a href=\"https://twitter.com/DER_CE\">https://twitter.com/DER_CE</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "POLÍCIA RODOVIÁRIA ESTADUAL – PRE",
+          "html": "<p><a href=\"http://www.pm.ce.gov.br/subordinados/BPRE/policia-rodoviaria-estadual\">POLÍCIA RODOVIÁRIA ESTADUAL – PRE</a></p><p>Fones: (85) 3387-1577 / 3433-7010/ 8707-7024(Guarda)</p>",
+          "phones": [
+            "(85) 3387-1577"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"https://www.pm.ce.gov.br/\">Polícia Militar</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "Rodovias federais",
+          "html": "<p><strong>Rodovias Federais:</strong><br>\n<a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/ceara\"> DNIT – CE –</a> <strong>Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a></p><p><strong>Telefone Nacional: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://twitter.com/PRFCeara\">https://twitter.com/PRF191CEARA</a></strong></p>"
+        }
+      ]
+    },
+    "DF": {
+      "path": "/informacoes-das-estradas-brasileiras/info-distrito-federal/",
+      "aliases": [
+        "/info-distrito-federal/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-distrito-federal/",
+      "description": "Informações sobre as rodovias do Distrito Federal, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias do Distrito Federal",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER – Departamento de Estradas e Rodovias do Distrito Federal",
+          "html": "<p><strong><a href=\"http://www.der.df.gov.br/\">DER – Departamento de Estradas e Rodovias do Distrito Federal</a> </strong><br>\nInformações sobre as rodovias do Distrito Federal.</p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Batalhão de Policiamento Rodoviário",
+          "html": "<p><a href=\"https://www.der.df.gov.br/batalhao-de-policiamento-rodoviario-bprv/\"><strong>Batalhão de Policiamento Rodoviário</strong> </a><a href=\"http://www.der.df.gov.br/o-der/unidades/bprv.html\"><br>\n</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><strong><a href=\"http://www.pmdf.df.gov.br/\">Polícia Militar</a></strong><br>\n<strong>Rodovias Federais: </strong></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DNIT – DF",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/goias-e-distrito-federal\"><strong>DNIT – DF</strong> </a>– <strong>Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><a href=\"http://www.prf.gov.br/\"><strong>Polícia Rodoviária Federal –</strong> </a><strong><br>\n</strong></p><p><strong>Telefone Nacional: 191 </strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://twitter.com/prf_df\">www.twitter.com/PRFBRASILIA191</a></strong></p>"
+        }
+      ]
+    },
+    "ES": {
+      "path": "/informacoes-das-estradas-brasileiras/info-espirito-santo/",
+      "aliases": [
+        "/info-espirito-santo/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-espirito-santo/",
+      "description": "Informações sobre as rodovias do Espírito Santo, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias do Espírito Santo",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER-ES",
+          "html": "<p><a href=\"http://www.der.es.gov.br/\"><strong>DER-ES</strong></a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar do Espírito Santo",
+          "html": "<p><a href=\"http://www.pm.es.gov.br/\"><strong>Polícia Militar do Espírito Santo</strong></a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "federais",
+          "title": "Ecovias Capixaba",
+          "html": "<p><strong><a href=\"https://www.ecoviascapixaba.com.br/\">Ecovias Capixaba </a>– </strong>Emergência: <strong>0800 770 1101</strong></p><p>A <a href=\"https://www.ecoviascapixaba.com.br/\"><strong>Concessionária Ecovias Capixaba</strong></a> é responsável pela administração de 478,7 quilômetros do trecho da BR-101, entre o trevo de acesso à cidade de Mucuri, no Sul da Bahia, até Mimoso do Sul, no Espírito Santo, divisa com o Rio de Janeiro, atravessando um total de 26 cidades.</p><p>A empresa, além de operar e fazer a manutenção da BR-101, também é responsável pela realização de obras, incluindo duplicações do trecho, até o final do contrato de concessão.</p><p><strong><a href=\"https://x.com/ecoviascapixaba\"><em>Twiiter</em> da Ecovias Capixaba</a></strong></p><p><strong><a href=\"https://www.instagram.com/ecoviascapixaba/\"><em>Instagram</em> da Ecovias Capixaba</a></strong></p>",
+          "phones": [
+            "0800 770 1101"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT- ES = Condições das Rodovias",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/espirito-santo\"><strong>DNIT- ES = </strong><em><strong>Condições das Rodovias</strong></em></a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal – Serviço ao Usuário: 191",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> – Serviço ao Usuário: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://www.twitter.com/PRF191ES\">www.twitter.com/PRF191ES</a></strong></p>"
+        }
+      ]
+    },
+    "GO": {
+      "path": "/informacoes-das-estradas-brasileiras/info-goias/",
+      "aliases": [
+        "/info-goias/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-goias/",
+      "description": "Condições das rodovias de Goiás, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "intro": "Informações sobre as estradas e rodovias de Goiás",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "AGETOP",
+          "html": "<p><strong><a href=\"http://www.agetop.go.gov.br/\">AGETOP </a></strong>– <strong>Agência Goiana de Transportes e Obras Públicas </strong></p><p>Informa sobre as condições das rodovias estaduais. </p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.go.gov.br/\">Polícia Militar</a> – <strong>Serviço ao Usuário: 198</strong> </p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Triunfo Concebra",
+          "html": "<p><a href=\"http://www.triunfoconcebra.com.br/\"><strong>Triunfo Concebra</strong></a> – <strong>Serviço ao Usuário: 0800 060 6000</strong></p><p>Em dezembro de 2013, a Triunfo Participações e Investimentos arrematou o lote composto pelas rodovias BR-060/153/262 (DF/GO/MG), com assinatura do contrato realizada no dia 31 de janeiro de 2014 e a cessão das rodovias publicada no Diário Oficial da União em 06 de março do mesmo ano. Desde então, a Triunfo Concebra, sociedade de propósito específico, administra 1176,5 quilômetros que vão de Brasília (DF) até Betim (MG).<br>\nSão 630,2 quilômetros da BR-060 e da BR-153, desde o entroncamento com a BR-251/DF até a divisa do estado de Minas Gerais com São Paulo, somados a 546,3 quilômetros da BR-262, que vão do entroncamento com a BR-153/MG ao entroncamento com a BR-381/MG.<br>\nA BR-060 faz a ligação do extremo oeste do Mato Grosso do Sul com a capital federal, sendo eixo de ligação regional Goiânia-Anápolis-Brasília. A BR-153 liga o estado do Pará com o Rio Grande do Sul representando um importante eixo de ligação entre Goiás, o Triângulo Mineiro e a região norte de São Paulo. A BR-262 faz ligação interior-litoral passando pelos estados do MT, SP, MG e ES.<br>\nDentre os principais investimentos da concessão estão a duplicação de 647,8 quilômetros na BR-153/MG (do entroncamento com a BR-365/MG até a divisa com São Paulo) e BR-262/MG (do entroncamento com a BR-153 até Nova Serrana), a construção de um novo contorno em Goiânia na BR-153/GO e a implantação de terceira faixa entre Anápolis e Goiânia no estado de Goiás.</p>",
+          "phones": [
+            "0800 060 6000"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "Rodovias federais",
+          "html": "<p><strong>Rodovias Federais:<br>\n</strong><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/goias-e-distrito-federal\"><strong>DNIT – GO</strong> –</a> <strong>Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal – Serviço ao Usuário: 191",
+          "html": "<p><strong><a href=\"http://www.dprf.gov.br/\">Polícia Rodoviária Federal</a> – Serviço ao Usuário: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://www.twitter.com/PRFBRASIL\">www.twitter.com/PRFGOIAS</a></strong></p>"
+        }
+      ]
+    },
+    "MA": {
+      "path": "/informacoes-das-estradas-brasileiras/info-maranhao/",
+      "aliases": [
+        "/info-maranhao/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-maranhao/",
+      "description": "Informações sobre as rodovias do Maranhão, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias do Maranhão",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Estado de Infra-estrutura",
+          "html": "<p><a href=\"http://www.sinfra.ma.gov.br/\"><strong>Secretaria de Estado de Infra-estrutura</strong></a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual",
+          "html": "<p><strong>Polícia Rodoviária Estadual-</strong> CPRVInd: (98)3258-2272   Email: <a href=\"mailto:protolocprv@gmail.com\">protolocprv@gmail.com</a></p>",
+          "phones": [
+            "(98)3258-2272"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.ma.gov.br/\">Polícia Militar</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – MA",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/maranhao\"><strong>DNIT – MA</strong> </a>– <strong>Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf/maranhao\">Polícia Rodoviária Federal</a> – <em><br>\n</em></strong></p><p><strong>Telefone Nacional: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p>"
+        }
+      ]
+    },
+    "MG": {
+      "path": "/informacoes-das-estradas-brasileiras/info-minas-gerais/",
+      "aliases": [
+        "/info-minas-gerais/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-minas-gerais/",
+      "description": "Informações sobre as rodovias de Minas Gerais, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas",
+      "intro": "Informações sobre as estradas brasileiras",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER – Departamento de Edificações e Estradas de Rodagem de Minas Gerais",
+          "html": "<p><strong><a href=\"http://www.deer.mg.gov.br/\">DER – Departamento de Edificações e Estradas de Rodagem de Minas Gerais</a></strong><br>\nSituação das rodovias estaduais não concedidas e órgão responsável pela fiscalização das rodovias estaduais concedidas.</p><p><strong><a href=\"https://observatorio.infraestrutura.mg.gov.br/portal/apps/dashboards/8231214ab45e449189ce4db72084e48f\">Mapa interativo das condições das estradas mineiras</a></strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar Rodoviária",
+          "html": "<p><strong><a href=\"https://www.policiamilitar.mg.gov.br/\">Polícia Militar Rodoviária </a></strong>– <strong>Serviço ao Usuário: </strong><strong>190</strong> e <strong>(31) 2123-1900  </strong></p><p>Informações: E-mail: <a href=\"mailto:7ciaprv@vipmail.com.br\">7ciaprv@vipmail.com.br</a></p><p><strong><a href=\"https://twitter.com/pmrodoviaria\">https://twitter.com/pmrodoviaria</a></strong></p><p><a href=\"https://www.instagram.com/policia_militar_rodoviaria/\"><strong>Instagram da Polícia Rodoviária Estadual de Minas Gerais</strong></a></p>",
+          "phones": [
+            "(31) 2123-1900"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar de Minas Gerais (PMMG)",
+          "html": "<p><a href=\"https://www.policiamilitar.mg.gov.br/\"><strong>Polícia Militar de Minas Gerais (PMMG)</strong></a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Autopista Fernão Dias",
+          "html": "<p><a href=\"http://www.autopistafernao.com.br/\">Autopista Fernão Dias</a> – <strong>Serviço ao Usuário: 0800 283 0381</strong><br>\n<strong><em>Condições das Rodovias</em></strong>:<a href=\"http://www.autopistafernao.com.br/?link=sua_rodovia.fernao\"> http://www.autopistafernao.com.br/?link=sua_rodovia.fernao</a><br>\nA Autopista Fernão Dias, é a responsável, pelos 562 quilômetros da rodovia Fernão Dias (<strong>BR-381</strong>), que liga as cidades de São Paulo (SP) a Belo Horizonte (MG).</p>",
+          "phones": [
+            "0800 283 0381"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concer",
+          "html": "<p><strong><a href=\"http://www.concer.com.br/\">Concer</a> –</strong> <strong>Serviço ao Usuário: 0800 282 0040</strong><br>\nAdministra a rodovia <strong>BR 040</strong> entre o Rio de Janeiro e Juiz de Fora.</p>",
+          "phones": [
+            "0800 282 0040"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Nascentes das Gerais – Serviço ao Usuário: 0800 282 0505",
+          "html": "<p><strong><a href=\"https://www.abnascentesdasgerais.com.br/\">Nascentes das Gerais</a> – Serviço ao Usuário: 0800 282 0505</strong><br>\nSão 371,2 km de extensão da<strong> MG-050</strong>, rodovia que liga o entroncamento da <strong>BR-262</strong>, próximo de Betim, até à divisa com São Paulo <br>\n<strong>Rodovias Federais:<br>\n</strong><br>\n<strong><a href=\"http://www.antt.gov.br/\">ANTT</a></strong> – <strong>Responsável pela fiscalização das  concessões de rodovias federais.</strong> </p>",
+          "phones": [
+            "0800 282 0505"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "DNIT – MG – Condições das Rodovias Federais",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/minas-gerais\"><strong>DNIT – MG</strong> – Condições das Rodovias Federais</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Triângulo",
+          "html": "<p><strong><a href=\"https://eprtriangulo.com.br/\">EPR Triângulo</a> </strong>–  0800 452 0365</p>",
+          "phones": [
+            "0800 452 0365"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Sul de Minas",
+          "html": "<p><strong><a href=\"https://eprsuldeminas.com.br/\">EPR Sul de Minas</a></strong>– 0800 290 0459</p>",
+          "phones": [
+            "0800 290 0459"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Vias do Café",
+          "html": "<p><strong><a href=\"https://eprviasdocafe.com.br/\">EPR Vias do Café</a></strong>– 0800 265 0491</p>",
+          "phones": [
+            "0800 265 0491"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Via Mineira",
+          "html": "<p><strong><a href=\"https://eprviamineira.com.br/\">EPR Via Mineira</a></strong>– 0800 003 0140 – Resp. BR-040 (início da operação 6/8/24)</p>",
+          "phones": [
+            "0800 003 0140"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concebra",
+          "html": "<p><a href=\"http://www.triunfoconcebra.com.br/\"><strong>Concebra</strong> </a>– Serviço ao Usuário: 0800 060 6000</p><p>Responsável pelo trecho Belo Horizonte – Brasília, da BR-262/BR-153/BR-060</p>",
+          "phones": [
+            "0800 060 6000"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Eco 050",
+          "html": "<p><strong><a href=\"https://www.eco050.com.br/\">Eco 050 </a></strong>–  Serviço ao Usuário:  0800 940 0700</p><p>Responsável pelas rodovias BR-050 (GO/MG), entre Cristalina (GO) e divisa de MG e SP, em Delta (MG).</p>",
+          "phones": [
+            "0800 940 0700"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "concessionarias",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a></strong>– Serviço ao Usuário: 191</p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos</strong></a></p><p><strong><a href=\"https://twitter.com/gov_prf_mg\">www.twitter.com/PRF191MG</a></strong></p>"
+        }
+      ]
+    },
+    "MS": {
+      "path": "/informacoes-das-estradas-brasileiras/info-mato-grosso-do-sul/",
+      "aliases": [
+        "/info-mato-grosso-do-sul/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-mato-grosso-do-sul/",
+      "description": "Informações sobre as rodovias do Mato Grosso do Sul, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas brasileiras",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Agesul – Agência Estadual de Gestão de Empreendimentos de Mato Grosso do Sul",
+          "html": "<p><strong><a href=\"http://www.agesul.ms.gov.br/\">Agesul</a> – Agência Estadual de Gestão de Empreendimentos de Mato Grosso do Sul<a href=\"http://www.agesul.ms.gov.br/\"><br>\n</a></strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual – Serviço ao Usuário: 198 e (67) 3357-9700",
+          "html": "<p><strong><a href=\"http://www.pm.ms.gov.br/bpmrv\">Polícia Rodoviária Estadual </a>– Serviço ao Usuário: 198 e (67) 3357-9700 </strong></p>",
+          "phones": [
+            "(67) 3357-9700"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar – Serviço ao Usuário: (67) 3357-8900 (1º BPM – Campo Grande)",
+          "html": "<p><strong><a href=\"http://www.pm.ms.gov.br/\">Polícia Militar</a> – Serviço ao Usuário: (67) 3357-8900 (1º BPM – Campo Grande) </strong></p>",
+          "phones": [
+            "(67) 3357-8900"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – MS",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/mato-grosso-do-sul\"><strong>DNIT – MS</strong> –</a><strong> Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal – Serviço ao Usuário: 191",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> – Serviço ao Usuário: 191 </strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://www.instagram.com/prf.ms/\">Instagram da PRF</a></strong></p>"
+        }
+      ]
+    },
+    "MT": {
+      "path": "/informacoes-das-estradas-brasileiras/info-mato-grosso/",
+      "aliases": [
+        "/info-mato-grosso/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-mato-grosso/",
+      "description": "Informações sobre as rodovias do Mato Grosso, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias do Mato Grosso",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Infraestrutura e Logística – Serviço ao Usuário: (65) 3613-6648",
+          "html": "<p><strong><a href=\"http://www.sinfra.mt.gov.br/\">Secretaria de Infraestrutura e Logística </a>– Serviço ao Usuário: (65) 3613-6648</strong></p>",
+          "phones": [
+            "(65) 3613-6648"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "AGER – Agência de Regulação dos Serviços Públicos Delegados do Estado de Mato Grosso",
+          "html": "<p><a href=\"http://www.ager.mt.gov.br/\"><strong>AGER –</strong> Agência de Regulação dos Serviços Públicos Delegados do Estado de Mato Grosso</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual",
+          "html": "<p><strong>Polícia Rodoviária Estadual</strong> – <em>Tel.: (65) 3644-2211</em></p>",
+          "phones": [
+            "(65) 3644-2211"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.mt.gov.br/\">Polícia Militar </a> – <strong>Serviço ao Usuário: (65) 3614-3102/3103 (Ouvidoria)</strong> </p>",
+          "phones": [
+            "(65) 3614-3102"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária Apasi – MT-242",
+          "html": "<p><strong><a href=\"http://www.apasi.com.br/\">Concessionária Apasi – MT-242</a>  </strong></p><p>Administra a MT-242 e MT-491, entre as cidades de Sorriso e Ipiranga do Norte.</p><p>Telefone: (66) 3545-0237 – E-mail: <a href=\"mailto:apasi@terra.com.br\">apasi@terra.com.br</a></p><p>Serviço ao Usuário: <strong>0800 883 0667</strong></p>",
+          "phones": [
+            "(66) 3545-0237",
+            "0800 883 0667"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Intervias Concessionária MT-242/MT-493/MT-140",
+          "html": "<p><a href=\"http://www.mt242.com.br/\"><strong>Intervias Concessionária MT-242/MT-493/MT-140</strong></a></p><p>Trecho entre Sorriso – Nova Ubiratã – Boa Esperança.</p><p>E-mail: <a href=\"mailto:intervias@mt242.com.br\">intervias@mt242.com.br</a></p><p><strong>Serviço ao Usuário: (66) 3544-6620</strong></p>",
+          "phones": [
+            "(66) 3544-6620"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Associação dos Produtores da Gleba Barreiro MT-483",
+          "html": "<p>Administra o trecho da MT-483 – Sorriso – Entroncamento BR 163 – Porto Barreiro.</p><p><strong>I</strong><strong>nformações: (66) 3544 1641</strong></p>",
+          "phones": [
+            "(66) 3544 1641"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária Morro da Mesa",
+          "html": "<p><a href=\"http://www.morrodamesa.com.br/\"><strong>Concessionária Morro da Mesa</strong> </a>– MT-130</p><p>Trecho concedido entre Rondonópolis e Primavera do Leste.</p><p><strong>Serviço ao Usuário: 0800 646 0130</strong></p>",
+          "phones": [
+            "0800 646 0130"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Rota dos Grãos",
+          "html": "<p><a href=\"https://rotadosgraos130.com.br/\"><strong>Rota dos Grãos</strong></a> – MT-130</p><p>Trecho da MT-130, entre Primavera do Leste e Paranatinga.</p><p>Serviço de Ajuda ao Usuário <strong>0800 130 0 130</strong></p>",
+          "phones": [
+            "0800 130 0 130"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Rodovia da Mudança",
+          "html": "<p><strong><a href=\"https://rodoviadamudancamt449.com.br/#/home\">Rodovia da Mudança</a></strong> – MT-449/MT-010/MT-338</p><p>Trecho Lucas do Rio Verde e Tapurah e Distrito de Ana Terra (Tapurah)</p><p>Telefone: (65) 3549-4423</p>",
+          "phones": [
+            "(65) 3549-4423"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária SPS",
+          "html": "<p><strong><a href=\"https://abrpmt.com.br/#/home\">Concessionária SPS</a></strong> – MT-235</p><p>Trecho entre Nova Mutum e Santa Rita do Trivelato</p><p>Serviço de Ajuda ao Usuário <strong>0800 065 4680</strong></p>",
+          "phones": [
+            "0800 065 4680"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária Via Brasil – MT-100",
+          "html": "<p><strong><a href=\"http://www.mt100.com.br/\">Concessionária Via Brasil – MT-100</a></strong></p><p>Trecho entre Alto Taquari (divisa entre os Estados de MT/MS) e Alto Araguaia</p><p>Serviço de Ajuda ao Usuário <strong>0800 444 0100</strong></p>",
+          "phones": [
+            "0800 444 0100"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionária Via Brasil – MT-320/MT-208",
+          "html": "<p><strong><a href=\"http://www.mt320.com.br/\">Concessionária Via Brasil – MT-320/MT-208</a></strong></p><p>Trecho entre Nova Santa Helena, Colíder, Nova Canaã do Norte, Carlinda e Alta Floresta</p><p>Serviço de Ajuda ao Usuário <strong>0800 000 0320</strong></p>",
+          "phones": [
+            "0800 000 0320"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "Rodovias federais",
+          "html": "<p><strong><a href=\"http://www.rotadooeste.com.br/\">Rota do Oeste</a> –  </strong>A Rota do Oeste é responsável pela concessão da BR-163 entre os municípios Itiquira (MT) e Sinop (MT), trecho com extensão de 850,9 quilômetros.</p><p>0800 065 0163</p><p><strong><a href=\"http://www.viabrasilbr163.com.br/\">Via Brasil BR-163 </a>– </strong>Rodovia BR-163/MT, entre o entroncamento com a MT-220 no município de Sinop (km 868,6) e a divisa MT/PA no município de Guarantã do Norte (km 1.131,4); Rodovia BR-163/PA, entre a divisa MT/PA no município de Novo Progresso (km 0,0) e o entroncamento com a BR-230/PA no município de Itaituba (km 674,4); e Rodovia BR-230/PA, entre o entroncamento com a BR-163/PA no município de Itaituba (km 1.113,4) e o início da travessia do Rio Tapajós no distrito de Miritituba (km 1.146,4). Total da concessão: 1009,5</p>",
+          "phones": [
+            "0800 065 0163"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – MT – Condições das Rodovias",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/mato-grosso\"><strong>DNIT – MT</strong> – <em><strong>Condições das Rodovias</strong></em></a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal – Serviço ao Usuário: 191",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal </a>– Serviço ao Usuário: 191<br>\n</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><a href=\"https://www.instagram.com/prf_mt/\"><strong>Instagram da PRF</strong></a></p>"
+        }
+      ]
+    },
+    "PA": {
+      "path": "/informacoes-das-estradas-brasileiras/info-para/",
+      "aliases": [
+        "/info-para/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-para/",
+      "description": "Informações sobre os órgãos responsáveis pelas rodovias federais e estaduais, polícias rodoviárias e condições das rodovias no Pará",
+      "intro": "Condições das rodovias no Pará, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Estado de Transporte do Pará (Setran)",
+          "html": ""
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<ul><li>Site oficial: <a href=\"https://seinfra.pa.gov.br/site/\">seinfra.pa.gov.br</a></li><li>E-mail imprensa: <a href=\"mailto:ascomsetran@gmail.com\">ascomsetran@gmail.com</a></li><li>Facebook: <a href=\"https://web.facebook.com/setranpa\">facebook.com/setranpa</a></li><li>Instagram: <a href=\"https://www.instagram.com/seinfrapa/\">@seinfrapa</a></li><li>YouTube: <a href=\"https://www.youtube.com/@secretariadeestadodetransp6989\">@secretariadeestadodetransp6989</a></li><li>Telefone imprensa: (91) 9916-0026</li><li>Telefone: (91) 3243-3256</li></ul>",
+          "phones": [
+            "(91) 9916-0026",
+            "(91) 3243-3256"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar do Pará (PM-PA)",
+          "html": "<ul><li>Site oficial: <a href=\"https://www.pm.pa.gov.br/\">pm.pa.gov.br</a></li><li>Instagram: <a href=\"https://www.instagram.com/pmpa.oficial/\">instagram.com/pmpa.oficial</a></li><li>Telefone: (91)3214-6300 – (91)3277-5623 e (91)9981-1549</li></ul>",
+          "phones": [
+            "(91)3214-6300",
+            "(91)3277-5623"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Batalhão de Polícia Rodoviária (BPRv-PA)",
+          "html": "<ul><li>Instagram: <a href=\"https://www.instagram.com/bprvpmpa/\">@bprvpmpa</a></li><li>E-mail <strong>CIAPRV </strong>| Alça Viária: <a href=\"mailto:ciaprv@pm.pa.gov.br\">ciaprv@pm.pa.gov.br</a></li><li>Telefone <strong>CIAPRV</strong>: (91) 3282-4070</li></ul>",
+          "phones": [
+            "(91) 3282-4070"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – PA",
+          "html": "<ul><li>Link DNIT-PA: <a href=\"http://gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/para\">gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/para</a></li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF-PA)",
+          "html": "<ul><li>Site PRF: <a href=\"https://www.gov.br/prf/pt-br\">www.gov.br/prf/pt-br</a></li><li>Instagram: <a href=\"https://www.instagram.com/prf_pa/\">@prf_pa</a></li><li>Telefone: 191</li><li>Unidades, delegacias e postos da PRF: <a href=\"http://gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\">gov.br/prf/pt-br/canais-de-atendimento/unidades-prf</a></li><li>Condições das Rodovias: <a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/para\">gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/para</a></li><li>Site oficial da PRF: <a href=\"http://www.prf.gov.br/\">prf.gov.br</a><strong> </strong></li></ul>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "federais",
+          "title": "Nova Concessionária: Via Brasil BR-163 (BR-163/MT/PA)",
+          "html": "<ul><li><strong>Rodovias: </strong>BR-163/MT/PA — Sinop (MT) a Miritituba (PA) — 1.009,5 km </li><li><strong>Contrato: </strong>Assinado em abril de 2022 — Grupo Conasa Infraestrutura </li><li><strong>Investimentos previstos: </strong>R$ 1,87 bilhão </li><li><strong>Serviços 24h: </strong>Guincho, auxílio mecânico, ambulância </li><li><strong>Telefone de emergência: </strong>0800 5000 163 </li><li><strong>Site: </strong><a href=\"http://www.viabrasilbr163.com.br/\">viabrasilbr163.com.br</a> </li><li><strong>App: </strong>Disponível para Android e iOS </li><li><strong>Bases no Pará: </strong>Novo Progresso (km 0,6 e km 293) · Itaituba (km 604) </li><li><strong>Sede: </strong>Av. das Sibipirunas, 2957 – Sinop/MT </li></ul><p><strong>Via Brasil BR-163 – </strong>Rodovia BR-163/MT, entre o entroncamento com a MT-220 no município de Sinop (km 868,6) e a divisa MT/PA no município de Guarantã do Norte (km 1.131,4);Rodovia BR-163/PA, entre a divisa MT/PA no município de Novo Progresso (km 0,0) e o entroncamento com a BR-230/PA no município de Itaituba (km 674,4); e Rodovia BR-230/PA, entre o entroncamento com a BR-163/PA no município de Itaituba (km 1.113,4) e o início da travessia do Rio Tapajós no distrito de Miritituba (km 1.146,4). Total da concessão: 1009,5</p>",
+          "phones": [
+            "0800 5000 163"
+          ]
+        }
+      ]
+    },
+    "PB": {
+      "path": "/informacoes-das-estradas-brasileiras/info-paraiba/",
+      "aliases": [
+        "/info-paraiba/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-paraiba/",
+      "description": "Informações sobre as rodovias da Paraíba, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias da Paraíba",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER – Departamento de Estradas de Rodagem de Paraíba",
+          "html": "<p><strong> </strong><a href=\"http://www.der.pb.gov.br/\">DER </a>– Departamento de Estradas de Rodagem de Paraíba </p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Batalhão de Policiamento de Trânsito Urbano e Rodoviário – BPTran",
+          "html": "<p>Fone: (83) 3218.5837 / 5839 / 5841</p>",
+          "phones": [
+            "(83) 3218.5837"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.pb.gov.br/\">Polícia Militar</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – PB",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/paraiba\">DNIT – PB –</a> <strong>Condições Das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> </strong></p><p><strong>Telefone Nacional: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><a href=\"https://twitter.com/prf_pb\"><strong>WWW.TWITTER.COM/ PRF191PB</strong></a></p>"
+        }
+      ]
+    },
+    "PE": {
+      "path": "/informacoes-das-estradas-brasileiras/info-pernambuco/",
+      "aliases": [
+        "/info-pernambuco/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-pernambuco/",
+      "description": "Informações sobre as rodovias de Pernambuco, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias de Pernambuco",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER-PE",
+          "html": "<p><a href=\"http://www.der.pe.gov.br/\"><strong>DER</strong><strong>-PE</strong> – </a>Informações sobre as rodovias estaduais.</p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "BPRv – BATALHÃO DE POLÍCIA RODOVIÁRIA",
+          "html": "<p><strong>E-mail: <a href=\"mailto:bprv@pm.pe.gov.br\">bprv@pm.pe.gov.br</a>  </strong></p><p><strong></strong><strong>Tel.: (81) 3181.3620 / Fax: 3181.3623</strong></p>",
+          "phones": [
+            "(81) 3181.3620"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><strong><a href=\"http://www.pm.pe.gov.br/\">Polícia Militar</a></strong></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Concessionárias",
+          "html": "<p><a href=\"http://www.rotadoscoqueiros.com.br/\"><strong>ROTA DOS COQUEIROS – Administra a PPP da ponte sobre o Rio Jaboatão e a via litorânea de 6,2 km de extensão que permite a redução da distância de 30 quilômetros do Aeroporto Internacional dos Guararapes/Gilberto Freyre às praias do sul de Pernambuco.</strong></a></p><p><strong>Info: 0800 281 0 281</strong></p><p><a href=\"https://twitter.com/Rota_Coqueiros\">https://twitter.com/Rota_Coqueiros</a></p>",
+          "phones": [
+            "0800 281 0 281"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "ROTA DO ATLÂNTICO",
+          "html": "<p><strong><a href=\"http://www.rotadoatlantico.com.br/\">ROTA DO ATLÂNTICO </a></strong>– O trecho inicia na BR-101 Sul, no município do Cabo de Santo Agostinho e segue até a PE-38, no distrito de Nossa Senhora do Ó, em Ipojuca. Com 43 quilômetros de área concessionada, o viário será o acesso para veículos leves e pesados ao Complexo Industrial e Portuário de Suape, além de proporcionar um acesso qualificado para condutores que tiverem como destino as praias do litoral Sul do Estado.</p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT",
+          "html": "<p><a href=\"http://servicos.dnit.gov.br/condicoes/pe.htm\"><strong>DNIT</strong></a> – Departamento Nacional de Infra-Estrutura de Transportes</p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"http://www.dprf.gov.br/\">Polícia Rodoviária Federal</a> </strong>– <strong><br>\n</strong></p><p><strong>Telefone Nacional: 191</strong></p><p><strong><strong>Unidades, Delegacias e Postos</strong><br>\n</strong></p><p><a href=\"http://www.dprf.gov.br/PortalInternet/enderecosETelefones.faces?&amp;id=2729#tree\">http://www.dprf.gov.br/PortalInternet/enderecosETelefones.faces?&amp;id=2729#tree</a></p><p><a href=\"https://www.twitter.com/PRF191PE\">WWW.TWITTER.COM/PRF191PE</a></p>"
+        }
+      ]
+    },
+    "PI": {
+      "path": "/info-piaui/",
+      "aliases": [],
+      "source": "https://estradas.com.br/info-piaui/",
+      "description": "Informações sobre as rodovias do Piauí, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias do Piauí",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER-PI",
+          "html": "<p><a href=\"http://www.der.pi.gov.br/index.php\">DER-PI</a></p><p><a href=\"http://www.pm.pi.gov.br/bpre.php\">BPRE -Batalhão de Polícia Rodoviária Estadual</a></p><p>Tel: (86) 3221-4195</p>",
+          "phones": [
+            "(86) 3221-4195"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.pi.gov.br/\">Polícia Militar</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/piaui\">DNIT </a>– Condições das Rodovias</p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF)",
+          "html": "<p><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal (PRF)</a><br>\n</p><p><strong>Emergência: 191 </strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p>"
+        }
+      ]
+    },
+    "PR": {
+      "path": "/informacoes-das-estradas-brasileiras/informacoes-estradas-parana/",
+      "aliases": [
+        "/info-parana/",
+        "/informacoes-estradas-parana/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/informacoes-estradas-parana/",
+      "description": "Informações sobre as rodovias do Paraná, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<h4>Informações sobre as rodovias do Paraná</h4>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Departamento de Estradas de Rodagem do Paraná -(DER-PR)",
+          "html": "<p><a href=\"http://www.der.pr.gov.br/\">Departamento de Estradas de Rodagem do Paraná -(DER-PR)</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual (PRE)",
+          "html": "<p><a href=\"http://www.policiamilitar.pr.gov.br/modules/conteudo/conteudo.php?conteudo=90\">Polícia Rodoviária Estadual (PRE) </a></p><p><a href=\"https://www.instagram.com/pmproficial/\">Instagram da PM-PR</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar do Paraná (PM-PR)",
+          "html": "<p><a href=\"http://www.pmpr.pr.gov.br/\">Polícia Militar do Paraná (PM-PR)</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Araucária",
+          "html": "<p><a href=\"https://viaaraucaria.com.br/\">Via Araucária</a> (Lote 1) – Desde 29 de janeiro de 2024, a concessionária <strong>Via Araucária</strong> é responsável pela operação, manutenção e modernização do Lote 1 do Sistema Rodoviário do Estado do Paraná, abrangendo 473 quilômetros de rodovias federais e estaduais. Esse trecho inclui os contornos Norte e Sul de Curitiba, as interligações entre municípios da Região Metropolitana de Curitiba e a rota entre a capital e Guarapuava, no Centro-Sul do Paraná, entre outros segmentos viários.</p><p><a href=\"https://x.com/Via_Araucaria\"><em>Twitter</em> da Via Araucária</a></p><p><a href=\"https://www.instagram.com/araucariavia/\"><em>Instagram</em> da Via Araucária</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Litoral Pioneiro",
+          "html": "<p><a href=\"https://eprlpioneiro.com.br/\">EPR Litoral Pioneiro</a> (Lote 2) – A concessionária <strong>EPR Litoral Pioneiro </strong>é responsável pela administração de 605 quilômetros de rodovias das regiões do Litoral, Campos Gerais e Norte Pioneiro no Paraná. Estão sob sua administração as rodovias federais BR-153, BR-277 e BR-369 e as estaduais PR-092, PR-151, PR-239, PR-407, PR-408, PR-411, PR-508, PR-804 e PR-855 que percorrem 27 cidades do Estado, incluindo a capital Curitiba.</p><p><a href=\"https://x.com/EPRLPioneiro\"><em>Twitter</em> da concessionária</a></p><p><a href=\"https://www.instagram.com/epr.litoralpioneiro/\"><em>Instagram</em> da concessionária </a></p><p><a href=\"https://www.facebook.com/epr.litoralpioneiro/?mibextid=qi2Omg&amp;rdid=8uhjnBmKZ4IZQkIg&amp;share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2FPDsMS9ZK7QVk7fSk%2F%3Fmibextid%3Dqi2Omg\"><em>Facebook</em> da concessionária</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Motiva Paraná",
+          "html": "<p><a href=\"https://rodovias.motiva.com.br/parana/\">Motiva Paraná</a> (Lote 3) – A concessionária <strong>Motiva Paraná</strong>, antiga PRVias, é responsável pela gestão e a operação das rodovias federais Rodovia Melo Peixoto (BR-369), BR-373 e Rodovia do Café (BR-376) e das estaduais PR-090, PR-170, PR-323 e PR-445.</p><p><a href=\"https://www.instagram.com/motiva_rodovias/\"><em>Instagram</em> da concessionária</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Paraná",
+          "html": "<p><a href=\"https://eprparana.com.br/pedagio-eletronico/\">EPR Paraná</a> (Lote 4) – A <strong>EPR Paraná</strong> é a concessionária responsável pela administração e operação de 627,52 quilômetros de rodovias federais e estaduais que conectam importantes polos econômicos das regiões Norte, Noroeste e Oeste do estado. O trecho concedido beneficia diretamente <strong>39 municípios</strong>, fortalecendo a integração regional, a mobilidade urbana e o escoamento da produção agrícola e industrial.</p><p><a href=\"https://x.com/EPRParana\"><em>Twitter</em> da concessionária</a></p><p><a href=\"https://www.instagram.com/epr.parana/\"><em>Instagram</em> da concessionária</a></p><p><a href=\"https://www.facebook.com/epr.parana\"><em>Facebook</em> da concessionária</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Campo",
+          "html": "<p><a href=\"https://viacampopr.com.br/quem-somos/\">Via Campo</a> (Lote 5 ) – A concessionária Via Campo é responsável por operar, manter e modernizar 432,77 quilômetros referentes ao Lote 5 – Rodovias Integradas do Paraná, projeto regulado pela Agência Nacional de Transportes Terrestres (ANTT). O trecho reúne rodovias federais e estadual, e engloba as regiões Oeste, Noroeste e Centro-Sul do Paraná.</p><p>O Lote 5 conecta o distrito de Floriano (Maringá) a Cascavel e segue de Cascavel até a divisa entre o Paraná e o Mato Grosso do Sul, na Ponte Ayrton Senna (Guaíra), fortalecendo um corredor logístico relevante para o Estado e para o escoamento de produção agroindustrial.</p><p><a href=\"https://www.instagram.com/viacampopr/\"><em>Instagram</em> da concessionária</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EPR Iguaçu",
+          "html": "<p><a href=\"https://epriguacu.com.br/quem-somos/\">EPR Iguaçu</a> (Lote 6) – Desde 2025, a concessionária EPR Iguaçu é responsável pela administração e operação de 662,1 quilômetros de rodovias, conectando diversas regiões e facilitando o transporte de pessoas e mercadorias, contribuindo diretamente para o crescimento econômico das áreas atendidas. Nosso trecho concedido impactará positivamente 31 municípios, promovendo integração, mobilidade e desenvolvimento local.</p><p><a href=\"https://x.com/epriguacu\"><em>Twitter</em> da concessionária</a></p><p><a href=\"https://www.instagram.com/epr.iguacu/\">Instagram da concessionária</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Autopista Litoral Sul",
+          "html": "<p><a href=\"http://www.autopistalitoralsul.com.br/?link=sua_rodovia.litoral\">Autopista Litoral Sul</a> – Serviço ao Usuário: 0800-725 1771<br>\nA Autopista Litoral Sul, é a responsável, desde 2008, pelos 335 quilômetros do trecho conhecido como Corredor do Mercosul, que compreende o Contorno Leste de Curitiba (BR-116), a BR-376 e a BR-101, fazendo a ligação da capital paranaense ao município de Palhoça, no estado de Santa Catarina.</p>",
+          "phones": [
+            "0800-725 1771"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Autopista Regis Bittencourt",
+          "html": "<p><a href=\"http://www.autopistaregis.com.br/?link=sua_rodovia.regis\">Autopista Regis Bittencourt</a> – Serviço ao Usuário: 0800 7090 116<br>\nAutopista Régis Bittencourt é  responsável pelos 401,6 quilômetros da rodovia Régis Bittencourt (BR-116), que liga as cidades de São Paulo (SP) e Curitiba (PR).</p>",
+          "phones": [
+            "0800 7090 116"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Autopista Planalto Sul",
+          "html": "<p><a href=\"http://www.autopistaplanaltosul.com.br/?link=sua_rodovia.planalto\">Autopista Planalto Sul</a> – Serviço ao Usuário: 0800 6420 116<br>\nA Autopista Planalto Sul,  é a responsável, desde 2008, pelos 412,7 quilômetros da rodovia BR-116, fazendo a ligação de Curitiba à divisa dos estados de Santa Catarina e Rio Grande do Sul.</p>",
+          "phones": [
+            "0800 6420 116"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> – Serviço ao Usuário: 191</p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\">Unidades, Delegacias e Postos</a></p><p><a href=\"https://www.instagram.com/prf_pr/\">Instagram PRF </a></p><p><a href=\"https://www.twitter.com/prf_pr\">Twitter da PRF</a></p><p><a href=\"https://whatsapp.com/channel/0029VaAv1GlAe5VxhNuWYn1l\">WhatsApp PRF</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT-PR",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/parana\">DNIT-PR </a>– Condições das Rodovias</p>"
+        }
+      ]
+    },
+    "RJ": {
+      "path": "/informacoes-das-estradas-brasileiras/info-rio-de-janeiro/",
+      "aliases": [
+        "/info-rio-de-janeiro/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-rio-de-janeiro/",
+      "description": "Informações sobre as estradas e rodovias do Rio de Janeiro (RJ) , com órgãos responsáveis, polícias rodoviárias e concessionárias de rodovias",
+      "intro": "Informações sobre as estradas e rodovias do Estado do Rio de Janeiro",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Foto da fonte",
+          "html": "<figure><img src=\"/images/guia-rodovias/rj-124.webp\" alt=\"INFO ESTRADAS - RIO DE JANEIRO\" width=\"900\" height=\"600\" loading=\"lazy\" decoding=\"async\"></figure>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<h4><strong>Órgãos responsáveis:</strong></h4><p><strong><a href=\"http://www.agetransp.rj.gov.br/\">Agetransp</a> </strong>– Responsável pela fiscalização de rodovias estaduais concedidas<br><strong><a href=\"http://www.der.rj.gov.br/\">DER – Departamento de Estradas de Rodagem do Rio de Janeiro</a> </strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual – Batalhão de Polícia de Trânsito",
+          "html": "<p><strong><a href=\"http://www.pmerj.rj.gov.br/2015/10/bprv-batalhao-de-policia-rodoviaria/\">Polícia Rodoviária Estadual </a>– Batalhão de Polícia de Trânsito</strong><br>Informações: (21) 3399-2420 Comandante – (21) 3399-2419 Sub-comandante</p><p><strong><a href=\"https://twitter.com/BPRv\">X/Twitter do Batalhão de Polícia de Trânsito</a></strong></p>",
+          "phones": [
+            "(21) 3399-2420",
+            "(21) 3399-2419"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><strong><a href=\"http://www.pmerj.rj.gov.br/\">Polícia Militar</a></strong> – <strong>Para emergência 190</strong><br><strong>Concessionárias de Rodovias:<br></strong><br><strong><a href=\"http://www.autopistafluminense.com.br/\">Auto Pista Fluminense</a></strong> – <strong>Serviço ao Usuário: 0800 282 0101</strong><br>Administra a rodovia <strong>BR 101 </strong>de Niterói (fim da Ponte SA) até a fronteira com o Espírito Santo.</p>",
+          "phones": [
+            "0800 282 0101"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "estaduais",
+          "title": "Concer",
+          "html": "<p><strong><a href=\"http://www.concer.com.br/\">Concer</a> </strong>– <strong>Serviço ao Usuário: 0800 282 0040</strong><br>Administra a rodovia<strong> BR-040</strong> entre o Rio de Janeiro e Juiz de Fora.</p><p><strong><a href=\"http://www.crt.com.br/\">CRT</a> </strong>– <strong>Serviço ao Usuário: 0800 021 0278</strong><br>Administra a <strong>BR-116</strong> do entrocamento com a<strong> BR-040 </strong>em Duque de Caxias-RJ até o entrocamento com a <strong>BR-393, </strong>no município de Carmo, poucos quilômetros da fronteira com Além Paraíba-MG.</p>",
+          "phones": [
+            "0800 282 0040",
+            "0800 021 0278"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "estaduais",
+          "title": "Lamsa",
+          "html": "<p><strong><a href=\"http://www.lamsa.com.br/\">Lamsa </a></strong>– <strong>Serviço ao Usuário: 0800 0242 355</strong><br>Essa via municipal, com 21 km, liga a Barra da Tijuca á Zona Norte, passando por túneis, pela Av. Brasil e Linha Vermelha, terminando no Fundão.</p><p><a href=\"https://twitter.com/LinhaAmarelaRJ\"><strong>X/Twitter Linha Amarela R</strong></a><a href=\"https://twitter.com/LinhaAmarelaRJ\"><strong>J</strong></a></p><p><strong><a href=\"https://www.ccrriosp.com.br/\">CCR RIO-SP</a></strong> – Serviço ao Usuário: 0800 017 35 36<br>A CCR RioSP é responsável pela administração e operação de 626 quilômetros das rodovias BR-116 (via Dutra), entre as cidades de São Paulo e Seropédica (km 214,7) – entroncamento com a BR-465 -, e BR-101 (Rio-Santos), entre Ubatuba (SP) e a capital fluminense, Rio de Janeiro</p><p>Administra os 402km da <strong>Rodovia Pres. Dutra (BR-116)</strong>,  entre o Rio de Janeiro e São Paulo.</p><p><strong><a href=\"http://www.ecoponte.com.br/\">Ponte Rio–Niterói</a> – Serviço ao Usuário: 0800 777 6684</strong><br>Administra a Ponte Presidente Costa e Silva, mais conhecida como Ponte Rio-Niterói,  uma das maiores pontes do mundo com  13 quilômetros de extensão e até 70 metros de altura no trecho do Vão Central. É também a continuação da <strong>BR-101</strong>.</p><p><strong><a href=\"http://www.rodoviadoaco.com.br/\">Rodovia do Aço</a></strong> –  <strong>Serviço ao Usuário: 0800 2853 393</strong><br><strong>BR-393/RJ </strong><br>Rodovia Lúcio Meira, do km 101+900 (Divisa MG/RJ) ao Entroncamento com a<strong> BR-116</strong> (Via Dutra) – km 258 (Volta Redonda) – extensão de 200,4 quilômetros .</p><p><strong><a href=\"http://www.rota116.com.br/\">Rota 116</a> </strong>– <strong>Serviço ao Usuário: 0800 2820 116</strong><br>Trecho da<strong> RJ-116</strong> do km 0 (Itaboraí) ao km 42,8 (Cachoeiras de Macacu) da<strong> RJ-116</strong>, incluindo 1,7 km da <strong>RJ-10</strong>4. Daí até o km 79 (Nova Friburgo) da<strong> RJ-116</strong> seguindo até o km 103,5 (Bom Jardim) e terminando no km 138,6 (Macuco) da <strong>RJ-116</strong>.</p><p><strong><a href=\"http://www.rodoviadoslagos.com.br/\">Via Lagos</a> </strong>– <strong>Serviço ao Usuário: 0800-702 0124</strong></p><p>São 58km de extensão  pela RJ 124, iniciando no entroncamento da BR 101 em Rio Bonito, passando por Araruama e terminando em São Pedro da Aldeia, na rodovia RJ 106 (Amaral Peixoto).</p><p><strong><a href=\"https://viario.com.br/\">ViaRio</a></strong> – <strong>Serviço ao Usuário: 0800 084 2746</strong></p><p>Concessionária municipal- administra 13 dos 26 quilômetros do Corredor Presidente Tancredo de Almeida Neves – Transolímpica</p>",
+          "phones": [
+            "0800 0242 355",
+            "0800 017 35 36"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "ANTT",
+          "html": "<p><strong><a href=\"http://www.antt.gov.br/\">ANTT </a>– </strong><strong>Responsável pela fiscalização das  concessões de rodovias federais.</strong> </p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – RJ – Condições das Rodovias Federais do RJ",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/rio-de-janeiro\"><strong>DNIT – RJ </strong>– <strong>Condições das Rodovias Federais do RJ</strong></a><br><a href=\"http://www.dnit.gov.br/menu/rodovias/condicoes/rj\"><br></a><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> – Serviço ao Usuário</strong><strong>: 191</strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><a href=\"https://www.prf.gov.br/portal/unidades-prf/\"><strong>http://www.prf.gov.br/portal/unidades-prf/</strong></a></p>"
+        }
+      ]
+    },
+    "RN": {
+      "path": "/info-rio-grande-do-norte/",
+      "aliases": [],
+      "source": "https://estradas.com.br/info-rio-grande-do-norte/",
+      "description": "Informações sobre as rodovias do Rio Grande do Norte, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias brasileiras",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER – Departamento de Estradas de Rodagem do R. G. Norte",
+          "html": "<p><a href=\"http://www.der.rn.gov.br/\"><strong>DER</strong> – Departamento de Estradas de Rodagem do R. G. Norte</a> </p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual 198",
+          "html": ""
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><strong><a href=\"http://www.pm.rn.gov.br/\">Polícia Militar</a></strong><br>\n<strong>Rodovias Federais:</strong></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DNIT – RN",
+          "html": "<p><strong><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/rio-grande-do-norte\">DNIT – RN </a></strong>– <strong>Condições das Rodovias</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> </strong></p><p><strong>Telefone Nacional: 191 </strong></p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><strong><a href=\"https://twitter.com/prf_rn\">www.twitter.com/PRF191RN</a></strong></p>"
+        }
+      ]
+    },
+    "RO": {
+      "path": "/informacoes-das-estradas-brasileiras/info-rondonia/",
+      "aliases": [
+        "/info-rondonia/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-rondonia/",
+      "description": "Informações sobre os órgãos responsáveis pelas rodovias federais e estaduais, polícias rodoviárias e condições das rodovias em Rondônia",
+      "intro": "Condições das rodovias em Rondônia, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER-RO — Departamento Estadual de Estradas de Rodagem e Transportes",
+          "html": "<ul><li>Site oficial: <a href=\"https://rondonia.ro.gov.br/der/\">rondonia.ro.gov.br/der</a></li><li>Facebook: <a href=\"https://www.facebook.com/der.rondonia.oficial/\">facebook.com/der.rondonia.oficial</a></li><li>Instagram: <a href=\"https://www.instagram.com/derrondonia/\">@derrondonia</a></li><li>Youtube:<a href=\"https://www.youtube.com/c/derrondonia\">@derrondonia</a></li><li>E-mail: <a href=\"mailto:derascom1@gmail.com\">derascom1@gmail.com</a></li><li>Telefone: (69) 3216-1094</li><li>Responsabilidade: Mais de 1.500 km de rodovias pavimentadas e 4.500 km de estradas primárias </li></ul><p>Link<strong> DEOSP – Obras e Serviços Público</strong> : <a href=\"http://www.rondonia.ro.gov.br/\">rondonia.ro.gov.br</a></p>",
+          "phones": [
+            "(69) 3216-1094"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Companhia Independente de Polícia de Trânsito (CIPTRAN-RO)",
+          "html": "<ul><li>Telefones: (69)3216-8860 / 3216-8886 / 3216-8864</li><li>E-mail: <a href=\"mailto:ciaptran@pm.ro.gov.br\">ciaptran@pm.ro.gov.br</a></li></ul>",
+          "phones": [
+            "(69)3216-8860"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT-RO",
+          "html": "<p>Condições das Rodovias: <a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/rondonia\">gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/rondonia</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF-RO)",
+          "html": "<ul><li>Telefone: 191</li><li>Instagram: <a href=\"https://www.instagram.com/prf_ro/\">@prf_ro</a></li><li>X/Twitter: <a href=\"https://x.com/prf_ro\">x.com/prf_ro</a></li><li>Unidades, Delegacias e Postos da PRF: <a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\">gov.br/prf/pt-br/canais-de-atendimento/unidades-prf</a></li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Militar (PM-RO)",
+          "html": "<ul><li>Site Oficial: <a href=\"https://www.pm.ro.gov.br/\">pm.ro.gov.br</a></li><li>Facebook: <a href=\"https://web.facebook.com/pmro.oficial/\">facebook.com/pmro.oficial</a></li><li>Instagram: <a href=\"https://www.instagram.com/pmro_oficial/\">@pmro_oficial</a></li><li>YouTube: <a href=\"https://www.youtube.com/channel/UCgGpy2_SbdSPUMGfMeB5IEQ\">@pmrotv</a></li></ul>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "federais",
+          "title": "NOVA CONCESSIONÁRIA: Nova 364 — BR-364/RO (Porto Velho–Vilhena)",
+          "html": "<ul><li><strong>Extensão concedida: </strong>686,7 km (Porto Velho a Vilhena) </li><li><strong>Contrato: </strong>Assinado em julho de 2025 — Grupo 4UM/Opportunity </li><li><strong>Investimento previsto: </strong>R$ 10,23 bilhões em 30 anos </li><li><strong>Operação atendimentos: </strong>Desde setembro/2025 (guincho, ambulância, inspeção 24h) </li><li><strong>Pedágio: </strong>Free flow (sem cancelas) desde 12 de janeiro de 2026 </li><li><strong>Pórticos: </strong>7 pórticos entre Candeias do Jamari e Pimenta Bueno </li><li><strong>Telefone: </strong>0800 0364 364 (24h) </li><li><strong>Site:</strong><a href=\"https://nova364.com/\"> nova364.com </a></li><li><strong>App: </strong>Nova 364 (gratuito) </li><li><strong>Pedágio eletrônico: </strong><a href=\"https://pedagioeletronico.nova364.com/inicio\">pedagioeletronico.nova364.com </a></li><li><strong>Instagram: </strong><a href=\"https://www.instagram.com/nova364ro/\">@nova364ro</a> </li><li><strong>Bases operacionais: </strong>14 bases distribuídas ao longo do trecho </li></ul>",
+          "phones": [
+            "0800 0364 364"
+          ]
+        }
+      ]
+    },
+    "RR": {
+      "path": "/informacoes-das-estradas-brasileiras/info-roraima/",
+      "aliases": [
+        "/info-roraima/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-roraima/",
+      "description": "Informações sobre os órgãos responsáveis pelas rodovias federais e estaduais, polícias rodoviárias e condições das rodovias de Roraima",
+      "intro": "Condições das rodovias em Roraima, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Secretaria de Infraestrutura (Seinfra-RR)",
+          "html": ""
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<ul><li>Link <strong>Seinfra-RR</strong>: <a href=\"https://seinf.rr.gov.br/\">seinf.rr.gov.br</a></li><li>Telefone: (95) 2121-9475</li><li>Endereço: Av. Getúlio Vargas, 3941, Canarinho – Boa Vista/RR </li></ul>",
+          "phones": [
+            "(95) 2121-9475"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar de Roraima (PMRR)",
+          "html": "<ul><li>Site oficial (<strong>PMRR</strong>): <a href=\"http://www.pm.rr.gov.br/\">pm.rr.gov.br</a></li><li>Facebook: <a href=\"https://www.facebook.com/pmrroficial/\">facebook.com/pmrroficial</a></li><li>Instagram: <a href=\"https://www.instagram.com/pmrroficial/\">@pmrroficial</a></li></ul>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – RR",
+          "html": "<ul><li>Condições das rodovias DNIT-RR: <a href=\"https://gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/roraima\">gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/roraima</a></li></ul>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal (PRF-RR",
+          "html": "<ul><li>Telefone Nacional: 191</li><li>Unidades, Delegacias e Postos da PRF: <a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf/roraima\">Unidades, Delegacias e Postos da PRF</a></li><li>X/Twitter: <a href=\"https://x.com/PRF191RORAIMA\">@PRF191RORAIMA</a></li></ul><p><strong>INFO: </strong>Roraima não possui rodovias federais concedidas. A BR-174 (Manaus–Boa Vista–fronteira Venezuela) permanece sob gestão do DNIT/RR. </p>"
+        }
+      ]
+    },
+    "RS": {
+      "path": "/informacoes-das-estradas-brasileiras/info-rio-grande-do-sul/",
+      "aliases": [
+        "/info-rio-grande-do-sul/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-rio-grande-do-sul/",
+      "description": "Condições das rodovias do Rio Grande do Sul, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<h4>Informações sobre as rodovias do Rio Grande do Sul</h4>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<p><a href=\"https://www.daer.rs.gov.br/inicial\"><strong>DAER (Departamento Autônomo de Estradas de Rodagem do R.G. Sul</strong> </a>– Informações sobre as rodovias estaduais do Rio Grande do Sul, fornecidas pelo DAER, através de câmeras online em 18 trechos principais.</p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "AGERGS",
+          "html": "<p><a href=\"http://www.agergs.rs.gov.br/inicial\">AGERGS </a><strong>–</strong> Agência Reguladora do Rio Grande do Sul.</p><p><a href=\"https://www.csg.com.br/\">Caminhos da Serra Gaúcha (CSG)</a> é uma Sociedade de Propósito Específico (SPE), criada para atender à concessão na execução dos serviços de operação, exploração, conservação, manutenção, melhoramentos e ampliação da capacidade da infraestrutura de transportes das rodovias integrantes do sistema rodoviário, pelo prazo de 30 anos, a partir de 1º de fevereiro de 2023.</p><p>O sistema rodoviário tem extensão total de 271,54 quilômetros, e é composto pelos seguintes trechos das rodovias:</p><ul><li><strong>ERS-122</strong> (km 0 ao 168+650);</li><li><strong>ERS-446</strong> (km 0 ao 14+840);</li><li><strong>RSC-287</strong> (km 0 ao 21+490);</li><li><strong>RSC-453</strong> (101+430 ao 121+410);</li><li><strong>BRS-470</strong> (km 220+50 ao 233+500);</li><li><strong>ERS-240</strong> (km 0 ao 33+580).</li></ul><p><strong><a href=\"http://www.crbm.bm.rs.gov.br/\">Brigada Militar – Comando Rodoviário </a></strong>– <strong>Serviço ao Usuário: 198</strong></p><p><a href=\"https://twitter.com/crbm198rs\"><strong><em>Twitter</em> do Comando Rodoviário do Rio Grande do Sul</strong></a></p><p><a href=\"https://www.facebook.com/crbm198rs/\"><strong><em>Facebook</em> do Comando Rodoviário do Rio Grande do Sul</strong></a></p><p><a href=\"https://www.instagram.com/crbm198rs/\"><strong><em>Instagram</em> do Comando Rodoviário do Rio Grande do Sul</strong></a></p><p>Informações prestadas pela Brigada Militar do Rio Grande do Sul, por meio do Comando Rodoviário.</p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "ECOSUL",
+          "html": "<p><strong><a href=\"http://www.ecosul.com.br/\">ECOSUL</a> </strong>– O Polo Rodoviário de Pelotas possui 457,3 quilômetros de extensão e é composto pelas rodovias BR 116 – entre Camaquã, Pelotas e Jaguarão, um total de 260,5 quilômetros – e BR 392 – trecho de 196, 8 quilômetros, que corta as cidades de Rio Grande, Pelotas e Santana da Boa Vista.</p><p>O trecho é administrado pela <strong>Ecosul – Empresa Concessionária de Rodovias do Sul S.A</strong>., criada em 19 de janeiro de 1998 especificamente para esse fim. O contrato, firmado junto à Agência Nacional de Transportes – ANTT, prevê a concessão do trecho por um período de 28 anos. Informações:<strong> 0800 724 1066 </strong>e Twitter:<strong><a href=\"https://twitter.com/ecosul\">https://twitter.com/ecosul</a></strong></p>",
+          "phones": [
+            "0800 724 1066"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "EGR",
+          "html": "<p><a href=\"http://www.egr.rs.gov.br/\"><strong>EGR </strong></a>(Empresa Gaúcha de Rodovias) responsável por rodovias estaduais. Informações: <strong>0800 648 3903 </strong>e <a href=\"mailto:ouvidoria@egr.rs.gov.br\">ouvidoria@egr.rs.gov.br</a> <em>Twitter:</em> <strong><a href=\"https://twitter.com/egr_rs\">https://twitter.com/egr_rs</a></strong></p><p>A EGR assumiu as concessões de rodovias que estavam sob responsabilidade das concessionárias: Univias (Metrovias, Sulvias e Convias), Santa Cruz Rodovias. Os trechos de rodovias federais foram entregues ao DNIT que não está cobrando pedágio.</p><p>As rodovias estaduais dos trechos das concessionárias cujos contratos expiraram estão sob responsabilidade da EGR, com cobrança de pedágio nos polos. O mesmo telefone <strong>0800 648 3903</strong> serve para todos os polos administrados pela EGR, inclusive nas praças anteriormente de responsabilidade do DAER.</p><p><strong>Rota de Santa Maria – RS-287 </strong></p><p>A Concessionária <a href=\"https://www.rotadesantamaria.com.br/\"><strong>Rota de Santa Maria</strong></a>, integrada 100% pela empresa Sacyr, é responsável pelos serviços de operação, exploração, conservação, manutenção, melhoramentos e ampliação da infraestrutura de transportes da rodovia RSC-287, entre Tabaí e Santa Maria, totalizando 204,51 quilômetros de extensão. Informações: <strong>0800 100 0287</strong>.</p><p><em><a href=\"https://www.facebook.com/rotadesantamaria\"><strong>Facebook</strong></a></em> da Rota de Santa Maria</p><p><em><a href=\"https://twitter.com/rotadesm\"><strong>Twitter</strong></a></em> da Rota de Santa Maria</p>",
+          "phones": [
+            "0800 648 3903",
+            "0800 100 0287"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/rio-grande-do-sul\"><strong>DNIT</strong>–</a> Condições das rodovias</p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf/rio-grande-do-sul\">Polícia Rodoviária Federal</a></strong>– <strong>Serviço ao Usuário: 191</strong><strong> </strong></p><p><strong><a href=\"http://www.ccrviasul.com.br/\">CCR ViaSul</a></strong> – administra 473,4 quilômetros de rodovias no Rio Grande do Sul, conectando pontos de maior relevância econômica no Estado. Passando por 36 cidades, os trechos que estão sob a responsabilidade da concessionária são:</p><ul><li>BR-101: 87,9 quilômetros entre Torres e Osório</li><li>BR-290 <em>(Freeway):</em> 98,1 quilômetros entre Osório e Porto Alegre</li><li>BR-386: 265,8 quilômetros entre Carazinho e Canoas e Carazinho</li><li>BR-448: 21,6 quilômetros entre Sapucaia do Sul e Porto Alegre</li></ul><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos da PRF</strong></a></p><p><a href=\"https://twitter.com/prf_rs\"><strong><em>Twitter</em> da Polícia Rodoviária Federal do Rio Grande do Sul</strong></a><strong></strong><strong> </strong></p>"
+        }
+      ]
+    },
+    "SC": {
+      "path": "/informacoes-das-estradas-brasileiras/informacoes-das-estradas-de-santa-catarina/",
+      "aliases": [
+        "/info-santa-catarina/",
+        "/informacoes-das-estradas-de-santa-catarina/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/informacoes-das-estradas-de-santa-catarina/",
+      "description": "Informações sobre as rodovias de Santa Catarina e os órgãos responsáveis pelas estradas e fiscalização das mesmas",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<h4>Informações sobre as rodovias de Santa Catarina</h4>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<p><strong>Rodovias Estaduais:<br>\n</strong><br>\n<a href=\"https://www.sie.sc.gov.br/home#asie\"><strong>Secretaria Estadual de Infraestrutura </strong></a>– Informações sobre rodovias estaduais de Santa Catarina, multas e transporte intermunicipal</p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar Rodoviária (PMRv-SC)",
+          "html": "<p><a href=\"http://www.pmrv.sc.gov.br/\"><strong>Polícia Militar Rodoviária (PMRv-SC)</strong></a> – <strong>Serviço ao Usuário: 198</strong></p><p><a href=\"https://twitter.com/pmscrodoviaria\">Twitter da PMRv-SC</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – Departamento Nacional de Infraestrutura de Transportes",
+          "html": "<p><strong><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/santa-catarina\">DNIT – Departamento Nacional de Infraestrutura de Transportes </a></strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><a href=\"http://www.prf.gov.br/\"><strong>Polícia Rodoviária Federal</strong></a> – <strong>Serviço ao Usuário: 191</strong><br>\n</p><p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\"><strong>Unidades, Delegacias e Postos</strong></a></p><p><a href=\"https://twitter.com/prf191sc\"><strong>www.twitter.com/prf191sc</strong></a></p><p><strong>Mapa com as condições das Rodovias Federais (DNIT) </strong>– (<a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/santa-catarina\">Veja aqui)</a></p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Autopista Planalto Sul",
+          "html": "<p><a href=\"https://www.arteris.com.br/nossas-rodovias/planalto-sul/apresentacao/\"><strong>Autopista Planalto Sul</strong></a><strong> </strong>– <strong>Serviço ao Usuário: 0800 6420 116 </strong></p><p><a href=\"https://x.com/Arteris_APS\"><em>Twitter</em> da Planalto Sul</a></p><p><a href=\"https://www.instagram.com/arterisbr/\"><em>Instagram</em> da Litoral Sul</a></p><p>A Autopista Planalto Sul,  é a responsável, desde 2008, pelos 412,7 quilômetros da rodovia BR-116, fazendo a ligação de Curitiba à divisa dos estados de Santa Catarina e Rio Grande do Sul.</p>",
+          "phones": [
+            "0800 6420 116"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Autopista Litoral Sul",
+          "html": "<p><a href=\"http://www.autopistalitoralsul.com.br/\"><strong>Autopista Litoral Sul</strong></a> – <strong>Serviço ao Usuário: 0800 725 1771</strong></p><p><a href=\"https://twitter.com/Arteris_ALS\"><em>Twitter</em> da Litoral Sul</a></p><p><a href=\"https://www.instagram.com/arterisbr/\"><em>Instagram</em> da Litoral Sul</a></p><p>A Autopista Litoral Sul, é a responsável, desde 2008, pelos 335 quilômetros do trecho conhecido como Corredor do Mercosul, que compreende o Contorno Leste de Curitiba (BR-116), a BR-376 e a BR-101, fazendo a ligação da capital paranaense ao município de Palhoça, no estado de Santa Catarina.</p>",
+          "phones": [
+            "0800 725 1771"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Costeira",
+          "html": "<p><a href=\"http://www.ccrviacosteira.com.br/\"><strong>Via Costeira</strong></a> – Serviço ao Usuário: 0800 255 55 50</p><p>A concessionária é responsável pela administração e operação de 220,4 quilômetros de rodovia da parte sul da BR 101, em Santa Catarina, região de grande importância agroindustrial e turística, por contar com algumas das mais belas praias do Brasil.</p>",
+          "phones": [
+            "0800 255 55 50"
+          ]
+        }
+      ]
+    },
+    "SE": {
+      "path": "/informacoes-das-estradas-brasileiras/info-sergipe/",
+      "aliases": [
+        "/info-sergipe/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-estradas-brasileiras/info-sergipe/",
+      "description": "Informações sobre as rodovias de Sergipe, com links úteis e órgãos de segurança responsáveis pela fiscalização das estradas.",
+      "intro": "Informações sobre as estradas e rodovias de Sergipe",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER – Departamento de Estradas de Rodagem do Sergipe",
+          "html": "<p><a href=\"http://www.der.se.gov.br/\">DER – Departamento de Estradas de Rodagem do Sergipe</a> – <strong>SAU: 0800 284 9016 </strong></p>",
+          "phones": [
+            "0800 284 9016"
+          ]
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.se.gov.br/\">Polícia Militar</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/sergipe\">DNIT </a>– <strong>Infraestrutura rodoviária </strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><a href=\"http://www.prf.gov.br/\">Polícia Rodoviária Federal</a> –<strong> Tels.: (79) 2107-3900 ou 191</strong></p><p><strong><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\">Unidades das PRF</a></strong></p>",
+          "phones": [
+            "(79) 2107-3900"
+          ]
+        }
+      ]
+    },
+    "SP": {
+      "path": "/informacoes-das-rodovias-e-estradas-de-sao-paulo/",
+      "aliases": [
+        "/info-sao-paulo/"
+      ],
+      "source": "https://estradas.com.br/informacoes-das-rodovias-e-estradas-de-sao-paulo/",
+      "description": "Informações sobre as Rodovias e Estradas de São Paulo. Incluindo órgãos responsáveis, polícias rodoviárias e concessionárias.",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<h4>Rodovias de São Paulo</h4>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "Rodovias estaduais",
+          "html": "<h4><strong>Órgãos responsáveis:</strong></h4>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "ARTESP",
+          "html": "<p><strong><a href=\"http://www.artesp.sp.gov.br/\">ARTESP</a></strong> – Responsável pela fiscalização das rodovias estaduais concedidas no Estado de São Paulo</p><ul><li><a href=\"https://www.der.sp.gov.br/WebSite/Servicos/ServicosOnline/CondicaoRodovias.aspx\"><strong>Condições das rodovias paulistas ao vivo em câmeras <em>on-line</em> </strong></a></li></ul>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DER – Departamento de Estradas de Rodagem de São Paulo",
+          "html": "<p><a href=\"http://www.der.sp.gov.br/\"><strong>DER – Departamento de Estradas de Rodagem de São Paulo </strong></a>– Informações sobre as rodovias estaduais de São Paulo <strong><a href=\"http://www.der.sp.gov.br/Website/Acessos/MalhaRodoviaria/VolumeDiario.aspx\">não concedidas</a></strong>. Oferece também mapa virtual para viagens dentro do estado. Além disso, há este <em>link</em> sobre <a href=\"https://www.der.sp.gov.br/WebSite/Servicos/ServicosOnline/CondicaoRodovias.aspx\">condições das estradas paulistas</a>. </p><p>Para informações sobre as condições de tráfego nas rodovias e estradas paulistas, utilize o site do <strong><a href=\"http://www4.policiamilitar.sp.gov.br/unidades/cprv/\">Batalhão de Polícia Rodoviária</a> </strong>ou cada <em>site</em> das concessionárias de rodovias.</p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Rodoviária Estadual",
+          "html": "<ul><li><strong><a href=\"http://www4.policiamilitar.sp.gov.br/unidades/cprv/\">Polícia Rodoviária Estadual</a></strong></li></ul><ul><li><strong><a href=\"https://twitter.com/CPRV_PMESP\"><em>Twitter</em> da Polícia Militar Rodoviária (PMRv-SP)</a></strong></li></ul>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "AutoBan",
+          "html": "<p><strong><a href=\"http://www.autoban.com.br/\">AutoBan</a></strong> – Serviço ao Usuário: 0800 055 55 50<br><strong><a href=\"http://www.autoban.com.br/servicos/CamerasAoVivo.aspx\">Câmeras Ao Vivo</a> / <a href=\"http://www.autoban.com.br/mapa/Resumido.aspx\">Condições das Estradas</a></strong><br>Administrado pela AutoBAn, o Sistema Anhangüera-Bandeirantes é composto pela via Anhanguera (SP-330), Rodovia dos Bandeirantes (SP-348), Dom Gabriel Paulino Bueno Couto (SP-300) e a interligação Adalberto Panzan (SPI102/330), em um total de 316,75 quilômetros de extensão. Nos trechos da Anhanguera e Bandeirantes, a concessionária administra a totalidade da Bandeirantes (São Paulo – Cordeirópolis).</p>",
+          "phones": [
+            "0800 055 55 50"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Cart – Concessionária Auto Raposo Tavares",
+          "html": "<p><strong><a href=\"http://www.cartsp.com.br/\">Cart – Concessionária Auto Raposo Tavares</a> </strong>– Serviço ao Usuário: 0800 773 0090<br>A CART administra 444 Km de rodovias. O trecho é formado pelas rodovias João Baptista Cabral Rennó (SP-225), Orlando Quagliato (SP-327), Raposo Tavares (SP-270) e pelos acessos aos municípios. A CART fará ainda manutenção e conservação de 390 Km de vicinais. O corredor contempla 25 municípios, de Bauru a Presidente Epitácio.</p>",
+          "phones": [
+            "0800 773 0090"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Colinas",
+          "html": "<p><strong><a href=\"https://viaappia.com.br/viacolinas/\">Via Colinas</a> </strong>– Serviço ao Usuário: 0800 703 5080<br>Responsável pela administração de aproximadamente 300 quilômetros de malha concedida que abrangem as regiões de Campinas, Sorocaba, Itu, Tatuí, Jundiaí, Tietê, Piracicaba e Rio Claro.</p>",
+          "phones": [
+            "0800 703 5080"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Ecopátio",
+          "html": "<p><strong><a href=\"http://www.ecopatio.com.br/\">Ecopátio</a></strong><br>O Ecopátio oferece aos clientes infra estrutura completa para atendimento às operações logísticas de diversos segmentos de cargas com foco em ganho de produtividade. Ecopátio tornou-se o maior Terminal Intermodal de cargas do Brasil com 442,7 mil metros quadrados e tem como objetivo principal a produtividade das operações portuárias, por meio da triagem e liberação dos veículos com destino ao porto de Santos com base no credenciamento recebido pela CODESP.</p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Ecopistas",
+          "html": "<p><strong><a href=\"http://www.ecopistas.com.br/\">Ecopistas</a></strong> – Serviço ao Usuário 0800 777 0070<br>Administra as rodovias Ayrton Senna e Carvalho Pinto (SP 070) que ligam a cidade de São Paulo ao Vale do Paraíba e Litoral Norte, com acessos para as rodovias D. Pedro I, Tamoios, Dutra, Oswaldo Cruz.</p>",
+          "phones": [
+            "0800 777 0070"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Ecovias dos Imigrantes",
+          "html": "<p><strong><a href=\"http://www.ecovias.com.br/\">Ecovias dos Imigrantes</a> </strong>– Serviço ao Usuário: 0800 019 78 78<br>A Ecovias opera o Sistema Anchieta-Imigrantes (SAI), ligação entre a região metropolitana da capital do Estado de São Paulo com o Porto de Santos (o maior da América Latina), o Pólo Petroquímico de Cubatão, as indústrias do ABCD e a Baixada Santista. Com 176,8 km de extensão, o SAI é formado pela Via Anchieta, Rodovia dos Imigrantes (contando com a Pista Descendente), Padre Manoel da Nóbrega (antiga Pedro Taques), Cônego Domênico Rangoni (antiga Piaçaguera-Guarujá) e duas interligações entre a Anchieta e a Imigrantes, uma no Planalto e outra na Baixada.</p>",
+          "phones": [
+            "0800 019 78 78"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Entrevias",
+          "html": "<p><a href=\"http://www.entrevias.com.br/\"><strong>Entrevias  – </strong></a>Serviço ao Usuário: 0800 3000 333</p><p>A Entrevias Concessionária de Rodovias S.A. é responsável pela operação, manutenção e modernização do lote Rodovias do Centro-Oeste Paulista. São <strong>rodovias paulistas</strong> no eixo entre Florínea (divisa com o Paraná) e Igarapava (divisa com Minas Gerais):</p><p>SP-266 Rodovias José de Almeida e Eng. Hélder de Sá – SPA 502 + SP-294 Rodovia Cmt. João Ribeiro de Barros -SP-322 Rodovias Attílio Balbo, Armando de Salles Oliveira e Prefeito Antônio Duarte Nogueira – SPA-325 + SPA-321 + SPA-336 + SPA-343 + SPA-375+ SP-328 Rodovia Alexandre Balbo + SPA-470 + SPA-468. </p><p>Via Anhanguera (SP-330) + SPA-410 + SPA-355 +SPA-327 + SP-333 rodovias Dr. Mario Gentil, Dona Leonor Mendes de Barros, Rachid Rayes e Miguel Jubran + SPA-370 + SPA-274 + SPA-245 + SPA-409 + Rodovia Laureanous Brogna (SP-351) + SPA-135. </p><p>Rodovia Dr. Mário Gentil, do km 212+450 ao 230+520; Rodovia Dona Leonor M. Barros km 230+520 ao 270+000 e do km 295+450 ao 327+200 Rodovia Pref. Américo Pereira km 270+000 ao 295+950 Rod. Rachid Rayes km 333+500 ao 400+988 Rod. Miguel Jubran km 404+251 ao 450+990 Rod. José Almeida km 486+492 ao 490+225 Rod.Eng.Helder Sá km 490+225 ao 509+036 Rod. Comte.João R.Barros km 451+700 ao 458+000 SPA245/333:Acesso Pongaí SPA-245/333:Ac.Urú SPA370/333:Ac.Echaporã SPA409/333:Ac.Assis SPA502/266:Ac.Pedrinhas Paulista</p>",
+          "phones": [
+            "0800 3000 333"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Eixo SP",
+          "html": "<p><strong><a href=\"http://eixosp.com.br/\">Eixo SP</a> </strong>– Serviço ao usuário: 0800 17 8998</p><p>A Eixo SP é responsável pela maior concessão rodoviária do País. São mais de 1,2 mil km de malha formada por 12 rodovias paulistas que passam por municípios desde Rio Claro, na região central do Estado de São Paulo, até Panorama,no extremo oeste, na divisa com o Estado do Mato Grosso do Sul.</p><p>A concessionária administra 218 quilômetros da SP-310 e da SP-225, entre as cidades de São Carlos e Rio Claro, e de Itirapina a Bauru, trechos sob concessão há 20 anos, e 900 quilômetros de rodovias que estavam sob a gestão do DER – Departamento de Estradas de Rodagem – formados por trechos das vias SP-284; SP-293; SP-294; SP-331; SP-425; SP-261; SP-304; SP-308; SP-197 e SP-191, ligando municípios das regiões de Bauru, Marília e Presidente Prudente.</p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Intervias",
+          "html": "<p><strong><a href=\"http://www.intervias.com.br/\">Intervias</a></strong> – Serviço ao Usuário: 0800 707 1414<br>Condições das estradas:<strong><a href=\"http://www.intervias.com.br/?link=sua_rodovia.intervias\"> http://www.intervias.com.br/?link=sua_rodovia.intervias</a></strong></p><p>A Intervias administra 375,7 quilômetros de extensão compreendendo as Rodovias SP 330 (Via Anhanguera) de Cordeirópolis a Santa Rita do Passa Quatro; SP 147 (Deputado Laércio Corte) de Limeira a Piracicaba; SP 147(Engenheiro João Tosello) de Limeira a Mogi Mirim; SP 147 (Monsenhor Clodoaldo de Paiva) de Mogi Mirim a Itapira; SP 191 (Wilson Finardi) de Rio Claro a Mogi Mirim; SP 215 (Vicente Botta) de Casa Branca a Descalvado;SP 215 (Dr. Paulo Lauro) de Descalvado a São Carlos; SP 352 (Comendador Virgolino de Oliveira) de Itapira a divisa com o Estado de Minas Gerais; SPI 165/330 Contorno Gilberto Silva Telles, em Araras e SP 157/340 Anel Viário Prefeito Jamil Bacar, em Mogi Miri</p>",
+          "phones": [
+            "0800 707 1414"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Renovias",
+          "html": "<p><strong><a href=\"http://www.renovias.com.br/\">Renovias</a></strong> – Serviço ao Usuário: 0800 055 96 96</p><p>O Sistema Renovias é composto por cinco rodovias na rota entre Campinas, Sul de Minas e Circuito das Águas, numa extensão de 345,6 quilômetros. Sendo o eixo principal a SP 340 que liga Campinas até Mococa. A malha viária faz interface com 15 municípios: Campinas, Jaguariúna, Santo Antônio de Posse, Mogi Mirim, Mogi Guaçu, Estiva Gerbi, Aguaí, Casa Branca, Mococa, Espírito Santo do Pinhal, São João da Boa Vista, Águas da Prata, Vargem Grande do Sul, Itobi e São José do Rio Pardo.</p>",
+          "phones": [
+            "0800 055 96 96"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Movida Rodoanel – Trecho Oeste",
+          "html": "<p><strong><a href=\"http://www.rodoaneloeste.com.br/\">Movida Rodoanel – Trecho Oeste</a> </strong>– Serviço ao Usuário: 0800 773 66 99</p><p>A concessionária CCR RodoAnel é a empresa responsável pela administração dos 32 quilômetros do trecho oeste do Rodoanel Mário Covas, importante via que integra as Rodovias Raposo Tavares, Castello Branco, Anhangüera, Bandeirantes e Régis Bittencourt.</p>",
+          "phones": [
+            "0800 773 66 99"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "SPMar – rodoanel trechos Sul e Leste",
+          "html": "<p><strong><a href=\"https://www.spmar.com.br/web/\">SPMar – rodoanel trechos Sul e Leste</a></strong> – Serviço ao Usuário: 0800 774 88 77</p><p>SPMar é responsável pela administração dos trechos Sul e Leste do Rodoanel Mário Covas (SP-021). Trecho Sul – do km 30 ao km 86 do Rodoanel Mario Covas, liga os Trechos Leste e Oeste do Rodoanel. O Trecho Sul tem acesso pelas vias Régis Bittencourt (entroncamento com o Trecho Oeste) no km 30; Imigrantes no km 70 e Anchieta no km 75, além da Av. Papa João XXIII, em Mauá, no km 86. Trecho Leste – do km 86 ao km 130 do Rodoanel Mario Covas, liga os Trecho Sul à Rodovia Presidente Dutra. O Trecho Leste tem acesso pela via de ligação com a Av. Papa João XXIII, em Mauá, no km 86; pela Rodovia Henrique Eróles – SP066 (km 115, em Suzano); pela Rodovia Ayrton Senna – SP070 (km 124 em Itaquaquecetuba) e pela Rodovia Presidente Dutra – BR116 (km 130 em Arujá).</p>",
+          "phones": [
+            "0800 774 88 77"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Rodovias do Tietê",
+          "html": "<p><strong><a href=\"http://www.rodoviasdotiete.com.br/\">Rodovias do Tietê</a></strong> – Serviço ao Usuário : 0800 770 3322</p><p>A Concessionária Rodovias do Tietê é responsável pela gestão de 415 quilômetros de rodovias e acessos, a saber: Rodovia Jornalista Francisco Aguirre Proença (SP-101), Rodovia Dr. João José Rodrigues SP-113), Rodovia Comendador Mário Dedini (SP-308), Rodovia Marechal Rondon (SP-300), Rodovia Prof. João Hipólito Martins (SP-209) e Contorno de Piracicaba- Rodovia Ernesto Paterniani (SPI-162/308) interligando 25 municípios do interior do Estado de São Paulo.</p>",
+          "phones": [
+            "0800 770 3322"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Rota das Bandeiras",
+          "html": "<p><a href=\"http://www.rotadasbandeiras.com.br/\"><strong>Rota das Bandeiras</strong></a> – Serviço ao Usuário: 0800 770 80 70</p><p>A Rota das Bandeiras é responsável pelo Corredor Dom Pedro I, que inclui na sua extensão as cidades de Atibaia, Campinas, Jundiaí, Paulínia, Itatiba, Jacareí, Igaratá, Nazaré Paulista, Bom Jesus dos Perdões, Jarinu, Louveira, Valinhos, Cosmópolis, Artur Nogueira, Engenheiro Coelho, Conchal e Mogi Guaçu.</p>",
+          "phones": [
+            "0800 770 80 70"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "SPVias",
+          "html": "<p><strong><a href=\"http://www.spvias.com.br/\">SPVias</a></strong> – Serviço ao Usuário: 0800 703 50 30</p><p>A SPVias administra 515,68 Km de rodovias paulistas, composto pelos seguintes trechos: <br>SP 127 – rodovias Antônio Romano Schincariol / Prof. Francisco da Silva Pontes (entre Tatuí e Capão Bonito) km 105+900 ao km 213+150; Rodovia João Mellão (SP-255), entre Avaré e Itaí, do km 237+770 ao 288+190; Rodovia Francisco Alves Negrão (SP-258), Capão Bonito e Itararé, do km 222+800 ao 342+670; Rodovia Raposo Tavares (SP-270), de Araçoiaba Serra e Itapetininga), do km 115+500 ao 168+210; Rodovia Castello Branco (SP-280), de Tatuí a Esp. Sto. Turvo, do km 129+600 ao 315+034</p>",
+          "phones": [
+            "0800 703 50 30"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Tebe",
+          "html": "<p><a href=\"http://www.tebe.com.br/\"><strong>Tebe</strong></a> – Serviço ao Usuário: 0800 55 11 67</p><p>Administra as rodovias Brigadeiro Faria Lima (SP-326), entre Bebedouro e Barretos; Comendador Pedro Monteleone (SP-351), de Bebedouro a Catanduva; SP-323 – rodovias José Della Vechia e Orlando Chesini Ometto, entre Pirangi e Taquaritinga.</p>"
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Oeste",
+          "html": "<p><strong><a href=\"http://www.viaoeste.com.br/\">Via Oeste</a> </strong>– Serviço ao Usuário: 0800 701 55 55</p><p>Administra 168 quilômetros no Sistema Castello-Raposo, que inclui as rodovias Castello Branco (SP-280) – do km 13,7 (Osasco) ao km 79,38 (Itu); Raposo Tavares (SP-270) – do km 34,0 (Cotia) ao km 115,5 (Araçoiaba da Serra); Senador José Ermírio de Moraes (SP-075) – do km zero ao km 15; Dr. Celso Charuri (SP-091/270) – do km zero ao km 6,2  – (6,2 km)</p>",
+          "phones": [
+            "0800 701 55 55"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Rondon",
+          "html": "<p><strong><a href=\"http://www.viarondon.com.br/\">Via Rondon</a></strong> – Serviço ao Usuário: 0800 72 99 300</p><p>Administra 416,8 Km do Corredor Marechal Rondon Oeste, que compreende 331,13 km da Rodovia Marechal Rondon SP-30 e 85,5 km de 23 rodovias de acessos. A SP-300 corresponde ao trecho de Bauru, km 336,5, logo após o entroncamento com a rodovia SP-225, até o km 667,63, no município de Castilho/SP, divisa com Mato Grosso do Sul. O contrato prevê ainda a manutenção de 33 vicinais no total de 243,8 quilômetros.</p>",
+          "phones": [
+            "0800 72 99 300"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Tamoios",
+          "html": "<p><strong><a href=\"http://www.concessionariatamoios.com.br/\">Tamoios</a></strong> – Serviço ao Usuário: 0800 545 0000</p><p>A concessionária Tamoios assumiu a Rodovia dos Tamoios (SP-099), em abril de 2015, após vencer o processo de licitação do lote 27, do Programa de Concessões do Governo do Estado de São Paulo. Além da operação e manutenção da Rodovia dos Tamoios, estrada que interliga São José dos Campos a Caraguatatuba, a concessionária tem como meta aprimorar e modernizar o caminho para o Litoral Norte de São Paulo. E, também, operar com foco na segurança, no conforto e na eficiência da rodovia. A obra de duplicação tem, cerca de, 22 quilômetros que corta a Serra do Mar. A concessionária Tamoios é integrante da Queiroz Galvão.</p>",
+          "phones": [
+            "0800 545 0000"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Via Paulista",
+          "html": "<p><strong><a href=\"https://www.arteris.com.br/nossas-rodovias/viapaulista/apresentacao/\">Via Paulista</a></strong> – Serviço ao Usuário: 0800 001 1255</p><p>A ViaPaulista administra, desde 2017, de cerca de 285 quilômetros de rodovias do lote Rodovias dos Calçados. A concessionária ViaPaulista é responsável pela administração e operação das rodovias SP-255 (Antônio Machado Sant’Anna, de Ribeirão Preto a Araraquara; Comandante João Ribeiro de Barros, de Araraquara a Jaú; Otávio Pacheco de Almeida Prado, de Jaú a Barra Bonita; Dep. João Lázaro de Almeida Prado, de Igaraçu do Tietê a São Manuel; João Mellão, de São Manuel a Botucatu; Eduardo Saigh, de Itaí a Taquarituba; e Jurandir Siciliano, de Coronel Macedo a Itaporanga) e SP-281 (Paulo Coluço, trecho de Riversul).</p><p><a href=\"https://x.com/arteris_oficial\"><em>Twitter</em> da ViaPaulista</a></p><p><a href=\"https://www.instagram.com/arterisbr/\"><em>Instagram</em> da ViaPaulista</a></p><p><a href=\"https://www.facebook.com/ArterisOficial/\"><em>Facebook</em> da Via Paulista</a></p><figure><img src=\"/images/guia-rodovias/sp-270.webp\" alt=\"Informações das Estradas de São Paulo\" width=\"1200\" height=\"652\" loading=\"lazy\" decoding=\"async\"><figcaption>SAU – Usuários das rodovias paulistas têm à disposição o Serviço de Ajuda ao Usuário, que incluem atendimento 24h de guincho, socorro médico. Para acionar, basta usar um dos call boxes espalhados a cada km das vias. Na foto, a Castello Branco (SP-280).</figcaption></figure>",
+          "phones": [
+            "0800 001 1255"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "concessionarias",
+          "title": "Ecovias Noroeste Paulista",
+          "html": "<p><a href=\"https://www.ecoviasnoroestepaulista.com.br/\">Ecovias Noroeste Paulista</a> – 0800 326 3663 </p><p>A concessionária <a href=\"https://www.ecoviasnoroestepaulista.com.br/\">Ecovias Noroeste Paulista</a> é responsável por cerca de 600 quilômetros de rodovias no Noroeste paulista (SP-310, SP-323, SP-326, SP-333 e SP-351). É pioneira no estado de São Paulo com pedágio eletrônico, no sistema <em>free flow, </em>em Itápolis e Jaboticabal e usa pesagem em movimento (HS-WIM) para maior fluidez.</p><p><a href=\"https://www.facebook.com/grupoecorodovias\"><em>Facebook</em> da Ecovias Noroeste Paulista</a></p><p><a href=\"https://www.instagram.com/ecoviasnoroeste/?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw%3D%3D#\"><em>Instagram</em> da Ecovias Noroeste Paulista</a></p>",
+          "phones": [
+            "0800 326 3663"
+          ]
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – SP",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/sao-paulo\"><strong>DNIT – SP </strong></a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "ANTT",
+          "html": "<p><strong><a href=\"http://www.antt.gov.br/\">ANTT</a> –</strong> Responsável pela fiscalização das  concessões de rodovias federais.</p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "Polícia Rodoviária Federal",
+          "html": "<p><strong><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf\">Polícia Rodoviária Federal</a></strong> – Informações: 191 e (11) 6954-4555 / 6954-2049 / 6954-1814 (Plantão)</p>",
+          "phones": [
+            "(11) 6954-4555"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "federais",
+          "title": "Movida RIO-SP",
+          "html": "<p><strong><a href=\"https://www.ccrriosp.com.br/\">Movida RIO-SP</a></strong> – Serviço ao Usuário: 0800 017 35 36</p><p>A CCR RioSP é responsável pela administração e operação de 626 quilômetros das rodovias BR-116 (via Dutra), entre as cidades de São Paulo e Seropédica (km 214,7) – entroncamento com a BR-465 -, e BR-101 (Rio-Santos), entre Ubatuba (SP) e a capital fluminense, Rio de Janeiro</p>",
+          "phones": [
+            "0800 017 35 36"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "federais",
+          "title": "Movida Minas_SP",
+          "html": "<p><a href=\"https://rodovias.motiva.com.br/minas-sp/\"><strong>Movida Minas_SP</strong></a> – Serviço ao Usuário: 0800 283 0381</p><p>A Motiva Minas_SP passou a administrar a Rodovia Fernão Dias (BR-381), entre São Paulo (SP) e Belo Horizonte (MG) em substituição à Autopista Fernão Dias.</p><p>O novo contrato otimizado, com prazo previsto de 15 anos, prevê investimentos de aproximadamente R$ 9,4 bilhões em obras de ampliação da capacidade, recuperação estrutural do pavimento e melhorias na segurança viária.</p>",
+          "phones": [
+            "0800 283 0381"
+          ]
+        },
+        {
+          "group": "concessionarias",
+          "area": "federais",
+          "title": "Autopista Régis Bittencourt",
+          "html": "<p><a href=\"http://www.autopistaregis.com.br/\"><strong>Autopista Régis Bittencourt</strong> </a>– Serviço ao Usuário:  0800 70 90 116<br>Condições das estradas:<a href=\"http://www.autopistaregis.com.br/?link=sua_rodovia.regis\"> <strong>http://www.autopistaregis.com.br/link=sua_rodovia.regis</strong></a><br>Autopista Régis Bittencourt é  responsável pelos 401,6 quilômetros da rodovia Régis Bittencourt (BR-116), que liga as cidades de São Paulo (SP) e Curitiba (PR).</p><p><strong><a href=\"http://www.triunfotransbrasiliana.com.br/\">Triunfo Transbrasiliana</a> </strong>– Serviço ao Usuário: 0800 72 30 153</p><p>Responsável pelo  trecho paulista da BR-153, desde janeiro de 2015. A Triunfo Transbrasiliana administra o trecho de 321,6 quilômetros de extensão da Transbrasiliana em São Paulo. Iniciando no município de Icém, entre os estados de Minas Gerais e São Paulo, e terminando na cidade de Ourinhos, divisa entre os estados de São Paulo e Paraná, a rodovia passa por 22 municípios.</p><p><a href=\"https://x.com/br153sp\">Twitter da Triunfo Transbrasiliana</a></p><p><a href=\"https://www.instagram.com/triunfotransbrasiliana/\">Instagram da Triunfo Transbrasiliana</a></p><h4>Encontre mais rodovias por estado:</h4><h4><a href=\"/informacoes-das-estradas-brasileiras/\">https://estradas.com.br/informacoes-das-estradas-brasileiras/</a></h4>",
+          "phones": [
+            "0800 70 90 116",
+            "0800 72 30 153"
+          ]
+        }
+      ]
+    },
+    "TO": {
+      "path": "/info-tocantins/",
+      "aliases": [],
+      "source": "https://estradas.com.br/info-tocantins/",
+      "description": "Condições das rodovias do Tocantins, com links para as fontes mais importantes de informações selecionadas pelo Estradas.com.br",
+      "intro": "Informações sobre as estradas e rodovias de Tocantins",
+      "cards": [
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "DERTINS – Departamento de Estradas de Rodagem do Estado do Tocantins",
+          "html": "<p><a href=\"http://www.dertins.to.gov.br/\">DERTINS – Departamento de Estradas de Rodagem do Estado do Tocantins</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "estaduais",
+          "title": "SEINF – Secretaria da Infra-Estrutura",
+          "html": "<p><a href=\"http://www.seinf.to.gov.br/\">SEINF – Secretaria da Infra-Estrutura</a></p>"
+        },
+        {
+          "group": "policia",
+          "area": "estaduais",
+          "title": "Polícia Militar",
+          "html": "<p><a href=\"http://www.pm.to.gov.br/\">Polícia Militar</a></p>"
+        },
+        {
+          "group": "orgaos",
+          "area": "federais",
+          "title": "DNIT – TO",
+          "html": "<p><a href=\"https://www.gov.br/dnit/pt-br/rodovias/mapa-de-gerenciamento/tocantins\"><strong>DNIT – TO</strong> –</a> <strong>Condições das Estradas</strong></p>"
+        },
+        {
+          "group": "policia",
+          "area": "federais",
+          "title": "PRF",
+          "html": "<p><a href=\"https://www.gov.br/prf/pt-br/canais-de-atendimento/unidades-prf/tocantins\"><strong>PRF </strong></a>– <strong>Tels.: (63) 32157991 ou 191</strong></p>",
+          "phones": [
+            "(63) 32157991"
+          ]
+        }
+      ]
+    }
+  }
+}

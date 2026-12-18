@@ -1,0 +1,137 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import Icon from '../Icon.astro';
+import PublicationGrid from './PublicationGrid.astro';
+import {
+  archivePublications,
+  askExpertArchivePath,
+  checklistItems,
+  relatedPublications,
+  transportComparisons,
+  transportGuideSource,
+} from '../../lib/ask-expert-data';
+import { checklistProgress } from '../../lib/ask-expert';
+import '../../styles/ask-expert.css';
+
+const title = 'Transporte de veículos exige profissionalismo e foco na segurança';
+const description = 'Entenda quando usar cegonhas, pranchinhas e pranchões e o que conferir antes de contratar uma transportadora.';
+const initialChecklist = checklistProgress(0, checklistItems.length);
+---
+<PortalLayout
+  title={`${title} | Pergunte a Quem Entende`}
+  description={description}
+  canonical={transportGuideSource}
+  environmentLabel="Pergunte a Quem Entende"
+>
+  <article class="ask-page wrap" aria-labelledby="ask-guide-title">
+    <nav class="breadcrumbs ask-breadcrumbs" aria-label="Você está em">
+      <a href="/">Início</a><span aria-hidden="true">›</span>
+      <a href={askExpertArchivePath}>Pergunte a Quem Entende</a><span aria-hidden="true">›</span>
+      <span aria-current="page">Transporte de veículos</span>
+    </nav>
+
+    <header class="ask-hero">
+      <div class="ask-hero-copy">
+        <p class="ask-kicker"><Icon name="road" /> Pergunte a Quem Entende</p>
+        <h1 id="ask-guide-title">{title}</h1>
+        <p>{description}</p>
+        <div class="ask-actions">
+          <a class="button yellow" href="#como-contratar">O que conferir na contratação</a>
+          <a class="button ask-outline" href="#equipamentos">Comparar equipamentos <Icon name="chevron" /></a>
+        </div>
+      </div>
+      <figure class="ask-cover">
+        <img
+          src="/images/pergunte-a-quem-entende/transporte-pranchao-640.webp"
+          srcset="/images/pergunte-a-quem-entende/transporte-pranchao-640.webp 640w, /images/pergunte-a-quem-entende/transporte-pranchao.webp 1100w"
+          sizes="(max-width: 780px) calc(100vw - 4rem), 480px"
+          width="1100"
+          height="646"
+          alt="Caminhões embarcados sobre uma plataforma rodoviária laranja."
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>Transporte de veículos pesados <span>Foto: Divulgação</span></figcaption>
+      </figure>
+    </header>
+
+    <section id="equipamentos" class="ask-section" aria-labelledby="ask-equipment-title">
+      <div class="ask-section-heading">
+        <h2 id="ask-equipment-title">Qual equipamento atende a cada carga?</h2>
+      </div>
+      <div class="ask-equipment">
+        {transportComparisons.map(item => (
+          <article class="ask-equipment-card">
+            <span class="ask-card-icon"><Icon name={item.icon} /></span>
+            <h3>{item.label}</h3>
+            <p class="ask-equipment-use">{item.use}</p>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ask-section ask-operation" aria-labelledby="ask-operation-title">
+      <div class="ask-panel">
+        <h2 id="ask-operation-title">A segurança começa antes da viagem</h2>
+        <p>Para o <a href="https://sinaceg.org/">Sindicato Nacional dos Cegonheiros (Sinaceg)</a>, a operação depende de manutenção dos equipamentos, pessoal capacitado e conferência da carga. O cuidado protege a equipe e ajuda a entregar o veículo nas condições em que foi embarcado.</p>
+        <ul class="ask-operation-list">
+          <li><Icon name="road" /><span><strong>No embarque.</strong> Prepare o carregamento e confira a amarração dos veículos.</span></li>
+          <li><Icon name="shield" /><span><strong>Na operação.</strong> Use equipamentos revisados e dispositivos homologados, com motoristas treinados.</span></li>
+          <li><Icon name="copy" /><span><strong>Antes da saída.</strong> Confira a documentação da carga e as condições do seguro.</span></li>
+        </ul>
+      </div>
+      <aside class="ask-operation-note">
+        <h3>Uma viagem, vários veículos</h3>
+        <p>Ao embarcar quatro caminhões em um único conjunto, até três deles deixam de circular separadamente. O Sinaceg aponta que reunir a carga pode reduzir o tráfego de pesados e as emissões, além de preservar as condições dos veículos transportados.</p>
+      </aside>
+    </section>
+
+    <section id="como-contratar" class="ask-section ask-checklist ask-panel" data-ask-checklist aria-labelledby="ask-contract-title">
+      <div class="ask-section-heading">
+        <div>
+          <h2 id="ask-contract-title">O que conferir antes de contratar</h2>
+          <p>Use a lista para registrar o que você já verificou com a transportadora.</p>
+        </div>
+        <div class="ask-check-progress">
+          <p class="ask-check-status" role="status">{initialChecklist.label}</p>
+          <progress max={checklistItems.length} value={initialChecklist.count} aria-label="Itens conferidos na contratação"></progress>
+        </div>
+      </div>
+      <ul class="ask-checklist-items">
+        {checklistItems.map(item => (
+          <li>
+            <input type="checkbox" id={`ask-${item.id}`} disabled />
+            <label for={`ask-${item.id}`}><strong>{item.title}</strong><span>{item.description}</span></label>
+          </li>
+        ))}
+      </ul>
+      <noscript><p>Ative o JavaScript para marcar os itens.</p></noscript>
+    </section>
+
+    <section id="materias" class="ask-section" aria-labelledby="ask-related-title">
+      <div class="ask-section-heading"><h2 id="ask-related-title">Mais sobre transporte e rodovias</h2></div>
+      <PublicationGrid publications={archivePublications.slice(0, 3)} />
+      <div class="ask-panel ask-see-also">
+        <h3>Veja também</h3>
+        <ul>
+          {relatedPublications.map(publication => (
+            <li><a href={publication.url}>{publication.title} <Icon name="arrow" /></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="ask-section ask-archive-cta" aria-labelledby="ask-cta-title">
+      <div>
+        <h2 id="ask-cta-title">Pergunte a Quem Entende</h2>
+        <p>Explore as matérias da série sobre transporte e segurança nas rodovias.</p>
+      </div>
+      <a class="button yellow" href={askExpertArchivePath}>Ver todas as matérias <Icon name="arrow" /></a>
+    </section>
+    <p class="ask-source"><a href={transportGuideSource}>Consultar a publicação original</a></p>
+  </article>
+</PortalLayout>
+<script>
+  import '../../scripts/ask-expert';
+</script>

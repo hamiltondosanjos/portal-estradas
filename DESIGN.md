@@ -13,12 +13,12 @@ colors:
   white: "#ffffff"
 typography:
   body:
-    fontFamily: "Inter, Arial, Helvetica, sans-serif"
-    lineHeight: 1.5
+    fontFamily: "'IBM Plex Sans', Arial, Helvetica, sans-serif"
+    lineHeight: 1.55
   heading:
-    fontFamily: "Inter, Arial, Helvetica, sans-serif"
+    fontFamily: "'Plus Jakarta Sans', 'IBM Plex Sans', Arial, Helvetica, sans-serif"
     fontWeight: 800
-    lineHeight: 1.25
+    lineHeight: 1.22
     letterSpacing: "-.025em"
 rounded:
   card: ".75rem"
@@ -43,9 +43,12 @@ Títulos sobre fotos usam branco sobre gradiente azul escuro para legibilidade.
 
 ## Typography
 
-Inter quando instalada, com Arial/Helvetica como alternativas locais. Sem
-requisições de fonte externa. Títulos de destaque e matéria usam peso 800;
-corpo de matéria (1.0625rem, 1.85) passa a 1rem/1.8 no celular.
+`Plus Jakarta Sans` (pesos 600, 700, 800) para títulos, manchetes, navegação e
+ações, combinada com `IBM Plex Sans` (pesos 400, 500, 600, 700) para corpo e
+interface, empacotadas localmente via `@fontsource` (zero requisições de fonte
+externa). Títulos usam `text-wrap: balance`; datas, rankings, contadores e
+referências numéricas usam `font-variant-numeric: tabular-nums`. Corpo de matéria
+(1.0625rem, 1.82) passa a 1rem/1.8 no celular.
 
 ## Layout
 
@@ -134,3 +137,51 @@ destaque dividido e artigos em três colunas, duas até 960px e uma até 600px.
 Fotos substituem placeholders no hero e nos cinco perfis sugeridos. Estilos do
 anexo isolados sob `.profile-page`, com correções de foco, controles de 44px,
 estados vazios e diálogos nativos. Cabeçalho e rodapé compartilhados preservados.
+
+Atualização de 15/12/2026 — Refinamento tipográfico e visual (UI/UX Pro Max):
+preservando integralmente a paleta azul/amarelo e o CSS isolado das páginas
+especiais, o portal passou a usar `@fontsource/plus-jakarta-sans` (títulos/UI) e
+`@fontsource/ibm-plex-sans` (corpo/números tabulares) 100% locais. Aplicados
+ajustes de escala legível (subindo metadados/resumos de 10–12px para 12–14px),
+profundidade sutil no cabeçalho/mosaico, micro-interações padronizadas (180ms com
+`prefers-reduced-motion`), hover discreto nos cartões do feed, filetes editoriais
+em citações/Voz da Estrada/Informações da matéria e ocultação da barra de rolagem
+nativa na faixa "Na sua rota" no celular. Na sequência, todas as 11 folhas de
+estilo isoladas (`about`, `ask-expert`, `campaign-detail`, `campaigns`,
+`collaborator-profile`, `collaborators`, `contact`, `highway-guide`, `studies`,
+`tolls` e `victims-day`) foram alinhadas ao mesmo padrão, removendo sobrescritas
+de `system-ui`.
+
+## Padrão obrigatório para novas páginas
+
+Toda nova página criada em `estradas-astro/src/pages/` **deve** nascer seguindo
+este contrato (sem precisar retrabalho depois):
+
+1. **Layout compartilhado:** envolver a página em `PortalLayout.astro` (que já
+   carrega `portal.css` e as fontes locais `@fontsource/plus-jakarta-sans` e
+   `@fontsource/ibm-plex-sans`).
+2. **CSS isolado herdando os tokens globais:** criar um arquivo dedicado em
+   `src/styles/<nome>.css` com prefixo único nas classes, **sem** sobrescrever
+   `font-family` com `system-ui`, `Inter` ou `Arial`:
+   - Corpo e textos corridos herdam `var(--font-body)` automaticamente.
+   - Títulos (`h1`, `h2`, `h3`) herdam `var(--font-heading)` e `text-wrap: balance`.
+   - Botões, abas, filtros, kickers, selos/badges e cabeçalhos de tabela devem
+     declarar `font-family: var(--font-heading)`.
+   - KPIs, tabelas, contadores, datas, valores de pedágio e telefones devem usar
+     `font-variant-numeric: tabular-nums`.
+   - Evitar textos importantes abaixo de `0.75rem` (12px).
+3. **Micro-interações e superfícies:**
+   - Escala de 3 tempos de `portal.css` (sem usar um único tempo para tudo):
+     - `var(--dur-fast)` (`150ms`) para clique (`:active:not(:disabled) { transform: scale(.985) }`).
+     - `var(--dur)` (`240ms` + `var(--ease)`) para transições suaves de cor, fundo, borda e sombra em botões, links, pílulas, abas e `<summary>` (já herdado globalmente via `:where(a, button, summary)`).
+     - `var(--dur-media)` (`550ms` + `var(--ease-media)`) para zoom suave (`scale(1.04)`) em imagens de capa/cards no hover (animando apenas `transform` na GPU).
+   - Cards interativos usam no hover `border-color: #b8c9e8; box-shadow: var(--shadow-card-hover); transform: translateY(-2px);`.
+   - Sob `@media (prefers-reduced-motion: reduce)`, zerar movimentos espaciais e zoom (`transform: none`), preservando as transições suaves de cor/fundo/borda.
+   - Filetes superiores em containers arredondados usam
+     `box-shadow: inset 0 4px 0 0 var(--blue)` + `overflow: hidden` (evita ganchos
+     nos cantos arredondados).
+   - Banners azuis de destaque usam
+     `background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%)`.
+4. **Acessibilidade e escopo:** manter `noindex, nofollow`, alvos clicáveis de
+   no mínimo `44×44px`, foco visível (`:focus-visible`), `textContent` para dados
+   de usuário e verificação sem overflow horizontal em `320 / 768 / 1024 / 1440 px`.

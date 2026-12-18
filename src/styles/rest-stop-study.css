@@ -1,0 +1,328 @@
+.stop-study {
+  max-width: 1160px;
+  padding-block: .375rem 4rem;
+}
+
+.stop-study .stop-study-breadcrumbs {
+  margin-bottom: .375rem;
+}
+
+.stop-study-breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.stop-study-hero,
+.stop-study-download {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+  color: var(--white);
+  border-radius: 1rem;
+}
+
+.stop-study-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.25rem, 4.3vw, 3.5rem);
+  box-shadow: inset 0 4px 0 var(--yellow);
+  overflow: hidden;
+}
+
+.stop-study-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  color: var(--yellow);
+  font: 800 .75rem/1.5 var(--font-heading);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-study-kicker time {
+  border-inline-start: 1px solid rgb(255 204 0 / .55);
+  padding-inline-start: .5rem;
+}
+
+.stop-study-intro h1 {
+  font-size: clamp(1.9rem, 3.7vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.stop-study-intro > p:not(.stop-study-kicker) {
+  max-width: 52ch;
+  color: var(--blue-soft);
+  font-size: clamp(1rem, 1.55vw, 1.125rem);
+  margin-bottom: 1.5rem;
+}
+
+.stop-study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+}
+
+.stop-study :is(.stop-study-hero, .stop-study-download) a:focus-visible {
+  outline-color: var(--yellow);
+}
+
+.stop-study .stop-study-outline {
+  color: var(--white);
+  border-color: rgb(255 255 255 / .55);
+  background: transparent;
+}
+
+.stop-study .stop-study-outline:hover {
+  background: rgb(255 255 255 / .13);
+  border-color: var(--white);
+}
+
+.stop-study-photo {
+  padding: .5rem;
+  background: var(--white);
+  color: var(--blue-dark);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 32px rgb(0 16 52 / .3);
+}
+
+.stop-study-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: .45rem;
+}
+
+.stop-study-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .75rem;
+  padding: .625rem .375rem .25rem;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.stop-study-photo figcaption span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.stop-study-section {
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.stop-study-section h2 {
+  margin-bottom: .5rem;
+  color: var(--blue);
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+}
+
+.stop-study-context,
+.stop-study-panel p,
+.stop-study-estimate p:last-child {
+  color: var(--muted);
+}
+
+.stop-study-figures,
+.stop-study-findings,
+.stop-study-method {
+  display: grid;
+  gap: 1rem;
+}
+
+.stop-study-figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1rem 0 0;
+}
+
+.stop-study-stat,
+.stop-study-panel,
+.stop-study-estimate {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.125rem, 2.7vw, 1.875rem);
+}
+
+.stop-study-stat {
+  box-shadow: inset 0 4px 0 var(--blue);
+  overflow: hidden;
+}
+
+.stop-study-stat dt {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font: 700 .875rem/1.4 var(--font-heading);
+  color: var(--blue);
+}
+
+.stop-study-stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.125rem;
+  height: 2.125rem;
+  border-radius: .5rem;
+  background: var(--blue-soft);
+}
+
+.stop-study-stat dd {
+  margin-inline-start: 0;
+}
+
+.stop-study-value,
+.stop-study-estimate-number {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-dark);
+}
+
+.stop-study-value {
+  margin-block: .625rem .25rem;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stop-study-stat-detail {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.stop-study-method {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+
+.stop-study-panel h3 {
+  margin-bottom: .25rem;
+  color: var(--blue-dark);
+  font-size: 1.05rem;
+}
+
+.stop-study-panel p:last-child,
+.stop-study-estimate p:last-child {
+  margin-bottom: 0;
+}
+
+.stop-study-method ol {
+  margin-block: 1rem 0;
+  padding-inline-start: 1.35rem;
+}
+
+.stop-study-method li {
+  padding-inline-start: .45rem;
+}
+
+.stop-study-method li + li {
+  margin-top: 1rem;
+}
+
+.stop-study-method li::marker {
+  color: var(--blue);
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+.stop-study-estimate {
+  background: var(--blue-soft);
+  box-shadow: inset 0 4px 0 var(--yellow);
+  overflow: hidden;
+}
+
+.stop-study-estimate-number {
+  margin-block: .75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stop-study-estimate-number strong {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.stop-study-findings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.stop-study-findings h3 {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .65rem;
+}
+
+.stop-study-findings .icon {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.stop-study-conclusion p {
+  max-width: 84ch;
+}
+
+.stop-study-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.stop-study-download h2 {
+  color: var(--white);
+}
+
+.stop-study-download p {
+  color: var(--blue-soft);
+  margin: 0;
+}
+
+.stop-study-source {
+  margin: .875rem 0 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.stop-study-source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+
+@media (max-width: 850px) {
+  .stop-study-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .stop-study-photo {
+    width: min(100%, 26rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .stop-study {
+    width: calc(100% - 1.5rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .stop-study-actions .button,
+  .stop-study-download .button {
+    width: 100%;
+  }
+
+  .stop-study-figures,
+  .stop-study-findings,
+  .stop-study-method {
+    grid-template-columns: 1fr;
+  }
+}

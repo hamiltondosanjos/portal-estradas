@@ -1,0 +1,76 @@
+---
+import Icon from '../Icon.astro';
+import type { CampaignMaterial } from '../../lib/campaigns-publications';
+
+interface Props {
+  kit: CampaignMaterial;
+  campaignPath: string;
+  kitPath: string;
+  material: boolean;
+}
+const { kit, campaignPath, kitPath, material } = Astro.props;
+const variants = new Set(kit.cards.map(card => card.variant));
+const versionOptions = [
+  { value: 'all', label: 'Todas as peças' },
+  { value: 'ready', label: 'Versão pronta' },
+  { value: 'brand', label: 'Com espaço para logomarca' },
+];
+const audioFormats = ['MP3', 'WAV', 'OGG'];
+const archiveFormats = ['ZIP', 'RAR', '7Z'];
+---
+<section id="central-downloads" class="camp-downloads" aria-labelledby="camp-dl-title">
+  <div class="camp-dl-banner">
+    <div>
+      <h2 id="camp-dl-title">Central de Downloads da Campanha</h2>
+      <p>Confira as prévias e abra os arquivos originais de divulgação.</p>
+    </div>
+    <a href={material ? campaignPath : kitPath} class="camp-btn camp-btn-yellow">
+      <Icon name={material ? 'arrow' : 'copy'} />{material ? 'Voltar à campanha' : 'Ver página de materiais'}
+    </a>
+  </div>
+  <div class="camp-dl-body">
+    {material && kit.html && <div class="camp-kit-intro" set:html={kit.html} />}
+    {variants.size > 1 && (
+      <div class="camp-version-toggle" role="group" aria-label="Filtrar peças por versão" data-camp-versions hidden>
+        {versionOptions.map((option, index) => (
+          <button type="button" class="camp-ver-btn" data-camp-version={option.value} aria-pressed={index === 0 ? 'true' : 'false'} disabled>{option.label}</button>
+        ))}
+      </div>
+    )}
+    <div class="camp-formats-grid">
+      {kit.cards.map(card => (
+        <article class="camp-format-card" data-camp-format={card.variant}>
+          {card.images[0] && (
+            <a class="camp-fmt-thumb" href={card.images[0].src} data-camp-zoom={card.title} aria-label={`Ampliar: ${card.title}`}>
+              <img src={card.images[0].src} alt="" width={card.images[0].width} height={card.images[0].height} loading="lazy" decoding="async" />
+            </a>
+          )}
+          <div class="camp-fmt-info">
+            <h3>{card.title}</h3>
+            {card.files.some(file => !file.preview) && (
+              <p class="camp-fmt-specs">{[...new Set(card.files.filter(file => !file.preview).map(file => file.format))].join(' · ')}</p>
+            )}
+            {card.notes && material && <div class="camp-fmt-desc" set:html={card.notes} />}
+            <div class="camp-fmt-actions">
+              {card.images.map((preview, index) => (
+                <a class="camp-btn camp-btn-outline camp-btn-sm" href={preview.src} data-camp-zoom={card.title}
+                  aria-label={`Ampliar ${card.images.length > 1 ? `imagem ${index + 1} de ` : ''}${card.title}`}>
+                  {card.images.length > 1 ? `Ampliar imagem ${index + 1}` : 'Ampliar'}
+                </a>
+              ))}
+              {card.files.map(file => (
+                <a href={file.href} target="_blank" rel="noopener noreferrer"
+                  class:list={['camp-btn', 'camp-btn-sm', file.preview ? 'camp-btn-outline' : 'camp-btn-primary']}
+                  aria-label={`Abrir ${file.name} em nova aba`} title={file.name}>
+                  {audioFormats.includes(file.format) ? `Ouvir ${file.format}`
+                    : archiveFormats.includes(file.format) ? `Baixar ${file.format}`
+                    : file.preview ? `Imagem original (${file.format})` : `Abrir ${file.format}`}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

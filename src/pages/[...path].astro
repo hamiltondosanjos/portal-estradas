@@ -12,8 +12,20 @@ import Poll from '../components/Poll.astro';
 import Comments from '../components/Comments.astro';
 import LiveComments from '../components/LiveComments.astro';
 import Icon from '../components/Icon.astro';
+import HighwayGuide from '../components/highway-guide/HighwayGuide.astro';
+import { guideStates } from '../lib/highway-guide-data';
+import type { StateGuide } from '../lib/highway-guide-data';
+import { GUIDE_INDEX_PATH, redirectGuide } from '../lib/highway-guide';
+import CampaignPublication from '../components/campaigns/CampaignPublication.astro';
+import { campaigns } from '../lib/campaigns-data';
+import type { Campaign } from '../lib/campaigns-data';
+import { campaignDocuments } from '../lib/campaigns-publications';
+import { transportGuideSlug } from '../lib/ask-expert-data';
 
 type RouteProps =
+  | { kind: 'guide'; state?: StateGuide; categories: WordPressCategory[] }
+  | { kind: 'guide-redirect'; destination: string }
+  | { kind: 'campaign'; campaign: Campaign; material: boolean; categories: WordPressCategory[] }
   | { kind: 'post'; post: WordPressPost; categories: WordPressCategory[] }
   | {
       kind: 'category';
@@ -29,10 +41,12 @@ type RouteProps =
 
 export const getStaticPaths = (async () => {
   const RESERVED_ROOT_SEGMENTS = new Set([
+    'campanhas',
     'colaboradores',
     'estudos',
     'fale-conosco',
     'informacoes-das-estradas',
+    'informacoes-das-estradas-brasileiras',
     'pedagios',
     'pergunte-a-quem-entende',
     'quem-somos',
@@ -42,6 +56,25 @@ export const getStaticPaths = (async () => {
   const categories = mergeMenuCategories(wpCategories);
   const paths: Array<{ params: { path: string }; props: RouteProps }> = [];
   const usedPaths = new Set<string>();
+
+  const addFixedPath = (href: string, props: RouteProps) => {
+    const path = href.slice(1, -1);
+    if (usedPaths.has(path)) throw new Error(`Endereço estático duplicado: ${href}`);
+    usedPaths.add(path);
+    paths.push({ params: { path }, props });
+  };
+  addFixedPath(GUIDE_INDEX_PATH, { kind: 'guide', categories });
+  for (const state of guideStates) {
+    addFixedPath(state.path, { kind: 'guide', state, categories });
+    for (const alias of state.aliases) addFixedPath(alias, { kind: 'guide-redirect', destination: state.path });
+  }
+  for (const campaign of campaigns) {
+    addFixedPath(campaign.path, { kind: 'campaign', campaign, material: false, categories });
+    const kit = { kind: 'campaign', campaign, material: true, categories } as const;
+    addFixedPath(campaign.kitPath, kit);
+    const alias = campaignDocuments[campaign.id].kit.alias;
+    if (alias) addFixedPath(alias, kit);
+  }
 
   // 1. Categorias e paginação (espelha /<caminho-categoria>/ e /<caminho-categoria>/page/<n>/)
   for (const page of createCategoryPages(categories, allPosts)) {
@@ -59,7 +92,7 @@ export const getStaticPaths = (async () => {
   // 2. Matérias na raiz (espelha /<slug>/ do estradas.com.br)
   for (const post of allPosts) {
     const slug = decodeURI(post.slug).replace(/^\/+|\/+$/g, '');
-    if (!slug || RESERVED_ROOT_SEGMENTS.has(slug) || usedPaths.has(slug)) continue;
+    if (!slug || slug === transportGuideSlug || RESERVED_ROOT_SEGMENTS.has(slug) || usedPaths.has(slug)) continue;
     usedPaths.add(slug);
     paths.push({
       params: { path: slug },
@@ -71,26 +104,29 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const props = Astro.props as RouteProps;
+if (props.kind === 'guide-redirect') return redirectGuide(props.destination);
+
 let community: Awaited<ReturnType<typeof getHomeCommunity>> = { poll: null, featured: null };
-try {
-  community = await getHomeCommunity();
-} catch (error) {
-  console.error('Comunidade local indisponível:', error);
+if (props.kind === 'post' || props.kind === 'category') {
+  try {
+    community = await getHomeCommunity();
+  } catch (error) {
+    console.error('Comunidade local indisponível:', error);
+  }
 }
 
-const isPost = props.kind === 'post';
-const post = isPost ? props.post : undefined;
-const [seo, context] = isPost && post
+const post = props.kind === 'post' ? props.post : undefined;
+const [seo, context] = post
   ? await Promise.all([getPostSeo(post.id, post), getPostContext(post.id)])
   : [undefined, undefined];
 
-const seoTitle = isPost && post
-  ? seo?.title?.trim() || `${post.title.rendered} | Estradas`
-  : `${props.category.name}${props.currentPage > 1 ? ` — Página ${props.currentPage}` : ''} | Estradas.com.br`;
+const seoTitle = props.kind === 'category'
+  ? `${props.category.name}${props.currentPage > 1 ? ` — Página ${props.currentPage}` : ''} | Estradas.com.br`
+  : post ? seo?.title?.trim() || `${post.title.rendered} | Estradas` : '';
 
-const seoDescription = isPost
-  ? seo?.description?.trim()
-  : props.category.description || `Notícias de ${props.category.name} no Estradas.com.br.`;
+const seoDescription = props.kind === 'category'
+  ? props.category.description || `Notícias de ${props.category.name} no Estradas.com.br.`
+  : seo?.description?.trim();
 
 const hasContext = Boolean(
   context && (context.roads.length || context.locations.length || context.sources.length || context.traffic),
@@ -110,7 +146,11 @@ const postCategoryHref = post?.categoryPath
     : undefined;
 ---
 
-{props.kind === 'post' ? (
+{props.kind === 'guide' ? (
+  <HighwayGuide state={props.state} categories={props.categories} />
+) : props.kind === 'campaign' ? (
+  <CampaignPublication campaign={props.campaign} material={props.material} categories={props.categories} />
+) : props.kind === 'post' ? (
   <PortalLayout title={seoTitle} description={seoDescription} article categories={props.categories}>
     <div class="article-page">
       <nav class="breadcrumbs" aria-label="Você está em">

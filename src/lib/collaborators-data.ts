@@ -1,9 +1,10 @@
-// Perfis, credenciais, artigos, contagens e respostas do protótipo fornecido em 03/12/2026.
-// Dados de apresentação; não equivalem a verificação editorial ou orientação atualizada.
+import { publishedCollaborators } from './collaborators-published.ts';
+
+// Rodolfo e a seção de dúvidas mantêm os dados demonstrativos do layout original.
 export interface Expert {
   id: string; name: string; initials: string; category: string; role: string;
   bio: string; fullBio: string; credentials: string[]; articlesCount: number;
-  latestArticle: string; recentArticles: string[];
+  latestArticle: string; recentArticles: string[]; source?: string;
 }
 export interface ExpertQuestion {
   id: string; user: string; question: string; expertName: string; expertRole: string;
@@ -31,112 +32,21 @@ export const experts: Expert[] = [
           'Rodovias federais em 2026: o que os números da PRF revelam'
         ]
       },
-      {
-        id: 'diniz',
-        name: 'Fernando Diniz',
-        initials: 'FD',
-        category: 'Segurança Viária',
-        role: 'Presidente da Trânsito Amigo & Ativista Viário',
-        bio: 'Referência nacional na defesa das vítimas de trânsito, campanhas de conscientização e educação para motoristas.',
-        fullBio: 'Presidente da Associação Trânsito Amigo, atua diretamente na mobilização social por leis mais rigorosas contra a embriaguez ao volante e no acolhimento de famílias impactadas por sinistros rodoviários.',
-        credentials: [
-          '✓ Presidente da Associação Trânsito Amigo',
-          '✓ Ativista de referência na Lei Seca e campanhas Maio Amarelo',
-          '✓ Consultor em projetos de conscientização para motoristas'
-        ],
-        articlesCount: 68,
-        latestArticle: 'O impacto humano dos sinistros evitáveis nas rodovias federais',
-        recentArticles: [
-          'O impacto humano dos sinistros evitáveis nas rodovias federais',
-          'Álcool e direção: por que a impunidade ainda custa vidas',
-          'Educação no trânsito começa antes da primeira CNH'
-        ]
-      },
-      {
-        id: 'pedrosa',
-        name: 'Fernando Pedrosa',
-        initials: 'FP',
-        category: 'Transporte & Logística',
-        role: 'Especialista em Transporte Rodoviário de Cargas',
-        bio: 'Consultor focado na rotina dos caminhoneiros, gestão de frotas, infraestrutura de paradas e custos operacionais.',
-        fullBio: 'Especialista em logística e transporte rodoviário de cargas, analisa os desafios diários dos motoristas profissionais, legislação trabalhista do setor, custos de frete e condições de infraestrutura nas estradas.',
-        credentials: [
-          '✓ Consultor em gestão de frotas e transporte rodoviário de cargas',
-          '✓ Especialista em Lei do Motorista e pontos de parada e descanso (PPDs)',
-          '✓ Colunista convidado sobre custos operacionais e frete'
-        ],
-        articlesCount: 54,
-        latestArticle: 'Pontos de parada e descanso: o que falta para cumprir a lei',
-        recentArticles: [
-          'Pontos de parada e descanso: o que falta para cumprir a lei',
-          'Como a jornada excessiva afeta a segurança e o custo do frete',
-          'Renovação de frota: desafios para o caminhoneiro autônomo'
-        ]
-      },
-      {
-        id: 'garonce',
-        name: 'Francisco Garonce',
-        initials: 'FG',
-        category: 'Legislação & Educação',
-        role: 'Especialista em Legislação de Trânsito e Educação Viária',
-        bio: 'Professor, palestrante e analista do Código de Trânsito Brasileiro (CTB), normas do Contran e formação de condutores.',
-        fullBio: 'Professor e referência nacional na interpretação do Código de Trânsito Brasileiro (CTB) e resoluções do Contran. Dedica-se a traduzir regras complexas de multas, CNH e pedágio eletrônico para a linguagem do motorista.',
-        credentials: [
-          '✓ Especialista em Código de Trânsito Brasileiro (CTB) e Resoluções do Contran',
-          '✓ Professor e palestrante em formação de condutores',
-          '✓ Consultor jurídico-educacional sobre infrações e pontuação na CNH'
-        ],
-        articlesCount: 89,
-        latestArticle: 'Exame toxicológico e novas regras da CNH: tire suas dúvidas',
-        recentArticles: [
-          'Exame toxicológico e novas regras da CNH: tire suas dúvidas',
-          'Pedágio Free Flow: quando o atraso vira multa grave por evasão',
-          'Mudanças no CTB: o que todo motorista precisa saber em 2026'
-        ]
-      },
-      {
-        id: 'szymanski',
-        name: 'Jack Szymanski',
-        initials: 'JS',
-        category: 'Engenharia & Perícia',
-        role: 'Consultor em Engenharia de Tráfego e Mobilidade',
-        bio: 'Especialista em projetos viários, sinalização inteligente, tecnologia aplicada às rodovias e prevenção de colisões.',
-        fullBio: 'Engenheiro e consultor em engenharia de tráfego com foco em segurança viária, sinalização rodoviária, iluminação de trechos críticos e aplicação de novas tecnologias para evitar colisões.',
-        credentials: [
-          '✓ Consultor em Engenharia de Tráfego e Mobilidade Rodoviária',
-          '✓ Especialista em sinalização inteligente e dispositivos de contenção',
-          '✓ Pesquisador em tecnologia aplicada à prevenção de sinistros'
-        ],
-        articlesCount: 47,
-        latestArticle: 'Sinalização horizontal e tecnologia: como reduzir colisões noturnas',
-        recentArticles: [
-          'Sinalização horizontal e tecnologia: como reduzir colisões noturnas',
-          'Como a engenharia viária pode perdoar erros humanos na pista',
-          'Sistemas inteligentes de alerta em trechos com neblina'
-        ]
-      },
-      {
-        id: 'kleinubing',
-        name: 'Rodrigo Kleinübing',
-        initials: 'RK',
-        category: 'Engenharia & Perícia',
-        role: 'Engenheiro e Perito em Sinistros de Trânsito',
-        bio: 'Especialista em reconstrução de acidentes rodoviários, dinâmica veicular e análise técnica de falhas na pista.',
-        fullBio: 'Engenheiro mecânico e perito especializado em reconstrução de sinistros de trânsito. Analisa dinâmica veicular, sistemas de freios em descidas de serra, áreas de escape e causas técnicas de acidentes graves.',
-        credentials: [
-          '✓ Engenheiro e Perito Especialista em Reconstrução de Sinistros',
-          '✓ Referência em dinâmica veicular e falhas em sistemas de freios',
-          '✓ Analista técnico de áreas de escape em rodovias de serra'
-        ],
-        articlesCount: 61,
-        latestArticle: 'Falha mecânica ou erro humano? O que a perícia revela nas rodovias',
-        recentArticles: [
-          'Falha mecânica ou erro humano? O que a perícia revela nas rodovias',
-          'Áreas de escape em serras: como funcionam e por que salvam vidas',
-          'Superaquecimento de freios em caminhões: sinais e prevenção'
-        ]
-      }
-    ];
+  ...publishedCollaborators.map(profile => ({
+    id: profile.id,
+    name: profile.name,
+    initials: profile.initials,
+    category: profile.category,
+    role: profile.role,
+    bio: profile.summary,
+    fullBio: profile.biography,
+    credentials: profile.credentials.map(item => item.text),
+    articlesCount: profile.articles.length,
+    latestArticle: profile.articles[0]?.title ?? '',
+    recentArticles: profile.articles.map(article => article.title),
+    source: profile.source,
+  })),
+];
 export const qaItems: ExpertQuestion[] = [
       {
         id: 'qa1',
@@ -172,4 +82,4 @@ export const qaItems: ExpertQuestion[] = [
         pending: false
       }
     ];
-export const expertCategories = ['Todos', 'Segurança Viária', 'Legislação & Educação', 'Engenharia & Perícia', 'Transporte & Logística'];
+export const expertCategories = ['Todos', ...new Set(experts.map(expert => expert.category))];

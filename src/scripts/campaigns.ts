@@ -1,5 +1,4 @@
-// Interações da vitrine de campanhas: busca, filtros, prévia do kit e cadastro demonstrativo.
-// Nada é enviado nem baixado; textos de usuário só entram via textContent.
+// Busca, filtros e cadastro demonstrativo da vitrine. O formulário local não envia dados.
 import { campaigns } from '../lib/campaigns-data';
 import { matchesCampaign, resultsLabel } from '../lib/campaigns';
 
@@ -67,26 +66,6 @@ root.querySelectorAll<HTMLDialogElement>('dialog').forEach(dialog => {
     if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
   });
-});
-
-const preview = root.querySelector<HTMLDialogElement>('#sos-preview-dialog')!;
-function openPreview(id: string, trigger: HTMLElement | null) {
-  const campaign = campaigns.find(item => item.id === id);
-  if (!campaign) return;
-  preview.querySelector('#sos-preview-category')!.textContent = campaign.category;
-  preview.querySelector('#sos-preview-title')!.textContent = campaign.title;
-  preview.querySelector('#sos-preview-summary')!.textContent = campaign.summary;
-  const template = root.querySelector<HTMLTemplateElement>(`#sos-art-${campaign.id}`)!;
-  preview.querySelector('#sos-preview-art')!.replaceChildren(template.content.cloneNode(true));
-  openDialog(preview, trigger);
-}
-root.querySelectorAll<HTMLElement>('[data-sos-open]').forEach(element => {
-  element.addEventListener('click', () => {
-    // A miniatura é atalho só de ponteiro; o foco volta ao botão equivalente do cartão.
-    const trigger = element instanceof HTMLButtonElement ? element : element.closest('.sos-card')?.querySelector<HTMLButtonElement>('.sos-card-title') ?? null;
-    openPreview(element.dataset.sosOpen!, trigger);
-  });
-  if (element instanceof HTMLButtonElement) element.disabled = false;
 });
 
 const support = root.querySelector<HTMLDialogElement>('#sos-support-dialog')!;

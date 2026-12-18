@@ -1,46 +1,43 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  transportComparisons,
+  archivePublications,
+  askExpertArchivePath,
+  askExpertArchiveSource,
   checklistItems,
-  exampleDoubts,
-  archiveGuides,
+  relatedPublications,
+  transportComparisons,
+  transportGuidePath,
+  transportGuideSource,
 } from '../src/lib/ask-expert-data.ts';
-import {
-  getTransportComparison,
-  safetyMeterState,
-  filterArchiveGuides,
-} from '../src/lib/ask-expert.ts';
+import { checklistProgress } from '../src/lib/ask-expert.ts';
 
-test('dados do Pergunte a Quem Entende preservam 3 equipamentos, 6 itens de checklist, 3 dúvidas e 8 guias (6 + 2 extras)', () => {
-  assert.equal(transportComparisons.length, 3);
-  assert.equal(checklistItems.length, 6);
-  assert.equal(exampleDoubts.length, 3);
-  assert.equal(archiveGuides.length, 8);
-  assert.equal(archiveGuides.filter(g => !g.extra).length, 6);
-  assert.equal(archiveGuides.filter(g => g.extra).length, 2);
+test('guia e arquivo local usam os caminhos públicos da série', () => {
+  assert.equal(new URL(transportGuideSource).pathname, transportGuidePath);
+  assert.equal(new URL(askExpertArchiveSource).pathname, askExpertArchivePath);
 });
 
-test('comparativo retorna os dados de pranchinha, pranchona e cegonha', () => {
-  assert.match(getTransportComparison('pranchinha').ideal, /Automóveis/);
-  assert.match(getTransportComparison('pranchona').capacity, /15 a 40/);
-  assert.match(getTransportComparison('cegonha').capacity, /6 a 11/);
+test('grade reúne 14 matérias da categoria, com capas locais, datas e destinos publicados', () => {
+  assert.equal(archivePublications.length, 14);
+  assert.equal(new Set(archivePublications.map(publication => publication.url)).size, 14);
+  assert.equal(relatedPublications.length, 4);
+  for (const publication of [...archivePublications, ...relatedPublications]) {
+    assert.equal(new URL(publication.url).origin, 'https://estradas.com.br');
+    assert.ok(publication.title);
+  }
+  for (const publication of archivePublications) {
+    assert.match(publication.image, /^\/images\/pergunte-a-quem-entende\/.+\.webp$/);
+    assert.match(publication.publishedOn, /^\d{4}-\d{2}-\d{2}$/);
+  }
 });
 
-test('medidor de segurança calcula porcentagem e faixa correta de 0 a 6', () => {
-  assert.equal(safetyMeterState(0, 6).tone, 'idle');
-  assert.equal(safetyMeterState(0, 6).percent, 0);
-  assert.equal(safetyMeterState(3, 6).tone, 'warn');
-  assert.equal(safetyMeterState(3, 6).percent, 50);
-  assert.equal(safetyMeterState(5, 6).tone, 'good');
-  assert.equal(safetyMeterState(6, 6).tone, 'complete');
-  assert.equal(safetyMeterState(6, 6).percent, 100);
+test('comparativo identifica três equipamentos e a lista tem seis itens únicos', () => {
+  assert.deepEqual(transportComparisons.map(item => item.label), ['Cegonha', 'Pranchinha', 'Pranchão de três eixos']);
+  assert.equal(new Set(checklistItems.map(item => item.id)).size, 6);
 });
 
-test('filtro do acervo combina categoria e carregamento dos 2 itens extras', () => {
-  assert.equal(filterArchiveGuides('Todas', false).length, 6);
-  assert.equal(filterArchiveGuides('Todas', true).length, 8);
-  assert.equal(filterArchiveGuides('Caminhoneiros', false).length, 1);
-  assert.equal(filterArchiveGuides('Caminhoneiros', true).length, 2);
-  assert.equal(filterArchiveGuides('Legislação', true).length, 2);
+test('progresso da lista apresenta a contagem de verificações', () => {
+  assert.deepEqual(checklistProgress(0, 6), { count: 0, label: '0 de 6 itens conferidos' });
+  assert.deepEqual(checklistProgress(3, 6), { count: 3, label: '3 de 6 itens conferidos' });
+  assert.deepEqual(checklistProgress(7, 6), { count: 6, label: '6 de 6 itens conferidos' });
 });

@@ -1,0 +1,112 @@
+---
+import PortalLayout from '../layouts/PortalLayout.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/rest-stop-study.css';
+
+const title = 'Não faltam paradas para cumprimento da Lei do Tempo de Direção';
+const source = 'https://estradas.com.br/estudo-nao-faltam-paradas-para-cumprimento-da-lei-do-tempo-de-direcao/';
+const report = '/documentos/estudos/lei-do-tempo-de-direcao-e-pontos-de-parada-2012.pdf';
+
+const figures = [
+  { label: 'Postos analisados', value: '576', detail: 'Amostra de todos os estados analisada por imagens de satélite.', icon: 'pin' },
+  { label: 'Vagas na amostra', value: '75 mil', detail: 'Mínimo de vagas para caminhões identificado nos 576 postos.', icon: 'road' },
+  { label: 'Vagas no levantamento ampliado', value: '155 mil', detail: 'Mínimo apontado pelo SOS Estradas em um conjunto de 2.500 postos.', icon: 'building' },
+] as const;
+
+const methods = [
+  { title: 'Imagens de satélite', text: 'O SOS Estradas examinou os pátios dos postos para identificar vagas que comportavam caminhões e carretas.' },
+  { title: 'Entrevistas com responsáveis pelos postos', text: 'A equipe ouviu responsáveis por 235 dos 576 postos para avaliar quanto a capacidade poderia crescer.' },
+  { title: 'Pesquisa Rodoviária CNT', text: 'Na pesquisa de 2012, o SOS Estradas verificou a presença de mais de 4 mil postos nos mais de 90 mil km de rodovias avaliados pela CNT.' },
+];
+---
+<PortalLayout
+  title={`Estudo: ${title} | Estradas.com.br`}
+  description="Levantamento de 2012 do SOS Estradas sobre vagas para caminhões, condições de descanso e o debate sobre a Lei do Tempo de Direção."
+  canonical={source}
+  environmentLabel="Estudo do SOS Estradas"
+>
+  <article class="stop-study wrap" aria-labelledby="stop-study-title">
+    <nav class="breadcrumbs stop-study-breadcrumbs" aria-label="Você está em">
+      <a href="/">Início</a>
+      <span aria-hidden="true">›</span>
+      <a href="/sos-estradas/estudos-e-pesquisas/">Estudos e Pesquisas</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Pontos de parada</span>
+    </nav>
+
+    <header class="stop-study-hero">
+      <div class="stop-study-intro">
+        <p class="stop-study-kicker"><Icon name="road" /> Estudo SOS Estradas <time datetime="2012">2012</time></p>
+        <h1 id="stop-study-title">{title}</h1>
+        <p>O SOS Estradas investigou se as rodovias brasileiras tinham vagas suficientes para o descanso de caminhoneiros quando a Lei 12.619/2012 entrou em vigor.</p>
+        <div class="stop-study-actions">
+          <a class="button yellow" href={report} download>Baixar estudo em PDF</a>
+          <a class="button stop-study-outline" href="#dados-do-estudo">Ver resultados <Icon name="chevron" /></a>
+        </div>
+      </div>
+      <figure class="stop-study-photo">
+        <img src="/images/estudos/projeto-de-ponto-de-parada.jpg" width="305" height="210" alt="Vista aérea de um posto rodoviário com carretas estacionadas no pátio." decoding="async" />
+        <figcaption>Projeto de ponto de parada <span>Imagem da publicação</span></figcaption>
+      </figure>
+    </header>
+
+    <section class="stop-study-section" id="dados-do-estudo" aria-labelledby="stop-study-data-title">
+      <h2 id="stop-study-data-title">O que o estudo encontrou</h2>
+      <p class="stop-study-context">Os dados retratam as condições observadas em 2012.</p>
+      <dl class="stop-study-figures">
+        {figures.map(figure => (
+          <div class="stop-study-stat">
+            <dt><span class="stop-study-stat-icon"><Icon name={figure.icon} /></span>{figure.label}</dt>
+            <dd class="stop-study-value">{figure.value}</dd>
+            <dd class="stop-study-stat-detail">{figure.detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="stop-study-section stop-study-method" aria-labelledby="stop-study-method-title">
+      <div class="stop-study-panel">
+        <h2 id="stop-study-method-title">Como a pesquisa foi feita</h2>
+        <ol>
+          {methods.map(method => (
+            <li><h3>{method.title}</h3><p>{method.text}</p></li>
+          ))}
+        </ol>
+      </div>
+      <aside class="stop-study-estimate" aria-labelledby="stop-study-estimate-title">
+        <h2 id="stop-study-estimate-title">Potencial de ampliação</h2>
+        <p class="stop-study-estimate-number">Até <strong>60%</strong></p>
+        <p>Segundo as entrevistas, os postos consultados poderiam ampliar as vagas nessa proporção no curto prazo, desde que recebessem apoio.</p>
+      </aside>
+    </section>
+
+    <section class="stop-study-section" aria-labelledby="stop-study-findings-title">
+      <h2 id="stop-study-findings-title">Onde estavam os gargalos</h2>
+      <div class="stop-study-findings">
+        <div class="stop-study-panel">
+          <h3><Icon name="road" /> Na rodovia</h3>
+          <p>Durante o dia havia espaço nos pátios observados. À noite, a maioria ainda tinha vagas. A pesquisa destacou a Régis Bittencourt, entre São Paulo e Curitiba, onde alguns pátios lotavam nos períodos de maior movimento.</p>
+        </div>
+        <div class="stop-study-panel">
+          <h3><Icon name="building" /> Na carga e na descarga</h3>
+          <p>Os relatos recebidos pelo SOS Estradas apontavam horas de espera sem condições adequadas de descanso nas instalações de embarque e entrega. Os motoristas também descreviam pressão por viagens longas, excesso de jornada e velocidade.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop-study-section stop-study-panel stop-study-conclusion" aria-labelledby="stop-study-conclusion-title">
+      <h2 id="stop-study-conclusion-title">O que o SOS Estradas propôs</h2>
+      <p>O estudo sugeriu que os postos oferecessem estacionamentos cercados e monitorados para o pernoite. A proposta da época previa cobrança de R$ 15 a R$ 30 por 11 horas, com uma hora de tolerância, valor estimado em até 1% do frete diário de viagens com pernoite.</p>
+      <p>Sobre a Resolução Contran 417/2012, o SOS Estradas defendeu a fiscalização sem aguardar um novo levantamento de pontos de descanso. Na avaliação da época, aplicar a lei com rigor poderia reduzir em até 50% os acidentes com veículos de carga.</p>
+    </section>
+
+    <section class="stop-study-section stop-study-download" aria-labelledby="stop-study-download-title">
+      <div>
+        <h2 id="stop-study-download-title">Leia o estudo completo</h2>
+        <p>A Lei do Tempo de Direção e os Pontos de Parada nas Rodovias Brasileiras <span>· PDF de 2012</span></p>
+      </div>
+      <a class="button yellow" href={report} download>Baixar estudo em PDF <Icon name="arrow" /></a>
+    </section>
+    <p class="stop-study-source">Fonte e imagem de arquivo. <a href={source}>Consultar a página original do Estradas</a></p>
+  </article>
+</PortalLayout>

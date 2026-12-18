@@ -1,11 +1,20 @@
 ---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
 import '../styles/portal.css';
 import { isDemoMode, isStagingMode, getCategories } from '../lib/wordpress';
 import type { WordPressCategory } from '../lib/wordpress';
 import { buildNavigation } from '../lib/navigation';
+import { ClientRouter } from 'astro:transitions';
 import Icon from '../components/Icon.astro';
-interface Props { title: string; description?: string; article?: boolean; activeCategory?: string; categories?: WordPressCategory[]; guide?: boolean; tolls?: boolean; environmentLabel?: string }
-const { title, description, article = false, activeCategory = '', categories: suppliedCategories, guide = false, tolls = false, environmentLabel } = Astro.props;
+interface Props { title: string; description?: string; canonical?: string; article?: boolean; activeCategory?: string; categories?: WordPressCategory[]; guide?: boolean; tolls?: boolean; environmentLabel?: string }
+const { title, description, canonical, article = false, activeCategory = '', categories: suppliedCategories, guide = false, tolls = false, environmentLabel } = Astro.props;
+const localConsent = !isDemoMode() && !isStagingMode();
 let categories = suppliedCategories ?? [];
 if (!suppliedCategories) {
   try { categories = await getCategories(); } catch (error) { console.error('Categorias locais indisponíveis:', error); }
@@ -27,6 +36,9 @@ const navigationLinks = buildNavigation(categories, {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {guide && <ClientRouter fallback="swap" />}
+    {localConsent && <link rel="stylesheet" href="/estradas-consent/consent-0.4.0.css" />}
   </head>
   <body class:list={{ 'is-article': article, 'is-guide': guide }}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -60,7 +72,7 @@ const navigationLinks = buildNavigation(categories, {
                 </ul>
               </details>
             ) : (
-              <a class:list={{ active: item.active }} href={item.href} aria-current={item.active ? 'page' : undefined}>
+              <a class:list={{ active: item.active }} href={item.href} aria-current={item.active ? (guide && item.href !== Astro.url.pathname ? 'true' : 'page') : undefined}>
                 {item.label}
               </a>
             ),
@@ -81,78 +93,94 @@ const navigationLinks = buildNavigation(categories, {
         <div><h2>Juntos na estrada</h2><p>Um espaço para motoristas,<br />caminhoneiros e viajantes.</p><a class="footer-cta" href="/#voz-da-estrada">Conheça a Voz da Estrada <Icon name="arrow" /></a></div>
       </div>
       <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Estradas.com.br</span><span>{isStagingMode() ? 'Ambiente de homologação (noindex)' : 'Ambiente de desenvolvimento local'}</span></div>
+      {localConsent && (
+        <div transition:persist="estradas-consent" data-estradas-consent data-config="/consent-api/config" data-events="/consent-api/events"></div>
+      )}
     </footer>
+    {localConsent && <script is:inline type="module" src="/estradas-consent/consent-0.4.0.js"></script>}
     <script>
-      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-      const nav = document.querySelector<HTMLElement>('#main-nav');
-      const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown'));
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      let currentNav: HTMLElement | null = null;
+      let documentClick: AbortController | undefined;
 
-      toggle?.addEventListener('click', () => {
-        const nextOpen = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(nextOpen));
-        if (!nextOpen) dropdowns.forEach(d => { d.open = false; });
-      });
+      function initPortalNavigation() {
+        const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+        const nav = document.querySelector<HTMLElement>('#main-nav');
+        if (!nav || nav === currentNav) return;
+        currentNav = nav;
+        documentClick?.abort();
+        documentClick = new AbortController();
+        const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown'));
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-      nav?.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          const openDropdown = dropdowns.find(d => d.open);
-          if (openDropdown) {
-            openDropdown.open = false;
-            openDropdown.querySelector<HTMLElement>('summary')?.focus();
-            return;
-          }
-          toggle?.setAttribute('aria-expanded', 'false');
-          toggle?.focus();
-        }
-      });
+        toggle?.addEventListener('click', () => {
+          const nextOpen = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(nextOpen));
+          if (!nextOpen) dropdowns.forEach(d => { d.open = false; });
+        });
 
-      dropdowns.forEach(dropdown => {
-        const summary = dropdown.querySelector<HTMLElement>('summary');
-        let openedByHover = false;
-
-        dropdown.addEventListener('mouseenter', () => {
-          if (finePointer.matches && window.innerWidth > 900 && !dropdown.open) {
-            dropdown.open = true;
-            openedByHover = true;
-          }
-        });
-        dropdown.addEventListener('mouseleave', () => {
-          if (finePointer.matches && window.innerWidth > 900 && openedByHover) {
-            dropdown.open = false;
-            openedByHover = false;
-          }
-        });
-        summary?.addEventListener('click', event => {
-          if (openedByHover && dropdown.open) {
-            event.preventDefault();
-            openedByHover = false;
-          }
-        });
-        dropdown.addEventListener('focusout', event => {
-          const next = event.relatedTarget as Node | null;
-          if (window.innerWidth > 900 && (!next || !dropdown.contains(next))) {
-            dropdown.open = false;
-            openedByHover = false;
-          }
-        });
-        dropdown.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            dropdown.open = false;
-            openedByHover = false;
+        nav?.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            const openDropdown = dropdowns.find(d => d.open);
+            if (openDropdown) {
+              openDropdown.open = false;
+              openDropdown.querySelector<HTMLElement>('summary')?.focus();
+              return;
+            }
             toggle?.setAttribute('aria-expanded', 'false');
+            toggle?.focus();
+          }
+        });
+
+        dropdowns.forEach(dropdown => {
+          const summary = dropdown.querySelector<HTMLElement>('summary');
+          let openedByHover = false;
+
+          dropdown.addEventListener('mouseenter', () => {
+            if (finePointer.matches && window.innerWidth > 900 && !dropdown.open) {
+              dropdown.open = true;
+              openedByHover = true;
+            }
+          });
+          dropdown.addEventListener('mouseleave', () => {
+            if (finePointer.matches && window.innerWidth > 900 && openedByHover) {
+              dropdown.open = false;
+              openedByHover = false;
+            }
+          });
+          summary?.addEventListener('click', event => {
+            if (openedByHover && dropdown.open) {
+              event.preventDefault();
+              openedByHover = false;
+            }
+          });
+          dropdown.addEventListener('focusout', event => {
+            const next = event.relatedTarget as Node | null;
+            if (window.innerWidth > 900 && (!next || !dropdown.contains(next))) {
+              dropdown.open = false;
+              openedByHover = false;
+            }
+          });
+          dropdown.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+              dropdown.open = false;
+              openedByHover = false;
+              toggle?.setAttribute('aria-expanded', 'false');
+            });
           });
         });
-      });
 
-      document.addEventListener('click', event => {
-        const target = event.target as Node | null;
-        dropdowns.forEach(dropdown => {
-          if (dropdown.open && target && !dropdown.contains(target)) {
-            dropdown.open = false;
-          }
-        });
-      });
+        document.addEventListener('click', event => {
+          const target = event.target as Node | null;
+          dropdowns.forEach(dropdown => {
+            if (dropdown.open && target && !dropdown.contains(target)) {
+              dropdown.open = false;
+            }
+          });
+        }, { signal: documentClick.signal });
+      }
+
+      document.addEventListener('astro:page-load', initPortalNavigation);
+      initPortalNavigation();
     </script>
   </body>
 </html>

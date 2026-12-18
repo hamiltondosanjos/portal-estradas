@@ -1,5 +1,7 @@
 import type { WordPressCategory } from './wordpress.ts';
 import { categoryPath, categoryUrl } from './category-archive.ts';
+import { GUIDE_INDEX_PATH } from './highway-guide.ts';
+import { CAMPAIGNS_PATH, LEGACY_CAMPAIGNS_PATH, campaigns } from './campaigns-data.ts';
 
 export interface NavSubItem {
 	label: string;
@@ -28,6 +30,10 @@ interface NavDefinition {
 	children?: NavDefinition[];
 }
 
+const victimsCampaign = campaigns.find(campaign => campaign.id === 'c1')!;
+const victimsPaths = [victimsCampaign.path, victimsCampaign.kitPath, '/material-da-campanha/',
+	`${LEGACY_CAMPAIGNS_PATH}dia-mundial-em-memoria-das-vitimas/`];
+
 const SOS_ESTRADAS_CHILDREN: NavDefinition[] = [
 	{
 		label: 'Quem Somos',
@@ -37,8 +43,8 @@ const SOS_ESTRADAS_CHILDREN: NavDefinition[] = [
 	{ label: 'Artigos', categorySlug: 'artigos' },
 	{
 		label: 'Campanhas',
-		href: '/sos-estradas/campanhas-educativas/',
-		matchPaths: ['/sos-estradas/campanhas-educativas/', '/sos-estradas/campanhas-educativas/mega-sena-no-transito/'],
+		href: CAMPAIGNS_PATH,
+		matchPaths: [CAMPAIGNS_PATH, LEGACY_CAMPAIGNS_PATH, ...campaigns.flatMap(campaign => [campaign.path, campaign.kitPath])],
 	},
 	{
 		label: 'Colaboradores',
@@ -65,8 +71,8 @@ const SOS_ESTRADAS_CHILDREN: NavDefinition[] = [
 	{ label: 'S.O.S Notícias', categorySlug: 's-o-s-noticias', categoryNames: ['S.O.S Notícias', 'SOS Notícias'] },
 	{
 		label: 'Dia Mundial das Vítimas de Trânsito',
-		href: '/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/',
-		matchPaths: ['/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/'],
+		href: victimsCampaign.path,
+		matchPaths: victimsPaths,
 	},
 ];
 
@@ -75,8 +81,8 @@ const TOP_LEVEL_DEFINITIONS: NavDefinition[] = [
 	{ label: 'Notícias', categorySlug: 'noticias', categoryNames: ['Notícias'] },
 	{
 		label: 'Informações das Estradas',
-		href: '/informacoes-das-estradas/',
-		matchPaths: ['/informacoes-das-estradas/'],
+		href: GUIDE_INDEX_PATH,
+		matchPaths: [GUIDE_INDEX_PATH],
 	},
 	{ label: 'Pedágios', href: '/pedagios/', matchPaths: ['/pedagios/'] },
 	{
@@ -185,7 +191,7 @@ function isDefinitionActive(
 				if (normalizedPath === '/') return true;
 			} else if (
 				def.label === 'Campanhas' &&
-				normalizedPath === '/sos-estradas/campanhas-educativas/dia-mundial-em-memoria-das-vitimas/'
+				victimsPaths.includes(normalizedPath)
 			) {
 				// A campanha especial do Dia Mundial tem item próprio no submenu.
 				continue;

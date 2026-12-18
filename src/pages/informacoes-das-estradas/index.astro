@@ -1,3 +1,5 @@
 ---
-return Astro.redirect('/informacoes-das-estradas/sao-paulo/');
+import { guideStates } from '../../lib/highway-guide-data';
+import { redirectGuide } from '../../lib/highway-guide';
+return redirectGuide(guideStates.find(state => state.uf === 'SP')!.path);
 ---

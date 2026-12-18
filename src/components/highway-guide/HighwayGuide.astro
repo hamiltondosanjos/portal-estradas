@@ -1,0 +1,82 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import GuideHeader from './GuideHeader.astro';
+import GuideDirectory from './GuideDirectory.astro';
+import GuideReports from './GuideReports.astro';
+import Icon from '../Icon.astro';
+import { guideStates, regions } from '../../lib/highway-guide-data';
+import type { StateGuide } from '../../lib/highway-guide-data';
+import type { WordPressCategory } from '../../lib/wordpress';
+import { GUIDE_INDEX_PATH, GUIDE_STATE_SECTION_ID } from '../../lib/highway-guide';
+import '../../styles/highway-guide.css';
+
+interface Props {
+  state?: StateGuide;
+  categories: WordPressCategory[];
+}
+
+const { state, categories } = Astro.props;
+const title = state ? `Rodovias e Estradas — ${state.name} (${state.uf})` : 'Informações das Estradas Brasileiras';
+const intro = state
+  ? state.intro || state.description
+  : 'Aqui você encontra atalhos para obter informações sobre as rodovias em diferentes estados. Sejam elas estaduais, federais ou concedidas. Além dos contatos com as Polícias Rodoviárias!';
+const canonical = state?.source ?? `https://estradas.com.br${GUIDE_INDEX_PATH}`;
+
+// Números nacionais do guia oficial da PRF para circulação no Brasil.
+const emergency = [
+  { number: '191', name: 'Polícia Rodoviária Federal', description: 'Rodovias federais' },
+  { number: '190', name: 'Polícia Militar', description: 'Emergência policial' },
+  { number: '193', name: 'Corpo de Bombeiros', description: 'Resgate e incêndio' },
+  { number: '192', name: 'SAMU', description: 'Urgência médica' },
+];
+---
+<PortalLayout title={`${title} | Estradas.com.br`} description={state?.description || intro}
+  canonical={canonical} guide categories={categories}>
+  <div class="highway-guide" data-guide-uf={state?.uf}>
+    <div class="guide-container">
+      <GuideHeader state={state} title={title} description={intro} />
+      {state && (
+        <>
+          <GuideDirectory state={state} />
+          <GuideReports state={state} />
+          <section class="guide-emergency" aria-labelledby="guide-emergency-title">
+            <div class="guide-emergency-heading">
+              <h2 id="guide-emergency-title"><Icon name="alert" />Emergência 24h</h2>
+              <p>Contatos nacionais</p>
+            </div>
+            <div class="guide-emergency-grid">
+              {emergency.map(item => (
+                <div class="guide-emergency-card">
+                  <a href={`tel:${item.number}`} aria-label={`Ligar para ${item.name}: ${item.number}`}>
+                    <strong>{item.number}</strong><span>{item.name}</span><small>{item.description}</small>
+                  </a>
+                  <button type="button" data-copy={item.number} aria-label={`Copiar ${item.number}`} disabled><Icon name="copy" /></button>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+    </div>
+    <section class="guide-state-footer" aria-labelledby="guide-state-footer-title">
+      <div class="guide-container">
+        <h2 id="guide-state-footer-title">Guia de Rodovias por Estado</h2>
+        <div class="guide-regions">
+          {regions.map(region => (
+            <div>
+              <h3>{region}</h3>
+              <div>{guideStates.filter(item => item.region === region).map(item => (
+                <a href={`${item.path}#${GUIDE_STATE_SECTION_ID}`} data-astro-prefetch="false" aria-label={`${item.name} (${item.uf})`}
+                  aria-current={item.uf === state?.uf ? 'page' : undefined}>{item.uf}</a>
+              ))}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <p class="guide-action-feedback" id="guide-action-feedback" role="status"></p>
+  </div>
+</PortalLayout>
+<script>
+  import '../../scripts/highway-guide';
+</script>

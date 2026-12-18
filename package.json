@@ -17,6 +17,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "astro": "^7.4.14",
     "entities": "4.5.0"
   }

@@ -67,10 +67,12 @@
   border: 1px solid #fca5a5;
   background: #ffffff;
   color: #991b1b;
+  font-family: var(--font-heading);
   font-size: 0.8125rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
 .ctc-em-btn svg {
@@ -124,11 +126,11 @@
 
 .ctc-h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
   font-weight: 800;
   color: var(--blue, #002e8c);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .ctc-lead {
@@ -225,7 +227,7 @@
   min-height: 68px;
   color: inherit;
   font: inherit;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
 
 .ctc-subject-card.is-span-full {
@@ -391,7 +393,7 @@
   color: var(--ink, #0f172a);
   font: inherit;
   font-size: 0.9375rem;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--dur) var(--ease);
 }
 
 .ctc-textarea {
@@ -521,7 +523,7 @@
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .ctc-btn svg {
@@ -747,7 +749,7 @@
 .ctc-faq-chevron {
   font-weight: 900;
   flex-shrink: 0;
-  transition: transform 0.15s ease;
+  transition: transform var(--dur) var(--ease);
 }
 
 .ctc-faq-item[open] .ctc-faq-chevron {
@@ -807,7 +809,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .ctc-social-pill:hover:not(:disabled) {
