@@ -1,6 +1,6 @@
 import { getWordPressOrigin } from './wordpress.ts';
 import { getPollsApiOrigin, pollsServerBase } from './polls-config.ts';
-import { isPollTemplate, positiveId } from './poll-contract.ts';
+import { isPollTemplate, isPublicPoll, positiveId } from './poll-contract.ts';
 import type { PollReference, PollSurface, PublicPoll } from './poll-contract.ts';
 
 export function pollsEnabled(): boolean {
@@ -15,16 +15,6 @@ export function articlePollsEnabled(): boolean {
   return origin !== null && origin === getWordPressOrigin();
 }
 
-function isPublicPoll(value: unknown): value is PublicPoll {
-  const poll = value as Partial<PublicPoll> | null;
-  return positiveId(poll?.id) && typeof poll.slug === 'string' && /^[a-z0-9-]+$/.test(poll.slug)
-    && typeof poll.question === 'string' && positiveId(poll.max_choices)
-    && ['always', 'after_vote', 'after_close'].includes(poll.results_visibility ?? '')
-    && isPollTemplate(poll.template) && ['single', 'multiple', 'image'].includes(poll.format ?? '')
-    && ['scheduled', 'active', 'paused', 'closed'].includes(poll.status ?? '')
-    && Array.isArray(poll.options) && poll.options.length >= 2
-    && poll.options.every(option => positiveId(option?.id) && typeof option.label === 'string');
-}
 
 
 async function readPolls(path: string): Promise<unknown> {

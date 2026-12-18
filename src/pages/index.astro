@@ -4,7 +4,7 @@ import PortalLayout from '../layouts/PortalLayout.astro';
 import NewsCard from '../components/NewsCard.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Poll from '../components/Poll.astro';
-import LivePoll from '../components/LivePoll.astro';
+import PollFeed from '../components/PollFeed.astro';
 import { listPolls, pollsEnabled } from '../lib/polls';
 import FeaturedComment from '../components/FeaturedComment.astro';
 import Icon from '../components/Icon.astro';
@@ -30,15 +30,12 @@ const homePolls = await homePollRequest;
       <section class="voice" id="voz-da-estrada" aria-labelledby="voice-title">
         <div class="voice-heading"><div class="section-title"><span class="section-icon"><Icon name="message" /></span><div><h2 id="voice-title">Voz da Estrada</h2><p>A opinião de quem roda pelo Brasil todos os dias</p></div></div><span class="status-label">Espaço da comunidade</span></div>
         <div class="voice-grid">
-          <div class="estradas-poll-stack">
-            {homePolls.items.map(poll => <LivePoll poll={poll} surface="home" />)}
-            {isDemoMode() ? <Poll compact /> : (!homePolls.items.length || homePolls.unavailable) && (
-              <div class="poll"><h3>Enquete do dia</h3><p>{homePolls.unavailable
-                ? 'Enquetes temporariamente indisponíveis.'
-                : 'Aguarde a próxima pergunta da redação.'}</p></div>
-            )}
-            {pollsEnabled() && <a href="/enquetes/">Central de Enquetes</a>}
-          </div>
+          {isDemoMode() ? <div class="estradas-poll-stack"><Poll compact /></div> : (
+            <PollFeed surface="home" polls={homePolls.items} unavailable={homePolls.unavailable} emptyTitle="Enquete do dia"
+              emptyMessage="Aguarde a próxima pergunta da redação." unavailableMessage="Enquetes temporariamente indisponíveis.">
+              {pollsEnabled() && <a href="/enquetes/">Central de Enquetes</a>}
+            </PollFeed>
+          )}
           <FeaturedComment community={community} discussionPost={discussionPost} featuredPost={featuredPost} />
         </div>
       </section>

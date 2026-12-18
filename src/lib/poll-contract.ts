@@ -130,3 +130,15 @@ export function positiveId(value: unknown): value is number {
 export function isPollTemplate(value: unknown): value is PollTemplate {
   return value === 'classic' || value === 'compact' || value === 'featured' || value === 'visual';
 }
+
+/** Confere se um item da API tem o mínimo para virar uma enquete na página. */
+export function isPublicPoll(value: unknown): value is PublicPoll {
+  const poll = value as Partial<PublicPoll> | null;
+  return positiveId(poll?.id) && typeof poll.slug === 'string' && /^[a-z0-9-]+$/.test(poll.slug)
+    && typeof poll.question === 'string' && positiveId(poll.max_choices)
+    && ['always', 'after_vote', 'after_close'].includes(poll.results_visibility ?? '')
+    && isPollTemplate(poll.template) && ['single', 'multiple', 'image'].includes(poll.format ?? '')
+    && ['scheduled', 'active', 'paused', 'closed'].includes(poll.status ?? '')
+    && Array.isArray(poll.options) && poll.options.length >= 2
+    && poll.options.every(option => positiveId(option?.id) && typeof option.label === 'string');
+}

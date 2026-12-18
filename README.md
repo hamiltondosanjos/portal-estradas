@@ -1300,3 +1300,26 @@ Capa, Central e as três páginas abriram em 320, 768, 1024 e 1440 px sem rolage
 horizontal e com `noindex, nofollow`, e o console ficou sem erros após a
 correção de uma recursão no rastreamento encontrada no primeiro teste.
 Não foram executados lint, type-check nem auditoria axe.
+
+## 18/12/2026 — Capa e Central com a lista de enquetes ao vivo (opção B)
+
+Hamilton escolheu que uma enquete nova apareça na hora na Capa e na Central,
+sem novo build. `PollFeed.astro` envolve as duas listas: o HTML gerado no
+build continua como conteúdo inicial e como reserva, e o navegador consulta
+`GET /polls?surface=home|hub` (`fetchPollList` em `src/lib/poll-client.ts`,
+sem cookie, até 5 páginas de 50). Enquetes novas são montadas por
+`src/lib/poll-card.ts` com o mesmo HTML de `LivePoll.astro` (texto sempre via
+`textContent`). Enquetes que saem da lista deixam a página. Se a API falhar, a
+lista do build permanece. A página própria `/enquetes/{slug}/` continua gerada
+no build; enquanto ela não existir, o cartão da enquete nova não mostra o link
+"Ver enquete" e o voto acontece no próprio cartão.
+
+Validação: 81 testes Node passaram, `npm run build:demo` gerou 122 páginas e
+`npm run build:staging` 209. Antes de publicar, a versão no ar foi copiada para
+`.astro-deploy-2026-12-18/previous-etapa3-a`. Depois da publicação foi criada no
+wp-homolog a 4ª enquete fictícia (`teste-free-flow`, Home e Central). No Chrome
+ela apareceu na Capa e na Central sem novo build, sem link para página própria
+(que responde 404 até o próximo build), recebeu um voto pela interface e o
+banco registrou 1 voto, igual à API. Capa e Central abriram em 320, 768, 1024 e
+1440 px sem rolagem horizontal, com `noindex, nofollow` e console sem erros. A
+reserva com a API fora do ar foi coberta só pelos testes Node, não no navegador.

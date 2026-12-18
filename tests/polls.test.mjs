@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getArticlePolls, listPolls } from '../src/lib/polls.ts';
 import { httpUrl, pollErrorMessage, pollHref, pollRobots } from '../src/lib/poll-contract.ts';
-import { createIdempotencyKey, createPollClient, normalizeClientBase } from '../src/lib/poll-client.ts';
+import { createIdempotencyKey, createPollClient, fetchPollList, normalizeClientBase } from '../src/lib/poll-client.ts';
 import { getPollsApiOrigin, parsePollsOrigin, pollsClientBase, pollsServerBase } from '../src/lib/polls-config.ts';
 import { trackPoll } from '../src/lib/poll-analytics.ts';
 
@@ -250,4 +250,38 @@ test('links de imagens e compartilhamento recusam esquemas e hosts inesperados',
   assert.equal(httpUrl('http://estradas-headless.local.example.com/media.jpg', 'estradas-headless.local'), undefined);
   assert.equal(httpUrl('https://www.facebook.com/sharer', 'www.facebook.com'), 'https://www.facebook.com/sharer');
   assert.equal(pollHref('teste'), '/enquetes/teste/');
+});
+
+test('lista ao vivo da Capa e da Central segue páginas, sem cookie, e descarta itens inválidos', async t => {
+  const pages = [];
+  withFetch(t, async (url, init) => {
+    const target = new URL(url);
+    assert.equal(target.origin + target.pathname, `${homolog}/wp-json/estradas-enquetes/v1/polls`);
+    assert.equal(target.searchParams.get('surface'), 'hub');
+    assert.equal(init.credentials, 'omit');
+    assert.equal(init.redirect, 'error');
+    pages.push(target.searchParams.get('page'));
+    const items = target.searchParams.get('page') === '1' ? [poll(4), { id: 5, slug: 'Sem Formato' }] : [poll(6), poll(4)];
+    return Response.json({ items, total_pages: 2 });
+  });
+  const list = await fetchPollList(`${homolog}/wp-json/estradas-enquetes/v1`, 'hub');
+  assert.deepEqual(pages, ['1', '2']);
+  assert.deepEqual(list.map(item => item.id), [4, 6]);
+});
+
+test('lista ao vivo fora do ar vira erro tratável e a página mantém a lista do build', async t => {
+  withFetch(t, async () => Response.json({ code: 'poll_service_unavailable', data: { status: 503 } }, { status: 503 }));
+  const error = await fetchPollList('/polls-api', 'home').catch(failure => failure);
+  assert.equal(error.code, 'poll_service_unavailable');
+  assert.equal(error.status, 503);
+  withFetch(t, async () => Response.json({ items: 'x' }));
+  await assert.rejects(fetchPollList('/polls-api', 'home'), { code: 'poll_request_failed' });
+});
+
+test('lista ao vivo respeita o limite de páginas', async t => {
+  let calls = 0;
+  withFetch(t, async () => { calls++; return Response.json({ items: [poll(calls)], total_pages: 99 }); });
+  const list = await fetchPollList('/polls-api', 'hub');
+  assert.equal(calls, 5);
+  assert.equal(list.length, 5);
 });

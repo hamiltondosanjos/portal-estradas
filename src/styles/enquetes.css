@@ -170,7 +170,7 @@
 .enquetes-breadcrumb {
   margin-bottom: 1rem;
 }
-.enquetes-hub-list {
+.enquetes-hub-list .estradas-poll-stack {
   gap: 1.25rem;
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,38 @@
+---
+// Lista de enquetes da Capa (surface=home) ou da Central (surface=hub).
+// O HTML do build serve de conteúdo inicial; o navegador atualiza a lista ao vivo.
+import LivePoll from './LivePoll.astro';
+import { listPolls } from '../lib/polls';
+import { getPollsApiOrigin, pollsClientBase } from '../lib/polls-config';
+import type { PublicPoll } from '../lib/poll-contract';
+
+interface Props {
+  surface: 'home' | 'hub';
+  polls: PublicPoll[];
+  unavailable: boolean;
+  emptyTitle?: string;
+  emptyMessage: string;
+  unavailableMessage: string;
+}
+
+const { surface, polls, unavailable, emptyTitle, emptyMessage, unavailableMessage } = Astro.props;
+const origin = getPollsApiOrigin();
+const apiBase = pollsClientBase(origin);
+// Slugs que têm página própria neste build: só eles recebem o link "Ver enquete".
+const knownSlugs = apiBase ? (await listPolls()).items.map(poll => poll.slug) : [];
+---
+<div class="estradas-poll-stack" data-poll-feed={apiBase ? surface : undefined} data-api-base={apiBase}
+  data-media-host={origin ? new URL(origin).host : undefined} data-known-slugs={JSON.stringify(knownSlugs)}
+  data-empty-message={emptyMessage}>
+  <div class="estradas-poll-stack" data-poll-feed-items>
+    {polls.map(poll => <LivePoll poll={poll} surface={surface} />)}
+  </div>
+  <div class="poll" data-poll-feed-empty hidden={polls.length > 0 && !unavailable}>
+    {emptyTitle && <h3>{emptyTitle}</h3>}
+    <p data-poll-feed-message>{unavailable ? unavailableMessage : emptyMessage}</p>
+  </div>
+  <slot />
+</div>
+<script>
+  import '../scripts/poll-feed';
+</script>

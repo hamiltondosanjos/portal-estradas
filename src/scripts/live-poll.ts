@@ -22,7 +22,9 @@ function pollMessage(status: PollStatus): string {
   return 'A votação foi encerrada.';
 }
 
-function setupPoll(card: HTMLElement) {
+export function setupPoll(card: HTMLElement) {
+  if (card.dataset.pollReady === 'true') return;
+  card.dataset.pollReady = 'true';
   const id = Number(card.dataset.livePoll);
   const surface = card.dataset.surface;
   const template = card.dataset.template;
@@ -243,4 +245,8 @@ function setupPoll(card: HTMLElement) {
   }, 30000);
 }
 
-document.querySelectorAll<HTMLElement>('[data-live-poll]').forEach(setupPoll);
+export function setupAllPolls(root: ParentNode = document) {
+  root.querySelectorAll<HTMLElement>('[data-live-poll]').forEach(setupPoll);
+}
+
+setupAllPolls();

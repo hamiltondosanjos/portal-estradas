@@ -1,5 +1,5 @@
-import { positiveId } from './poll-contract.ts';
-import type { PollResults, PollStatus, PollSurface } from './poll-contract.ts';
+import { isPublicPoll, positiveId } from './poll-contract.ts';
+import type { PollResults, PollStatus, PollSurface, PublicPoll } from './poll-contract.ts';
 
 export type VoteRequest = {
   option_ids: number[];
@@ -92,3 +92,46 @@ export function createPollClient(baseInput: string, timeoutMs = POLL_TIMEOUT_MS)
 }
 
 export type PollClient = ReturnType<typeof createPollClient>;
+
+export const LIVE_LIST_MAX_PAGES = 5;
+
+/**
+ * Lista pública ao vivo (GET /polls?surface=home|hub), usada pela Capa e pela
+ * Central para mostrar enquetes criadas depois do build. Não envia cookie:
+ * a lista é pública e pode vir do cache da API.
+ */
+export async function fetchPollList(
+  baseInput: string,
+  surface: 'home' | 'hub',
+  timeoutMs = POLL_TIMEOUT_MS,
+): Promise<PublicPoll[]> {
+  const base = normalizeClientBase(baseInput);
+  const items: PublicPoll[] = [];
+  let lastPage = 1;
+  for (let page = 1; page <= Math.min(lastPage, LIVE_LIST_MAX_PAGES); page++) {
+    const query = new URLSearchParams({ surface, per_page: '50', page: String(page) });
+    let response: Response;
+    try {
+      response = await fetch(`${base}/polls?${query}`, {
+        method: 'GET',
+        credentials: 'omit',
+        redirect: 'error',
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    } catch (error) {
+      const name = (error as { name?: string } | null)?.name;
+      throw new PollRequestError(name === 'TimeoutError' || name === 'AbortError' ? 'poll_timeout' : 'poll_network_error');
+    }
+    const data = await response.json().catch(() => null) as { items?: unknown; total_pages?: unknown; code?: unknown } | null;
+    if (!response.ok || !Array.isArray(data?.items) || typeof data?.total_pages !== 'number') {
+      throw new PollRequestError(
+        typeof data?.code === 'string' ? data.code : response.status === 503 ? 'poll_service_unavailable' : 'poll_request_failed',
+        {}, Number(response.headers.get('Retry-After')) || 0, response.status,
+      );
+    }
+    lastPage = data.total_pages;
+    items.push(...data.items.filter(isPublicPoll));
+  }
+  const seen = new Set<number>();
+  return items.filter(poll => !seen.has(poll.id) && seen.add(poll.id));
+}

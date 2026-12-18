@@ -1,7 +1,7 @@
 ---
 import PortalLayout from '../../layouts/PortalLayout.astro';
 import { listPolls, pollsEnabled } from '../../lib/polls';
-import LivePoll from '../../components/LivePoll.astro';
+import PollFeed from '../../components/PollFeed.astro';
 import '../../styles/enquetes.css';
 
 const { items, unavailable } = await listPolls('hub');
@@ -12,14 +12,12 @@ const { items, unavailable } = await listPolls('hub');
       <h1>Central de Enquetes</h1>
       <p class="muted">Participe das enquetes da redação do Estradas. Os resultados são consultivos e não têm valor científico.</p>
     </header>
-    {items.length > 0 && (
-      <div class="estradas-poll-stack enquetes-hub-list">
-        {items.map(poll => <LivePoll poll={poll} surface="hub" />)}
+    {pollsEnabled() ? (
+      <div class="enquetes-hub-list">
+        <PollFeed surface="hub" polls={items} unavailable={unavailable}
+          emptyMessage="Nenhuma enquete está disponível na Central."
+          unavailableMessage="A Central está temporariamente indisponível. Tente novamente mais tarde." />
       </div>
-    )}
-    {unavailable ? <p class="notice">A Central está temporariamente indisponível. Tente novamente mais tarde.</p>
-      : items.length === 0 && <p class="notice">{pollsEnabled()
-        ? 'Nenhuma enquete está disponível na Central.'
-        : 'A Central de Enquetes não está ligada neste build.'}</p>}
+    ) : <p class="notice">A Central de Enquetes não está ligada neste build.</p>}
   </div>
 </PortalLayout>
