@@ -170,7 +170,7 @@ export function setupPoll(card: HTMLElement) {
     clearChallenge();
     if (error instanceof PollRequestError) {
       feedback.textContent = pollErrorMessage(code, error.status, error.retryAfter);
-      if (code === 'poll_idempotency_conflict' || error.status === 503 || code === 'poll_timeout' || code === 'poll_network_error') retry.hidden = false;
+      if (code === 'poll_idempotency_conflict' || code === 'poll_service_unavailable' || code === 'poll_timeout' || code === 'poll_network_error') retry.hidden = false;
     } else {
       feedback.textContent = 'Não foi possível confirmar o voto. Tente novamente.';
     }

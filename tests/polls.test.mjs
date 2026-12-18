@@ -165,8 +165,8 @@ test('erros 400/403/409/429/503 viram mensagens amigáveis, com Retry-After', as
     [409, { code: 'poll_already_voted', data: { status: 409 } }, 'Você já votou nesta enquete'],
     [409, { code: 'poll_not_accepting_votes', data: { status: 409 } }, 'não está recebendo votos'],
     [429, { code: 'poll_rate_limited', data: { status: 429 } }, 'Aguarde 12 s'],
-    [503, { code: 'poll_service_unavailable', data: { status: 503 } }, 'temporariamente fora do ar'],
-    [503, null, 'temporariamente fora do ar'],
+    [503, { code: 'poll_service_unavailable', data: { status: 503 } }, 'Votação indisponível no momento'],
+    [503, null, 'Votação indisponível no momento'],
   ];
   for (const [status, body, expected] of cases) {
     withFetch(t, async () => new Response(body === null ? 'erro' : JSON.stringify(body), {
@@ -190,6 +190,34 @@ test('tempo esgotado e falha de rede não quebram a página', async t => {
   withFetch(t, async () => { throw new TypeError('Failed to fetch'); });
   const offline = await local.readStatus(7).catch(error => error);
   assert.equal(offline.code, 'poll_network_error');
+});
+
+test('API de enquetes fora do ar mostra "Votação indisponível no momento" (D2)', async t => {
+  const down = [
+    ['plugin desativado (rest_no_route)', 404, JSON.stringify({ code: 'rest_no_route', message: 'Nenhuma rota', data: { status: 404 } })],
+    ['404 do servidor sem JSON', 404, '<html>404</html>'],
+    ['WordPress sem banco (wp_die)', 500, JSON.stringify({ code: 'wp_die', data: { status: 500 } })],
+    ['proxy 502', 502, 'Bad Gateway'],
+    ['serviço do plugin indisponível', 503, JSON.stringify({ code: 'poll_service_unavailable', data: { status: 503 } })],
+  ];
+  for (const [label, status, body] of down) {
+    withFetch(t, async () => new Response(body, { status, headers: { 'Content-Type': 'application/json' } }));
+    for (const call of [() => local.readStatus(7), () => local.vote(7, { option_ids: [31], placement: 'home' }, 'k')]) {
+      const error = await call().catch(failure => failure);
+      assert.equal(error.code, 'poll_service_unavailable', label);
+      assert.match(pollErrorMessage(error.code, error.status), /^Votação indisponível no momento/, label);
+      assert.doesNotMatch(pollErrorMessage(error.code, error.status), /não está mais disponível/, label);
+    }
+  }
+
+  withFetch(t, async () => { throw new TypeError('Failed to fetch'); });
+  const offline = await local.readStatus(7).catch(error => error);
+  assert.match(pollErrorMessage(offline.code), /^Votação indisponível no momento/);
+
+  withFetch(t, async () => new Response(JSON.stringify({ code: 'poll_not_found', data: { status: 404 } }), { status: 404 }));
+  const gone = await local.readStatus(7).catch(error => error);
+  assert.equal(gone.code, 'poll_not_found');
+  assert.match(pollErrorMessage(gone.code, gone.status), /não está mais disponível/);
 });
 
 test('voto recusado pelo servidor ou de outra enquete não é tratado como aceito', async t => {

@@ -12,6 +12,18 @@ export type VoteResult = { poll_id: number; accepted: boolean; results_available
 
 export const POLL_TIMEOUT_MS = 10000;
 
+/**
+ * Código de erro normalizado. Só os códigos próprios do plugin (`poll_*`) são
+ * levados ao pé da letra; uma rota inexistente (`rest_no_route`, plugin
+ * desativado), um 404/5xx sem corpo do plugin ou uma página de erro do servidor
+ * significam que o serviço de enquetes está fora do ar, não que a enquete sumiu.
+ */
+export function apiErrorCode(httpStatus: number, code: unknown): string {
+  if (typeof code === 'string' && code.startsWith('poll_')) return code;
+  if (httpStatus === 404 || httpStatus >= 500) return 'poll_service_unavailable';
+  return typeof code === 'string' ? code : 'poll_request_failed';
+}
+
 export class PollRequestError extends Error {
   readonly code: string;
   readonly status: number;
@@ -70,7 +82,7 @@ export function createPollClient(baseInput: string, timeoutMs = POLL_TIMEOUT_MS)
     const data = await response.json().catch(() => null);
     if (!response.ok || data === null) {
       throw new PollRequestError(
-        typeof data?.code === 'string' ? data.code : response.status === 503 ? 'poll_service_unavailable' : 'poll_request_failed',
+        apiErrorCode(response.status, data?.code),
         data?.data && typeof data.data === 'object' ? data.data : {},
         Number(response.headers.get('Retry-After')) || 0,
         response.status,
@@ -125,7 +137,7 @@ export async function fetchPollList(
     const data = await response.json().catch(() => null) as { items?: unknown; total_pages?: unknown; code?: unknown } | null;
     if (!response.ok || !Array.isArray(data?.items) || typeof data?.total_pages !== 'number') {
       throw new PollRequestError(
-        typeof data?.code === 'string' ? data.code : response.status === 503 ? 'poll_service_unavailable' : 'poll_request_failed',
+        apiErrorCode(response.status, data?.code),
         {}, Number(response.headers.get('Retry-After')) || 0, response.status,
       );
     }

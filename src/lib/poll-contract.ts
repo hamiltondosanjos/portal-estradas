@@ -73,13 +73,13 @@ export function pollErrorMessage(code: string, httpStatus = 0, retryAfter = 0): 
         ? `Muitas tentativas seguidas. Aguarde ${retryAfter} s e tente novamente.`
         : 'Muitas tentativas seguidas. Aguarde um pouco e tente novamente.';
     case 'poll_service_unavailable':
-      return 'As enquetes estão temporariamente fora do ar. Tente novamente em alguns minutos.';
+      return 'Votação indisponível no momento. Tente novamente em alguns minutos.';
     case 'poll_not_found':
       return 'Esta enquete não está mais disponível.';
     case 'poll_timeout':
-      return 'A enquete demorou a responder. Verifique sua conexão e tente novamente.';
+      return 'Votação indisponível no momento: a enquete demorou a responder. Tente novamente.';
     case 'poll_network_error':
-      return 'Não foi possível falar com o serviço de enquetes. Verifique sua conexão.';
+      return 'Votação indisponível no momento. Verifique sua conexão e tente novamente.';
   }
   if (httpStatus === 400) return 'A escolha enviada não é válida. Revise as alternativas e tente novamente.';
   if (httpStatus === 403) return 'Esta ação não foi autorizada pela enquete.';

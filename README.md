@@ -1323,3 +1323,30 @@ ela apareceu na Capa e na Central sem novo build, sem link para página própria
 banco registrou 1 voto, igual à API. Capa e Central abriram em 320, 768, 1024 e
 1440 px sem rolagem horizontal, com `noindex, nofollow` e console sem erros. A
 reserva com a API fora do ar foi coberta só pelos testes Node, não no navegador.
+
+## 18/12/2026 — Mensagem "Votação indisponível no momento" quando a API de enquetes cai (ajuste D2)
+
+**Pedido:** na bateria da Etapa 4, com o plugin Estradas Enquetes desativado, cada cartão mostrava "Esta enquete não está mais disponível.". Isso engana o leitor, porque a enquete continua existindo; o que caiu foi o serviço.
+
+**O que mudou**
+- `src/lib/poll-client.ts`: o novo `apiErrorCode(status, code)` só aceita ao pé da letra os códigos do próprio plugin (`poll_*`). Os demais casos viram `poll_service_unavailable`:
+  - rota inexistente (`rest_no_route`, plugin desativado);
+  - 404 sem JSON do plugin;
+  - `wp_die` 500 ("Error establishing a database connection");
+  - 502/503 de proxy.
+- `src/lib/poll-contract.ts`: as mensagens de serviço fora do ar, falha de rede e tempo esgotado começam com **"Votação indisponível no momento"**. A mensagem "Esta enquete não está mais disponível." fica só para `poll_not_found`, que o plugin devolve quando a enquete foi excluída.
+- `src/scripts/live-poll.ts`: o botão de tentar de novo também aparece para `poll_service_unavailable`.
+- `tests/polls.test.mjs`: novo teste cobre plugin desativado, 404 HTML, `wp_die` 500, 502, 503 do plugin e falha de rede. Também confirma que `poll_not_found` continua com a mensagem de enquete inexistente.
+
+**Validação executada**
+- `npm test`: 82/82.
+- `npm run build:demo`: 122 páginas.
+- `npm run build:staging`: 217 páginas; os redirecionamentos `estudos`, `quem-somos` e `sos-estradas` foram ajustados para `noindex, nofollow` depois do build.
+- Publicação em sosestradas.com.br com backup da versão anterior em `.astro-deploy-2026-12-18/previous-d2`.
+- Chrome:
+  - bloqueei as chamadas para a API de homologação dentro da página, em dois modos (404 `rest_no_route` e falha de rede);
+  - Capa e Central em 375 e 1440 px mantiveram a lista publicada (`build`), sem campos de voto ativos e sem overflow, mostrando "Votação indisponível no momento…";
+  - sem bloqueio, voltaram a `live`;
+  - o console da aba ficou sem erros.
+
+**Observação:** agora o build gera página própria (`/enquetes/teste-e4-*/`, com `noindex, nofollow`) para as enquetes de teste da Etapa 4. A Capa e a Central não as listam, porque elas não estão marcadas em Home nem em Central.
