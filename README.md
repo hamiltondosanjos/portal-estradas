@@ -1250,3 +1250,53 @@ do LocalWP confirmou resultado privado antes de votar (403), um voto aceito
 e recusa de voto duplicado (409). O WordPress local reteve um voto na enquete
 sintética preexistente. A ferramenta de navegador não ficou disponível para a
 conferência visual.
+
+## 18/12/2026 — Enquetes da homologação ligadas ao plugin Estradas Enquetes
+
+Pedido de Hamilton (Etapa 3 do lançamento): a homologação em
+[sosestradas.com.br](https://sosestradas.com.br/) passou a mostrar as enquetes do
+plugin **Estradas Enquetes 1.0.0** instalado em `wp-homolog.sosestradas.com.br`.
+As notícias continuam vindo de `estradas.com.br` só por GET.
+
+- **Endereço da API num só lugar:** `src/lib/polls-config.ts` lê
+  `ESTRADAS_POLLS_API_ORIGIN`. O `scripts/staging.mjs` define o padrão
+  `https://wp-homolog.sosestradas.com.br`. Em 01/01/2027 basta trocar essa
+  variável para o WordPress de produção. Sem a variável, o modo local usa o
+  LocalWP pelo proxy `/polls-api`; o modo demo não consulta a rede.
+- **Cliente (`src/lib/poll-client.ts`):** tempo-limite de 10 s, cookie do
+  votante (`credentials: 'include'`), chave `X-Estradas-Idempotency-Key` e
+  mensagens amigáveis em `pollErrorMessage` para 400, 403, 404, 409, 429
+  (com `Retry-After`), 503, falha de rede e tempo esgotado.
+- **Componente `LivePoll.astro`:** escolha única (rádio), múltipla com limite
+  (as caixas extras travam no máximo) e enquete com imagens em grade. Mostra
+  a regra de visibilidade dos resultados, recusa o segundo voto e não quebra a
+  página quando a API cai.
+- **Páginas:** a capa usa `surface=home`; a Central `/enquetes/` usa
+  `surface=hub` com as enquetes interativas; `/enquetes/{slug}/` usa o canonical
+  e o Open Graph da API e mantém `noindex, nofollow` (o `robots` da API só valerá
+  num build de produção). O quadro de enquete da matéria fica desligado na
+  homologação porque notícias e enquetes vêm de WordPress diferentes.
+- **Consentimento 0.5.4:** aplicado o patch preparado no repositório do
+  consentimento e os quatro ativos 0.5.4, idênticos aos já publicados, para a
+  nova publicação não voltar à 0.4.0.
+- **Git:** branch `feature/enquetes-estradas-enquetes`. O primeiro commit
+  registra o trabalho de 11 a 16/12 que estava só na pasta; depois vêm a
+  integração v1 de 12/12, o consentimento e as enquetes.
+
+Enquetes fictícias criadas no wp-homolog (IDs 1, 2 e 3, com três imagens de
+teste): `teste-trecho-ferias` (única, Home e Central, resultado após o voto),
+`teste-melhorias-rodovias` (múltipla até 2, Central, resultado sempre visível)
+e `teste-tipo-de-parada` (com imagem, Central, resultado no encerramento).
+
+Validação: 78 testes Node passaram, `npm run build:demo` gerou 122 páginas e
+`npm run build:staging` gerou 209. O `npm run build` local não foi executado
+nesta etapa. A versão anterior do site ficou em
+`.astro-deploy-2026-12-18/previous`, fora de `public_html`. No Chrome, em
+`sosestradas.com.br`, um voto foi feito em cada enquete pela interface; os
+resultados apareceram conforme a regra de cada uma, o segundo voto foi recusado
+com HTTP 409 (`poll_already_voted`) e o botão sumiu ao recarregar. A contagem no
+banco das enquetes bateu com a API (1 voto em cada; 2 seleções na múltipla).
+Capa, Central e as três páginas abriram em 320, 768, 1024 e 1440 px sem rolagem
+horizontal e com `noindex, nofollow`, e o console ficou sem erros após a
+correção de uma recursão no rastreamento encontrada no primeiro teste.
+Não foram executados lint, type-check nem auditoria axe.

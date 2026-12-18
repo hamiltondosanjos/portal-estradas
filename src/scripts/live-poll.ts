@@ -33,7 +33,7 @@ function setupPoll(card: HTMLElement) {
   } catch {
     return;
   }
-  const track = (event: Parameters<typeof trackPoll>[1]) => track(event, client.base);
+  const track = (event: Parameters<typeof trackPoll>[1]) => trackPoll(context, event, client.base);
   const articleId = Number(card.dataset.articleId);
   const context = { poll_id: id, surface, template, article_id: surface === 'article' && positiveId(articleId) ? articleId : undefined } as const;
   const maxChoices = Number(card.dataset.maxChoices);
